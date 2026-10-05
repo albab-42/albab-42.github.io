@@ -1,33 +1,28 @@
 <!doctype html>
 <!--
-  Portfolio for Muhammad Albab Hussain. One static file, no JavaScript.
+  Portfolio for Muhammad Albab Hussain (github.com/albab-42). Static HTML and CSS,
+  with a small optional script for the number count-up. Everything works without JavaScript.
 
-  Before publishing
-    1. Links below point to github.com/albab-42.
-    2. Put resume.pdf next to this file, with the phone number removed from that copy.
-    3. Uncomment a project's link once its repo or document is public.
-
-  Adding things later
-    Project:     copy one <article class="project"> block in #projects.
-    Job/entry:   copy one <li class="entry"> block in the matching list.
-    Certificate: add an <li> in the certs list, ideally with its verify link.
+  Repo root should contain: index.html, resume.pdf (public copy, no phone), sentinel-manual.pdf
+  Adding a project: copy one <article class="card"> block in #projects.
 -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Muhammad Albab Hussain, security engineer</title>
-<meta name="description" content="Security engineer in Islamabad working on detection engineering: Wazuh and ElastAlert rules, decoders, and Sysmon and MISP integrations. Wazuh Ambassador.">
-<meta property="og:title" content="Muhammad Albab Hussain, security engineer">
-<meta property="og:description" content="Detection engineering with Wazuh, ElastAlert, Sigma, Sysmon and MISP. Wazuh Ambassador, Islamabad.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Muhammad Albab Hussain | Security Engineer, Detection and SIEM</title>
+<meta name="description" content="Security engineer in Islamabad specialising in Wazuh detection engineering: 550+ custom rules, 73% alert reductiHYPERLINK "albab-42.github.io"portfolioesponse. Wazuh Ambassador.">
+<link rel="canonical" href="https://albab-42.github.io/">
+<meta property="og:title" content="Muhammad Albab Hussain | Security Engineer">
+<meta property="og:description" content="Detection engineering with Wazuh, ElastAlert, Sysmon and MISP. 550+ custom rules, 73% alert reduction. Wazuh Ambassador.">
+<meta property="og:url" content="https://albab-42.github.io/">
 <meta property="og:type" content="website">
-<meta name="color-scheme" content="light dark">
-<meta name="theme-color" content="#F1F4F7" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#0F1928" media="(prefers-color-scheme: dark)">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2314243A'/%3E%3Crect x='6' y='12.5' width='20' height='7' rx='2' fill='%23FFE45C'/%3E%3C/svg%3E">
+<meta name="theme-color" content="#060A13">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23060A13'/%3E%3Cpath d='M16 5l9 3.6v6.9c0 5.4-3.7 9.2-9 11-5.3-1.8-9-5.6-9-11V8.6L16 5z' fill='none' stroke='%234C9DFF' stroke-width='2.2'/%3E%3Cpath d='M12.5 13.5l3 2.5-3 2.5' fill='none' stroke='%232DD4EF' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300..800&family=Geist+Mono:wght@400..600&display=swap">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -35,281 +30,367 @@
   "name": "Muhammad Albab Hussain",
   "jobTitle": "Security Engineer",
   "worksFor": { "@type": "Organization", "name": "Ebryx" },
+  "url": "https://albab-42.github.io/",
   "address": { "@type": "PostalAddress", "addressLocality": "Islamabad", "addressCountry": "PK" },
   "sameAs": ["https://www.linkedin.com/in/muhammadalbab42", "https://github.com/albab-42"]
 }
 </script>
 <style>
   :root {
-    --paper: #F1F4F7;
-    --sheet: #FFFFFF;
-    --ink: #14243A;
-    --muted: #56667C;
-    --rule: #D3DBE4;
-    --hl-yellow: #FFE45C;
-    --hl-pink: #FFC2DE;
-    --hl-mint: #BFF0D1;
-    --hl-sky: #C6E1FF;
-    --link-hl: #FFE45C;
-    --alert: #C8102E;
-    --focus: #1F5FD6;
-  }
-  @media (prefers-color-scheme: dark) {
-    :root {
-      --paper: #0F1928;
-      --sheet: #16233A;
-      --ink: #E3E9F1;
-      --muted: #9CABBF;
-      --rule: #2A3B55;
-      --link-hl: rgba(255, 228, 92, 0.32);
-      --alert: #FF6B7C;
-      --focus: #8DB8FF;
-    }
+    --bg: #060A13;
+    --panel: rgba(14, 22, 37, 0.72);
+    --panel-2: rgba(19, 29, 48, 0.85);
+    --border: rgba(148, 163, 184, 0.13);
+    --border-strong: rgba(148, 163, 184, 0.24);
+    --text: #E7EEF8;
+    --soft: #C3CFE0;
+    --muted: #8C9DB5;
+    --faint: #5C6B82;
+    --blue: #4C9DFF;
+    --cyan: #2DD4EF;
+    --green: #34D399;
+    --amber: #FBBF24;
+    --rose: #FB7185;
+    --violet: #A78BFA;
+    --font: "Geist", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    --mono: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    --wrap: 72rem;
+    color-scheme: dark;
   }
 
   *, *::before, *::after { box-sizing: border-box; }
-  html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+  html { scroll-behavior: smooth; scroll-padding-top: 5rem; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
   body {
     margin: 0;
-    background: var(--paper);
-    color: var(--ink);
-    font-family: "Archivo", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-    font-size: 1.0625rem;
-    line-height: 1.6;
-    font-kerning: normal;
+    font-family: var(--font);
+    font-size: 1rem;
+    line-height: 1.65;
+    color: var(--text);
+    background: var(--bg);
+    -webkit-font-smoothing: antialiased;
+    padding-bottom: env(safe-area-inset-bottom, 0px);
   }
-  ::selection { background: var(--hl-yellow); color: #14243A; }
-  h1, h2, h3 { margin: 0; font-weight: 650; }
-  p { margin: 0; }
-  code, samp, pre { font-family: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+  ::selection { background: rgba(76, 157, 255, 0.35); color: #fff; }
+  h1, h2, h3, p { margin: 0; }
+  a { color: inherit; text-decoration: none; }
+  a:focus-visible, .btn:focus-visible { outline: 2px solid var(--cyan); outline-offset: 3px; border-radius: 8px; }
+  svg { flex-shrink: 0; }
 
-  a {
-    color: inherit;
-    text-decoration-line: underline;
-    text-decoration-thickness: 1px;
-    text-underline-offset: 0.22em;
-    text-decoration-color: var(--muted);
-    background-image: linear-gradient(var(--link-hl), var(--link-hl));
-    background-repeat: no-repeat;
-    background-position: 0 90%;
-    background-size: 0% 0.5em;
-    transition: background-size 0.22s ease;
-  }
-  a:hover { background-size: 100% 0.5em; text-decoration-color: currentColor; }
-  a:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; border-radius: 2px; }
+  /* Background: dotted grid and two soft glows */
+  .backdrop { position: fixed; inset: 0; z-index: -1; pointer-events: none;
+    background:
+      radial-gradient(900px 520px at 8% -8%, rgba(76, 157, 255, 0.17), transparent 62%),
+      radial-gradient(700px 480px at 100% 6%, rgba(45, 212, 239, 0.09), transparent 60%),
+      var(--bg); }
+  .backdrop::before { content: ""; position: absolute; inset: 0;
+    background-image: radial-gradient(rgba(148, 163, 184, 0.13) 1px, transparent 1px);
+    background-size: 28px 28px;
+    -webkit-mask-image: linear-gradient(to bottom, #000 0%, transparent 70%);
+            mask-image: linear-gradient(to bottom, #000 0%, transparent 70%); }
 
-  .skip { position: absolute; left: -999px; top: 0.75rem; padding: 0.5rem 0.75rem; background: var(--sheet); z-index: 10; }
-  .skip:focus { left: 0.75rem; }
+  .wrap { max-width: var(--wrap); margin-inline: auto; padding-inline: clamp(1.25rem, 4vw, 2rem); }
 
-  .page { max-width: 72rem; margin-inline: auto; padding-inline: clamp(1.25rem, 5vw, 3rem); }
+  /* Nav */
+  .nav { position: sticky; top: 0; z-index: 30;
+    padding-top: env(safe-area-inset-top, 0px);
+    background: rgba(6, 10, 19, 0.7);
+    -webkit-backdrop-filter: blur(14px) saturate(150%); backdrop-filter: blur(14px) saturate(150%);
+    border-bottom: 1px solid var(--border); }
+  .nav .wrap { display: flex; align-items: center; gap: 2rem; height: 4rem; }
+  .brand { display: flex; align-items: center; gap: 0.6rem; font-weight: 600; letter-spacing: -0.01em; }
+  .brand span { font-family: var(--mono); font-size: 0.92rem; color: var(--soft); }
+  .nav-links { display: flex; gap: 1.75rem; margin-left: auto; font-size: 0.92rem; color: var(--muted); }
+  .nav-links a { transition: color 0.15s; }
+  .nav-links a:hover { color: var(--text); }
+  @media (max-width: 48rem) { .nav-links { display: none; } .nav .btn { margin-left: auto; } }
 
-  /* Hero: name and intro beside the logtest specimen */
-  .hero {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr);
-    gap: 2.75rem;
-    padding-block: clamp(3rem, 9vw, 6.5rem) clamp(2.75rem, 6vw, 4.5rem);
-    border-bottom: 1px solid var(--rule);
-  }
-  @media (min-width: 72rem) {
-    .hero { grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr); gap: 3.5rem; align-items: start; }
-  }
-  .name {
-    font-size: clamp(2.6rem, 1.5rem + 4vw, 4.4rem);
-    font-stretch: 118%;
-    font-weight: 740;
-    line-height: 0.98;
-    letter-spacing: -0.012em;
-    text-wrap: balance;
-  }
-  .role {
-    margin-top: 1.25rem;
-    font-size: 1.125rem;
-    font-stretch: 112%;
-    font-weight: 560;
-    color: var(--muted);
-  }
-  .lede { margin-top: 1rem; max-width: 34rem; font-size: 1.125rem; line-height: 1.6; }
-  .links { list-style: none; margin: 1.75rem 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; font-weight: 600; }
+  /* Buttons */
+  .btn { display: inline-flex; align-items: center; gap: 0.55rem; padding: 0.7rem 1.15rem; border-radius: 10px;
+    font-weight: 600; font-size: 0.95rem; border: 1px solid var(--border-strong); line-height: 1.2;
+    transition: transform 0.15s, box-shadow 0.2s, border-color 0.2s, background 0.2s; }
+  .btn-sm { padding: 0.5rem 0.9rem; font-size: 0.88rem; }
+  .btn-primary { background: linear-gradient(135deg, var(--blue), var(--cyan)); color: #03101F; border-color: transparent;
+    box-shadow: 0 10px 30px -12px rgba(76, 157, 255, 0.7); }
+  .btn-primary:hover { transform: translateY(-1px); box-shadow: 0 14px 34px -12px rgba(76, 157, 255, 0.9); }
+  .btn-ghost { background: rgba(255, 255, 255, 0.03); color: var(--text); }
+  .btn-ghost:hover { border-color: rgba(76, 157, 255, 0.5); background: rgba(76, 157, 255, 0.08); }
 
-  /* The specimen: a Sysmon event going through wazuh-logtest */
-  .specimen { margin: 0; }
-  .sheet {
-    background: var(--sheet);
-    border: 1px solid var(--rule);
-    border-radius: 3px;
-    padding: clamp(1rem, 2.4vw, 1.5rem);
-    font-size: 0.8rem;
-    line-height: 1.6;
-  }
-  .sheet pre { margin: 0; white-space: pre; overflow-x: auto; tab-size: 4; font-size: inherit; }
-  .sheet pre:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
-  @media (max-width: 40rem) { .sheet { font-size: 0.75rem; } }
-  .sheet .trace { margin-top: 1.1rem; padding-top: 1.1rem; border-top: 1px dashed var(--rule); }
-  .star { color: var(--muted); }
-  .fired { color: var(--alert); font-weight: 500; }
-  .specimen figcaption { margin-top: 0.8rem; max-width: 34rem; font-size: 0.875rem; color: var(--muted); }
+  /* Hero */
+  .hero { display: grid; gap: 3rem; padding-block: clamp(3.5rem, 9vw, 6.5rem) clamp(2.5rem, 5vw, 3.5rem); }
+  @media (min-width: 64rem) { .hero { grid-template-columns: minmax(0, 1fr) minmax(0, 1.02fr); align-items: center; gap: 3.5rem; } }
+  .status { display: inline-flex; align-items: center; gap: 0.6rem; padding: 0.4rem 0.85rem 0.4rem 0.7rem;
+    border: 1px solid var(--border-strong); border-radius: 999px; background: rgba(255, 255, 255, 0.03);
+    font-size: 0.84rem; color: var(--soft); }
+  .pulse { width: 0.55rem; height: 0.55rem; border-radius: 50%; background: var(--green); box-shadow: 0 0 0 0 rgba(52, 211, 153, 0.6); }
+  @media (prefers-reduced-motion: no-preference) { .pulse { animation: pulse 2.2s ease-out infinite; } }
+  @keyframes pulse { 0% { box-shadow: 0 0 0 0 rgba(52, 211, 153, 0.55); } 70%, 100% { box-shadow: 0 0 0 9px rgba(52, 211, 153, 0); } }
+  .hero h1 { margin-top: 1.4rem; font-size: clamp(2.6rem, 1.6rem + 4.2vw, 4.6rem); line-height: 1.02; font-weight: 700;
+    letter-spacing: -0.035em; text-wrap: balance;
+    background: linear-gradient(180deg, #FFFFFF 30%, #A9BEDD); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .role { margin-top: 1rem; font-size: clamp(1.05rem, 1rem + 0.4vw, 1.25rem); font-weight: 500; color: var(--soft); }
+  .role b { font-weight: 600; background: linear-gradient(90deg, var(--blue), var(--cyan)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .lede { margin-top: 1.1rem; max-width: 36rem; color: var(--muted); font-size: 1.04rem; }
+  .cta { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 2rem; }
+  .socials { display: flex; flex-wrap: wrap; gap: 1.4rem; margin: 1.6rem 0 0; padding: 0; list-style: none; font-size: 0.9rem; color: var(--muted); }
+  .socials a { display: inline-flex; align-items: center; gap: 0.45rem; transition: color 0.15s; }
+  .socials a:hover { color: var(--text); }
 
-  mark {
-    color: #14243A;
-    background-color: transparent;
-    background-image: linear-gradient(var(--hl), var(--hl));
-    background-repeat: no-repeat;
-    background-size: 100% 100%;
-    padding: 0.05em 0.12em;
-    margin: 0 -0.12em;
-    border-radius: 0.2em;
-    -webkit-box-decoration-break: clone;
-    box-decoration-break: clone;
-  }
-  .hl-yellow { --hl: var(--hl-yellow); }
-  .hl-pink { --hl: var(--hl-pink); }
-  .hl-mint { --hl: var(--hl-mint); }
-  .hl-sky { --hl: var(--hl-sky); }
-
+  /* Console (wazuh-logtest specimen) */
+  .console { margin: 0; border-radius: 16px; overflow: hidden;
+    background: linear-gradient(180deg, rgba(17, 26, 43, 0.95), rgba(9, 15, 27, 0.95));
+    border: 1px solid var(--border-strong);
+    box-shadow: 0 40px 90px -40px rgba(0, 0, 0, 0.9), 0 0 60px -30px rgba(76, 157, 255, 0.45); }
+  .console-bar { display: flex; align-items: center; gap: 0.4rem; padding: 0.6rem 0.8rem;
+    border-bottom: 1px solid var(--border); background: rgba(255, 255, 255, 0.02);
+    font-family: var(--mono); font-size: 0.74rem; color: var(--muted); }
+  .tab { padding: 0.22rem 0.6rem; border-radius: 6px; }
+  .tab.on { background: rgba(76, 157, 255, 0.13); color: #CFE3FF; }
+  .sev { margin-left: auto; padding: 0.18rem 0.6rem; border-radius: 999px; color: #FDA4AF;
+    background: rgba(251, 113, 133, 0.12); border: 1px solid rgba(251, 113, 133, 0.35); }
+  .console pre { margin: 0; padding: 1rem 1.15rem; font-family: var(--mono); font-size: 0.76rem; line-height: 1.7;
+    color: var(--soft); white-space: pre; overflow-x: auto; tab-size: 4; }
+  .console pre:focus-visible { outline: 2px solid var(--cyan); outline-offset: -2px; }
+  .console .trace { border-top: 1px dashed var(--border); }
+  .k { color: #7FA6DA; }
+  .dim { color: var(--faint); }
+  mark { border-radius: 4px; padding: 0.05em 0.2em; margin: 0 -0.2em; color: var(--c);
+    background-image: linear-gradient(var(--b), var(--b)); background-repeat: no-repeat; background-size: 100% 100%; background-color: transparent; }
+  .m1 { --c: #7EE7F7; --b: rgba(45, 212, 239, 0.15); }
+  .m2 { --c: #C4B5FD; --b: rgba(167, 139, 250, 0.17); }
+  .m3 { --c: #9CC7FF; --b: rgba(76, 157, 255, 0.17); }
+  .m4 { --c: #FCD34D; --b: rgba(251, 191, 36, 0.16); }
+  .fired { color: var(--rose); font-weight: 600; text-shadow: 0 0 18px rgba(251, 113, 133, 0.55); }
+  .console figcaption { padding: 0.75rem 1.15rem 0.95rem; border-top: 1px solid var(--border); font-size: 0.8rem; color: var(--muted); }
   @media (prefers-reduced-motion: no-preference) {
-    .event mark { animation: swipe 0.45s cubic-bezier(0.3, 0.7, 0.2, 1) both; animation-delay: var(--d, 0s); }
-    .step { animation: appear 0.35s ease-out both; animation-delay: var(--d, 0s); }
-    .fired { animation: fire 1.1s ease-out both; animation-delay: var(--d, 0s); }
+    .event mark { animation: swipe 0.5s cubic-bezier(0.3, 0.7, 0.2, 1) both; animation-delay: var(--d, 0s); }
+    .step, .fired { animation: rise 0.4s ease-out both; animation-delay: var(--d, 0s); }
   }
   @keyframes swipe { from { background-size: 0% 100%; } to { background-size: 100% 100%; } }
-  @keyframes appear { from { opacity: 0; } to { opacity: 1; } }
-  @keyframes fire {
-    0% { opacity: 0; background-color: transparent; }
-    25% { opacity: 1; background-color: color-mix(in srgb, var(--alert) 22%, transparent); }
-    100% { opacity: 1; background-color: transparent; }
-  }
+  @keyframes rise { from { opacity: 0; } to { opacity: 1; } }
 
-  /* Sections: heading in a left gutter on wide screens */
-  main { padding-bottom: 1rem; }
-  .section { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.25rem 3rem; padding-top: clamp(2.75rem, 6vw, 4.25rem); }
-  @media (min-width: 62rem) {
-    .section { grid-template-columns: 13rem minmax(0, 46rem); }
-  }
-  .section > h2 { font-size: 1.5rem; font-stretch: 112%; font-weight: 680; line-height: 1.2; }
-  @media (min-width: 62rem) {
-    .section > h2 { font-size: 1.3125rem; padding-top: 0.15rem; }
-  }
+  /* KPI tiles */
+  .kpis { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem; padding-bottom: 1rem; }
+  @media (max-width: 56rem) { .kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  .kpi { position: relative; overflow: hidden; padding: 1.3rem 1.3rem 1.2rem; border-radius: 14px;
+    background: var(--panel); border: 1px solid var(--border); }
+  .kpi::before { content: ""; position: absolute; inset: 0 auto 0 0; width: 3px; background: var(--c); box-shadow: 0 0 18px var(--c); }
+  .kpi .num { font-size: clamp(2rem, 1.5rem + 1.6vw, 2.7rem); font-weight: 700; letter-spacing: -0.03em; line-height: 1.1; font-variant-numeric: tabular-nums; }
+  .kpi .label { margin-top: 0.3rem; font-size: 0.9rem; color: var(--muted); line-height: 1.45; }
+  .meter { height: 4px; margin-top: 1rem; border-radius: 2px; background: rgba(255, 255, 255, 0.06); overflow: hidden; }
+  .meter span { display: block; height: 100%; width: var(--w); background: var(--c); border-radius: 2px; }
 
-  .entries { list-style: none; margin: 0; padding: 0; display: grid; gap: 2.25rem; }
-  .when {
-    margin-bottom: 0.3rem;
-    font-size: 0.875rem;
-    font-stretch: 88%;
-    font-weight: 500;
-    color: var(--muted);
-    font-variant-numeric: tabular-nums;
-  }
-  .entry h3, .project h3 { font-size: 1.125rem; font-stretch: 106%; line-height: 1.35; }
-  .org { font-weight: 420; }
-  .context { margin-top: 0.3rem; color: var(--muted); }
-  .entry ul { margin: 0.75rem 0 0; padding-left: 1.1rem; }
-  .entry li + li { margin-top: 0.45rem; }
-  .entry li::marker { color: var(--muted); }
-  .entry > p:not(.when):not(.context) { margin-top: 0.35rem; }
+  /* Sections */
+  section.block { padding-top: clamp(4rem, 8vw, 6rem); }
+  .head { display: grid; gap: 0.4rem; margin-bottom: 2rem; }
+  .path { font-family: var(--mono); font-size: 0.82rem; color: var(--cyan); }
+  .head h2 { font-size: clamp(1.7rem, 1.3rem + 1.4vw, 2.3rem); font-weight: 700; letter-spacing: -0.025em; line-height: 1.15; }
+  .head p { color: var(--muted); max-width: 40rem; }
 
-  .projects { display: grid; gap: 2.25rem; }
-  .project .what { margin-top: 0.2rem; color: var(--muted); }
-  .project p + p { margin-top: 0.6rem; }
-  .stack { font-size: 0.9375rem; color: var(--muted); }
-  .project-links { font-weight: 600; }
+  /* Experience timeline */
+  .timeline { position: relative; display: grid; gap: 1.1rem; margin: 0; padding: 0 0 0 1.9rem; list-style: none; }
+  .timeline::before { content: ""; position: absolute; left: 0.5rem; top: 1rem; bottom: 1rem; width: 2px;
+    background: linear-gradient(var(--blue), rgba(76, 157, 255, 0.05)); }
+  .job { position: relative; padding: 1.4rem 1.5rem; border-radius: 14px; background: var(--panel); border: 1px solid var(--border); }
+  .job::before { content: ""; position: absolute; left: -1.82rem; top: 1.65rem; width: 0.85rem; height: 0.85rem; border-radius: 50%;
+    background: var(--bg); border: 2px solid var(--faint); }
+  .job.now { border-color: rgba(76, 157, 255, 0.35); background: linear-gradient(180deg, rgba(76, 157, 255, 0.07), transparent 55%), var(--panel); }
+  .job.now::before { border-color: var(--green); box-shadow: 0 0 0 5px rgba(52, 211, 153, 0.14); }
+  .job-top { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0.3rem 1rem; }
+  .job h3 { font-size: 1.12rem; font-weight: 650; letter-spacing: -0.01em; }
+  .job h3 .org { color: var(--blue); font-weight: 600; }
+  .when { font-family: var(--mono); font-size: 0.78rem; color: var(--muted); }
+  .ctx { margin-top: 0.3rem; color: var(--muted); font-size: 0.95rem; }
+  .job ul { margin: 0.9rem 0 0; padding-left: 1.1rem; color: var(--soft); }
+  .job li + li { margin-top: 0.45rem; }
+  .job li::marker { color: var(--cyan); }
+  .pill { display: inline-block; margin-left: 0.5rem; padding: 0.1rem 0.5rem; border-radius: 999px; vertical-align: 0.15em;
+    font-size: 0.7rem; font-weight: 600; color: #6EE7B7; background: rgba(52, 211, 153, 0.12); border: 1px solid rgba(52, 211, 153, 0.3); }
 
-  .skills { margin: 0; display: grid; gap: 1rem; }
-  .skills > div { display: grid; gap: 0.15rem; }
-  @media (min-width: 40rem) {
-    .skills > div { grid-template-columns: 12.5rem minmax(0, 1fr); gap: 1.5rem; }
-  }
-  .skills dt { font-weight: 620; font-stretch: 106%; }
-  .skills dd { margin: 0; }
+  /* Chips */
+  .chips { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0; padding: 0; list-style: none; }
+  .chip { font-family: var(--mono); font-size: 0.72rem; line-height: 1.4; padding: 0.25rem 0.55rem; border-radius: 6px;
+    color: #B9C7DA; background: rgba(255, 255, 255, 0.04); border: 1px solid var(--border); }
+  .chip.att { color: #FCD34D; background: rgba(251, 191, 36, 0.08); border-color: rgba(251, 191, 36, 0.28); }
+  .chip.tag { color: #7EE7F7; background: rgba(45, 212, 239, 0.08); border-color: rgba(45, 212, 239, 0.28); }
+  .job .chips { margin-top: 1rem; }
 
-  .certs { margin: 2rem 0 0; padding-left: 1.1rem; }
-  .certs li + li { margin-top: 0.4rem; }
-  .certs li::marker { color: var(--muted); }
+  /* Project cards */
+  .grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.1rem; }
+  @media (min-width: 44rem) { .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (min-width: 64rem) { .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  .card { display: flex; flex-direction: column; gap: 0.9rem; padding: 1.5rem; border-radius: 16px;
+    background: var(--panel); border: 1px solid var(--border); transition: border-color 0.2s, transform 0.2s, box-shadow 0.2s; }
+  .card:hover { border-color: rgba(76, 157, 255, 0.45); transform: translateY(-3px); box-shadow: 0 24px 50px -28px rgba(76, 157, 255, 0.55); }
+  @media (prefers-reduced-motion: reduce) { .card, .btn { transition: none; } .card:hover, .btn:hover { transform: none; } }
+  .card.feature { grid-column: 1 / -1; background: linear-gradient(135deg, rgba(76, 157, 255, 0.09), rgba(45, 212, 239, 0.03) 60%), var(--panel); border-color: rgba(76, 157, 255, 0.3); }
+  @media (min-width: 56rem) { .card.feature { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); column-gap: 2rem; } .card.feature .side { grid-column: 2; grid-row: 1 / span 4; align-self: start; } }
+  .card-top { display: flex; align-items: center; gap: 0.75rem; }
+  .icon { display: grid; place-items: center; width: 2.5rem; height: 2.5rem; border-radius: 11px; color: var(--blue);
+    background: rgba(76, 157, 255, 0.12); border: 1px solid rgba(76, 157, 255, 0.25); }
+  .card h3 { font-size: 1.15rem; font-weight: 650; letter-spacing: -0.015em; line-height: 1.3; }
+  .card .sub { font-size: 0.85rem; color: var(--muted); }
+  .card p.desc { color: var(--soft); font-size: 0.96rem; }
+  .card .links { margin-top: auto; display: flex; flex-wrap: wrap; gap: 0.6rem; padding-top: 0.3rem; }
+  .side { display: grid; gap: 0.9rem; padding: 1.1rem; border-radius: 12px; background: rgba(6, 10, 19, 0.55); border: 1px solid var(--border); }
+  .side h4 { margin: 0; font-family: var(--mono); font-size: 0.74rem; font-weight: 500; color: var(--muted); }
+  .rule { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 0.15rem 0.75rem; font-size: 0.86rem; }
+  .rule code { font-family: var(--mono); font-size: 0.78rem; color: var(--amber); }
+  .rule span { color: var(--soft); }
 
-  .footer { margin-top: clamp(3rem, 7vw, 5rem); padding-bottom: 3.5rem; border-top: 1px solid var(--rule); }
-  .footer .small { margin-top: 0.4rem; font-size: 0.9375rem; color: var(--muted); }
+  /* Skills */
+  .skills { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.1rem; }
+  @media (min-width: 48rem) { .skills { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  .skill { padding: 1.3rem 1.4rem; border-radius: 14px; background: var(--panel); border: 1px solid var(--border); }
+  .skill h3 { display: flex; align-items: center; gap: 0.55rem; font-size: 1rem; font-weight: 600; margin-bottom: 0.9rem; }
+  .skill h3 svg { color: var(--cyan); }
 
-  @media (prefers-reduced-motion: reduce) {
-    a { transition: none; }
-  }
+  /* Credentials */
+  .creds { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.1rem; }
+  @media (max-width: 60rem) { .creds { grid-template-columns: minmax(0, 1fr); } }
+  .cred { padding: 1.4rem; border-radius: 14px; background: var(--panel); border: 1px solid var(--border); }
+  .cred h3 { display: flex; align-items: center; gap: 0.55rem; font-size: 1rem; font-weight: 600; margin-bottom: 1rem; }
+  .cred h3 svg { color: var(--cyan); }
+  .list { display: grid; gap: 0.9rem; margin: 0; padding: 0; list-style: none; }
+  .list li { display: grid; gap: 0.15rem; }
+  .list strong { font-weight: 600; font-size: 0.95rem; }
+  .list span { color: var(--muted); font-size: 0.86rem; }
+  .list .hl strong { color: #CFE3FF; }
+  .status-chip { display: inline-block; margin-left: 0.4rem; padding: 0.05rem 0.45rem; border-radius: 999px; font-size: 0.68rem; font-weight: 600;
+    color: #FCD34D; background: rgba(251, 191, 36, 0.1); border: 1px solid rgba(251, 191, 36, 0.3); vertical-align: 0.1em; }
+
+  /* Contact */
+  .contact { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.1rem; }
+  @media (max-width: 52rem) { .contact { grid-template-columns: minmax(0, 1fr); } }
+  .contact .card { gap: 0.75rem; }
+  .contact .card.alt { background: linear-gradient(135deg, rgba(45, 212, 239, 0.08), transparent 60%), var(--panel); }
+
+  footer { margin-top: clamp(4rem, 8vw, 6rem); border-top: 1px solid var(--border); }
+  footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.75rem 2rem; padding-block: 2rem 2.5rem; font-size: 0.85rem; color: var(--faint); }
+  .skip { position: absolute; left: -999px; top: 0.75rem; z-index: 50; padding: 0.5rem 0.8rem; border-radius: 8px; background: var(--panel-2); }
+  .skip:focus { left: 0.75rem; }
 </style>
 </head>
 <body>
+<div class="backdrop" aria-hidden="true"></div>
 <a class="skip" href="#main">Skip to content</a>
-<div class="page">
 
-  <header class="hero">
-    <div class="intro">
-      <h1 class="name">Muhammad Albab Hussain</h1>
-      <p class="role">Security engineer, Islamabad</p>
-      <p class="lede">I work at the detection end of the SOC. I write and tune Wazuh and ElastAlert rules, build the decoders and integrations that feed them, and investigate what they catch. Right now that’s as a resident SIEM engineer for Ebryx at the SOC of Pakistan’s national telecom regulator. I’m also a Wazuh Ambassador.</p>
-      <ul class="links">
-        <li><a href="https://github.com/albab-42">GitHub</a></li>
-        <li><a href="https://www.linkedin.com/in/muhammadalbab42">LinkedIn</a></li>
-        <li><a href="mailto:m.albab.4.2@gmail.com">Email</a></li>
-        <li><a href="Muhammad_Albab_Hussain_CV.pdf">Résumé (PDF)</a></li>
-      </ul>
-    </div>
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="Home">
+      <svg width="26" height="26" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 4l9.5 3.8v7.3c0 5.7-3.9 9.7-9.5 11.6C10.4 24.8 6.5 20.8 6.5 15.1V7.8L16 4z" fill="rgba(76,157,255,.12)" stroke="#4C9DFF" stroke-width="2"/><path d="M12.5 13l3.2 2.7-3.2 2.7M17.5 19h3" fill="none" stroke="#2DD4EF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span>albab-42</span>
+    </a>
+    <nav class="nav-links" aria-label="Sections">
+      <a href="#experience">Experience</a>
+      <a href="#projects">Projects</a>
+      <a href="#skills">Skills</a>
+      <a href="#credentials">Credentials</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <a class="btn btn-ghost btn-sm" href="resume.pdf">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>
+      Résumé
+    </a>
+  </div>
+</header>
 
-    <figure class="specimen" aria-labelledby="specimen-caption">
-      <div class="sheet">
-<pre class="event" tabindex="0"><code>{"win": {
-  "system": {
-    "channel": "Microsoft-Windows-Sysmon/Operational",
-    "eventID": "<mark class="hl-mint" style="--d:.35s">1</mark>" },
-  "eventdata": {
-    "image": "<mark class="hl-pink" style="--d:.6s">C:\\Users\\Public\\svchost.exe</mark>",
-    "parentImage": "<mark class="hl-sky" style="--d:.85s">C:\\Windows\\explorer.exe</mark>",
-    "hashes": "<mark class="hl-yellow" style="--d:1.1s">SHA256=4F1C0A9E…B27D</mark>",
-    "user": "LAB\\analyst" }}}</code></pre>
-<pre class="trace" tabindex="0"><samp><span class="step" style="--d:1.5s"><span class="star">**</span>Phase 1: Completed pre-decoding.</span>
-<span class="step" style="--d:1.75s"><span class="star">**</span>Phase 2: Completed decoding.
-	name: 'windows_eventchannel'
-	win.system.eventID: '<mark class="hl-mint">1</mark>'
-	win.eventdata.image: '<mark class="hl-pink">C:\Users\Public\svchost.exe</mark>'
-	win.eventdata.parentImage: '<mark class="hl-sky">C:\Windows\explorer.exe</mark>'
-	win.eventdata.hashes: '<mark class="hl-yellow">SHA256=4F1C0A9E…B27D</mark>'</span>
-<span class="step" style="--d:2.05s"><span class="star">**</span>Phase 3: Completed filtering (rules).
-	id: '100410'
-	level: '14'
-	description: 'Masqueraded svchost.exe, MISP hash match'
-	groups: '['sysmon', 'misp', 'masquerading']'
-	mitre.id: '['T1036.005']'</span>
-<span class="fired" style="--d:2.45s"><span class="star">**</span>Alert to be generated.</span></samp></pre>
+<main id="main">
+  <div class="wrap" id="top">
+
+    <!-- Hero -->
+    <section class="hero" aria-labelledby="name">
+      <div>
+        <p class="status"><span class="pulse" aria-hidden="true"></span>Security Engineer (L2) at Ebryx</p>
+        <h1 id="name">Muhammad Albab Hussain</h1>
+        <p class="role"><b>Detection engineering</b>, SIEM and incident response</p>
+        <p class="lede">I build and tune the detections a SOC runs on: Wazuh and ElastAlert rules, the decoders and integrations that feed them, and the L2 investigations that follow when they fire. Resident SIEM engineer at the SOC of Pakistan’s national telecom regulator, and a Wazuh Ambassador.</p>
+        <div class="cta">
+          <a class="btn btn-primary" href="#projects">View projects</a>
+          <a class="btn btn-ghost" href="Muhammad_Albab_Hussain_CV.pdf">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>
+            Download résumé
+          </a>
+        </div>
+        <ul class="socials">
+          <li><a href="https://github.com/albab-42"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 18l6-6-6-6M8 6l-6 6 6 6"/></svg>github.com/albab-42</a></li>
+          <li><a href="https://www.linkedin.com/in/muhammadalbab42"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>LinkedIn</a></li>
+          <li><a href="mailto:m.albab.4.2@gmail.com"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>m.albab.4.2@gmail.com</a></li>
+        </ul>
       </div>
-      <figcaption id="specimen-caption">An example of the work: a lab Sysmon event run through wazuh-logtest, decoded, and caught by a custom rule mapped to MITRE ATT&amp;CK.</figcaption>
-    </figure>
-  </header>
 
-  <main id="main">
+      <figure class="console" aria-labelledby="console-cap">
+        <div class="console-bar" aria-hidden="true">
+          <span class="tab on">wazuh-logtest</span><span class="tab">sysmon.json</span><span class="sev">level 14</span>
+        </div>
+<pre class="event" tabindex="0"><code>{<span class="k">"win"</span>: {
+  <span class="k">"system"</span>: {
+    <span class="k">"channel"</span>: "Microsoft-Windows-Sysmon/Operational",
+    <span class="k">"eventID"</span>: "<mark class="m1" style="--d:.45s">1</mark>" },
+  <span class="k">"eventdata"</span>: {
+    <span class="k">"image"</span>: "<mark class="m2" style="--d:.7s">C:\\Users\\Public\\svchost.exe</mark>",
+    <span class="k">"parentImage"</span>: "<mark class="m3" style="--d:.95s">C:\\Windows\\explorer.exe</mark>",
+    <span class="k">"hashes"</span>: "<mark class="m4" style="--d:1.2s">SHA256=4F1C0A9E…B27D</mark>" }}}</code></pre>
+<pre class="trace" tabindex="0"><samp><span class="step" style="--d:1.55s"><span class="dim">**</span>Phase 1: Completed pre-decoding.</span>
+<span class="step" style="--d:1.8s"><span class="dim">**</span>Phase 2: Completed decoding.
+	<span class="k">name</span>: 'windows_eventchannel'
+	<span class="k">win.eventdata.image</span>: '<mark class="m2">C:\Users\Public\svchost.exe</mark>'
+	<span class="k">win.eventdata.hashes</span>: '<mark class="m4">SHA256=4F1C0A9E…B27D</mark>'</span>
+<span class="step" style="--d:2.1s"><span class="dim">**</span>Phase 3: Completed filtering (rules).
+	<span class="k">id</span>: '100410'    <span class="k">level</span>: '14'
+	<span class="k">description</span>: 'Masqueraded svchost.exe, MISP hash match'
+	<span class="k">mitre.id</span>: '['T1036.005']'</span>
+<span class="fired" style="--d:2.5s">**Alert to be generated.</span></samp></pre>
+        <figcaption id="console-cap">Lab example: a Sysmon event decoded by wazuh-logtest and caught by a custom, ATT&amp;CK-mapped rule.</figcaption>
+      </figure>
+    </section>
 
-    <section class="section" id="experience" aria-labelledby="h-experience">
-      <h2 id="h-experience">Experience</h2>
-      <ol class="entries">
-        <li class="entry">
-          <p class="when">Jul 2025 – present</p>
-          <h3>Security Engineer <span class="org">at Ebryx (Pvt.) Ltd.</span></h3>
-          <p class="context">Resident SIEM engineer (L1/L2) at the SOC of Pakistan’s national telecom regulator, Islamabad.</p>
+    <!-- KPIs -->
+    <section class="kpis" aria-label="Impact at a glance">
+      <div class="kpi" style="--c: var(--blue)"><div class="num" data-count="73" data-suffix="%">73%</div><p class="label">Alert volume reduction across the SOC</p><div class="meter"><span style="--w:73%"></span></div></div>
+      <div class="kpi" style="--c: var(--cyan)"><div class="num" data-count="550" data-suffix="+">550+</div><p class="label">Custom Wazuh and ElastAlert rules and decoders</p><div class="meter"><span style="--w:88%"></span></div></div>
+      <div class="kpi" style="--c: var(--amber)"><div class="num" data-count="250" data-suffix="+">250+</div><p class="label">L2 investigations resolved to root cause</p><div class="meter"><span style="--w:64%"></span></div></div>
+      <div class="kpi" style="--c: var(--green)"><div class="num" data-count="338" data-suffix="">338</div><p class="label">Endpoints running the agent package I built</p><div class="meter"><span style="--w:78%"></span></div></div>
+    </section>
+
+    <!-- Experience -->
+    <section class="block" id="experience" aria-labelledby="h-exp">
+      <div class="head">
+        <p class="path">~/experience</p>
+        <h2 id="h-exp">Experience</h2>
+      </div>
+      <ol class="timeline">
+        <li class="job now">
+          <div class="job-top">
+            <h3>Security Engineer (L2) <span class="org">at Ebryx</span><span class="pill">Current</span></h3>
+            <span class="when">Jul 2025 – present</span>
+          </div>
+          <p class="ctx">Resident SIEM engineer at the SOC of Pakistan’s national telecom regulator, Islamabad.</p>
           <ul>
-            <li>Designed and tuned 550+ custom Wazuh and ElastAlert rules and decoders, mapped to MITRE ATT&amp;CK, and cut alert volume by 73%.</li>
-            <li>Expanded detection coverage across 8 integrated platforms, from firewall, email security and network IDS to Sysmon endpoint telemetry, with MISP threat intelligence wired into the detection pipeline.</li>
-            <li>Resolved 250+ L2 investigations to root cause.</li>
-            <li>Rolled out endpoint detection to 338 Windows hosts with a custom NSIS installer that bundles the Wazuh agent, Sysmon and a hardened configuration, giving host telemetry, file integrity monitoring and active response from one package.</li>
-            <li>Wrote the SOC’s operations manual: L1, L2 and engineering workflows across 14 dashboards and the platform’s major integrations.</li>
-            <li>Sole engineering liaison to client leadership, owning escalation paths, status reporting and the platform’s upgrade roadmap.</li>
+            <li>Engineered and tuned 550+ custom Wazuh and ElastAlert rules and decoders mapped to MITRE ATT&amp;CK, cutting alert volume by 73%.</li>
+            <li>Packaged and deployed detection tooling to 338 Windows endpoints: a custom NSIS installer bundling the Wazuh agent, Sysmon and a hardened configuration for host telemetry, FIM and automated active response.</li>
+            <li>Resolved 250+ L2 investigations to root cause, including LOLBin masquerading and hash-triage malware cases.</li>
+            <li>Integrated 8 platforms into the detection pipeline, spanning firewall, email security, network IDS, threat intelligence and SOAR.</li>
+            <li>Trained the in-house analysts to run the platform independently, making L1 escalation-to-resolution 60% faster; primary engineering liaison to client leadership.</li>
+          </ul>
+          <ul class="chips" aria-label="Stack">
+            <li class="chip">Wazuh</li><li class="chip">ElastAlert</li><li class="chip">Sysmon</li><li class="chip">MISP</li><li class="chip">OpenSearch</li><li class="chip">MITRE ATT&amp;CK</li>
           </ul>
         </li>
-        <li class="entry">
-          <p class="when">Feb 2025 – Jul 2025</p>
-          <h3>Cyber Security Engineer (part-time) <span class="org">at Finova Solutions</span></h3>
+        <li class="job">
+          <div class="job-top">
+            <h3>Cyber Security Engineer (part-time) <span class="org">at Finova Solutions</span></h3>
+            <span class="when">Feb 2025 – Jul 2025</span>
+          </div>
           <ul>
-            <li>Embedded security controls into client IT delivery across three engagements.</li>
-            <li>Drafted security policies and control baselines, turning ISO 27001 practices into operational requirements for development and deployment workflows.</li>
+            <li>Authored security policies and control baselines across three client environments, translating ISO 27001 practices into operational requirements for development and deployment workflows.</li>
           </ul>
         </li>
-        <li class="entry">
-          <p class="when">Jun 2022 – Sep 2022</p>
-          <h3>SOC Analyst Intern (L1) <span class="org">at SecurityExperts.pk</span></h3>
+        <li class="job">
+          <div class="job-top">
+            <h3>SOC Analyst Intern (L1) <span class="org">at SecurityExperts.pk</span></h3>
+            <span class="when">Jun 2022 – Sep 2022</span>
+          </div>
           <ul>
             <li>Monitored SIEM alerts and packet activity on live client environments, handling L1 triage and escalation under analyst supervision.</li>
           </ul>
@@ -317,121 +398,185 @@
       </ol>
     </section>
 
-    <section class="section" id="projects" aria-labelledby="h-projects">
-      <h2 id="h-projects">Projects</h2>
-      <div class="projects">
+    <!-- Projects -->
+    <section class="block" id="projects" aria-labelledby="h-proj">
+      <div class="head">
+        <p class="path">~/projects</p>
+        <h2 id="h-proj">Projects</h2>
+        <p>Detection work I can show in full, plus the redacted reference manual.</p>
+      </div>
+      <div class="grid">
 
-        <article class="project">
-          <h3>Wazuh and MISP threat-intel detection build</h3>
-          <p class="what">A Wazuh SIEM wired to a MISP intelligence feed, firing custom alerts when endpoint activity matches a known indicator</p>
-          <p>A multi-node build: a Wazuh manager with Linux and Windows agents, and MISP running as a Docker stack as the threat-intelligence backend. I wrote two-tier decoders to parse the intel logs, a parent decoder that keys on the log source and a child that pulls the indicator out with a regex.</p>
-          <p>Three custom rules match endpoint activity against MISP indicators: source IPs against a blocklist, Sysmon DNS queries against known command-and-control domains, and Sysmon process hashes against known-malware hashes. Each rule is tagged with its MITRE ATT&amp;CK technique, and I validated the detection logic with wazuh-logtest before going live.</p>
-          <p class="stack">Wazuh, MISP, Sysmon, Docker, custom decoders and rules, MITRE ATT&amp;CK</p>
-          <!-- Add once a sanitized write-up or config repo is public:
-          <p class="project-links"><a href="https://github.com/albab-42/wazuh-misp-detection">Source on GitHub</a></p> -->
+        <article class="card feature">
+          <div class="card-top">
+            <span class="icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3.2v6c0 4.8-3.3 8-8 9.8-4.7-1.8-8-5-8-9.8v-6L12 3z"/><path d="M9 12l2 2 4-4"/></svg></span>
+            <div><h3>Wazuh and MISP threat-intel detection build</h3><p class="sub">Featured build</p></div>
+          </div>
+          <p class="desc">A multi-node Wazuh deployment with Linux and Windows agents and MISP running in Docker as the threat-intelligence backend. I wrote two-tier decoders to parse the intel logs, then three correlation rules that fire when endpoint activity matches a MISP indicator. Every rule was validated with wazuh-logtest before going live.</p>
+          <ul class="chips" aria-label="Stack">
+            <li class="chip">Wazuh</li><li class="chip">MISP</li><li class="chip">Sysmon</li><li class="chip">Docker</li><li class="chip">Custom decoders</li>
+          </ul>
+          <div class="side">
+            <h4>Detection rules</h4>
+            <div class="rule"><code>IP</code><span>Source IP on the MISP blocklist</span></div>
+            <div class="rule"><code>DNS</code><span>Sysmon DNS query to a known C2 domain</span></div>
+            <div class="rule"><code>HASH</code><span>Process hash matches known malware</span></div>
+            <ul class="chips" aria-label="MITRE ATT&amp;CK techniques">
+              <li class="chip att">T1071.001</li><li class="chip att">T1071.004</li><li class="chip att">T1204.002</li>
+            </ul>
+          </div>
+          <!-- Add once a sanitized repo is public:
+          <div class="links"><a class="btn btn-ghost btn-sm" href="https://github.com/albab-42/wazuh-misp-detection">Source on GitHub</a></div> -->
         </article>
 
-        <article class="project">
-          <h3>SentinelGuard</h3>
-          <p class="what">Phishing detection framework, a three-person final-year project at FAST-NUCES (2024)</p>
-          <p>A browser extension and Flask web app that flag phishing emails, malicious URLs and suspicious files with machine-learning models, and give each visited site a safety score. A dashboard shows detections as they happen.</p>
-          <p class="stack">Python, Flask, scikit-learn, TensorFlow, browser extension</p>
-          <!-- <p class="project-links"><a href="https://github.com/albab-42/sentinelguard">Source on GitHub</a></p> -->
+        <article class="card">
+          <div class="card-top">
+            <span class="icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="6" r="2.5"/><circle cx="6" cy="18" r="2.5"/><circle cx="18" cy="8" r="2.5"/><path d="M6 8.5v7M18 10.5c0 4-3 6-9.5 6.5"/></svg></span>
+            <div><h3>Wazuh 5.0 rule migration</h3><p class="sub">Open source, 2026 to present</p></div>
+          </div>
+          <p class="desc">Converting Wazuh detection rules to the new rule syntax for Wazuh 5.0, as part of the Wazuh Ambassador program.</p>
+          <ul class="chips"><li class="chip tag">Open source</li><li class="chip">Wazuh</li><li class="chip">Detection content</li></ul>
+          <!-- <div class="links"><a class="btn btn-ghost btn-sm" href="PASTE-PR-OR-REPO-LINK">View contributions</a></div> -->
         </article>
 
-        <article class="project">
-          <h3>Sentinel SIEM operations manual</h3>
-          <p class="what">Redacted public edition of a production SOC manual</p>
-          <p>The operations manual I wrote for a Wazuh-based SOC, redacted for public reading: L1, L2 and engineering workflows across its dashboards and the platform’s major integrations.</p>
-          <p class="stack">Wazuh, ElastAlert, SOC operations, technical writing</p>
-          <p class="project-links"><a href="siem-premium plan.pdf">Read the manual (PDF)</a></p>
+        <article class="card">
+          <div class="card-top">
+            <span class="icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5v14z"/><path d="M8 7h8M8 11h6"/></svg></span>
+            <div><h3>Sentinel SIEM operations manual</h3><p class="sub">Redacted sample</p></div>
+          </div>
+          <p class="desc">A reference manual for a customised Wazuh SIEM: tiered L1, L2 and engineer workflows, a dashboard reference, integration runbooks for firewall, email-gateway and network IDS sources, troubleshooting and a RACI.</p>
+          <ul class="chips"><li class="chip">Wazuh</li><li class="chip">ElastAlert</li><li class="chip">SOC operations</li><li class="chip">Technical writing</li></ul>
+          <div class="links"><a class="btn btn-ghost btn-sm" href="sentinel-manual.pdf">Read the manual (PDF)</a></div>
         </article>
 
-        <!-- Ready to go once the repo is public:
-        <article class="project">
-          <h3>Detection rules</h3>
-          <p class="what">Wazuh, Sigma and ElastAlert rules, each tested against lab telemetry</p>
-          <p>Rules mapped to MITRE ATT&amp;CK, each shipped with a sample event and the rule ID it should fire, checked with wazuh-logtest in GitHub Actions. Sigma conversions credit the original authors.</p>
-          <p class="stack">Wazuh, Sigma, ElastAlert, Sysmon, MISP, GitHub Actions</p>
-          <p class="project-links"><a href="https://github.com/albab-42/detection-rules">Source on GitHub</a></p>
+        <article class="card">
+          <div class="card-top">
+            <span class="icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/><path d="M16.5 15.5l2 2"/></svg></span>
+            <div><h3>SentinelGuard</h3><p class="sub">Team final-year project, FAST-NUCES, 2024</p></div>
+          </div>
+          <p class="desc">A browser extension and Flask web app, built by a team of three, that flag phishing emails, malicious URLs and suspicious files with machine-learning models and give each visited site a safety score.</p>
+          <ul class="chips"><li class="chip">Python</li><li class="chip">Flask</li><li class="chip">scikit-learn</li><li class="chip">TensorFlow</li></ul>
+          <!-- <div class="links"><a class="btn btn-ghost btn-sm" href="https://github.com/albab-42/sentinelguard">Source on GitHub</a></div> -->
         </article>
-        -->
 
       </div>
     </section>
 
-    <section class="section" id="skills" aria-labelledby="h-skills">
-      <h2 id="h-skills">Skills</h2>
-      <dl class="skills">
-        <div><dt>Detection engineering</dt><dd>Wazuh rules and decoders, ElastAlert, Sigma, correlation and threshold tuning, MITRE ATT&amp;CK mapping</dd></div>
-        <div><dt>Telemetry and integrations</dt><dd>Sysmon, Windows audit policy, Palo Alto, Barracuda, Suricata, MISP, Filebeat, Wazuh indexer</dd></div>
-        <div><dt>SOC operations</dt><dd>L2 investigation and root-cause analysis, alert triage, SOAR playbook handoff, runbooks and analyst training material</dd></div>
-        <div><dt>Automation</dt><dd>Python, Flask, NSIS, Playwright</dd></div>
-        <div><dt>Assessment and forensics</dt><dd>Penetration testing, packet analysis, memory forensics, static malware analysis</dd></div>
-        <div><dt>Cloud and governance</dt><dd>AWS, Azure, ISO 27001 policies and controls</dd></div>
-      </dl>
-    </section>
-
-    <section class="section" id="community" aria-labelledby="h-community">
-      <h2 id="h-community">Open source and community</h2>
-      <ul class="entries">
-        <li class="entry">
-          <h3>Wazuh Ambassador</h3>
-          <p>Part of Wazuh’s ambassador program. Currently converting detection rules to the new rule syntax for Wazuh 5.0.</p>
-          <!-- <p class="project-links"><a href="https://github.com/wazuh">My contributions</a></p> -->
-        </li>
-        <li class="entry">
-          <p class="when">2022</p>
-          <h3>NASCON CTF <span class="org">at FAST-NUCES</span></h3>
-          <p>Organized one of Punjab’s largest capture-the-flag competitions.</p>
-        </li>
-        <li class="entry">
-          <h3>AniCon</h3>
-          <p>Led a 90-person crew across nine teams for the Japanese Embassy-sponsored anime convention.</p>
-        </li>
-      </ul>
-    </section>
-
-    <section class="section" id="education" aria-labelledby="h-education">
-      <h2 id="h-education">Education and certifications</h2>
-      <div>
-        <ul class="entries">
-          <li class="entry">
-            <p class="when">2020 – 2025</p>
-            <h3>BS Cyber Security <span class="org">at FAST-NUCES, Islamabad</span></h3>
-          </li>
-          <li class="entry">
-            <p class="when">2021 – 2022</p>
-            <h3>Certificate of Technical Studies, Cyber Security <span class="org">at NAVTTC, NSU Islamabad</span></h3>
-          </li>
-        </ul>
-        <ul class="certs">
-          <li>Microsoft Certified: Azure Fundamentals (AZ-900)<!-- , <a href="PASTE-MICROSOFT-LEARN-SHARE-LINK">verify</a> --></li>
-          <li>Microsoft Certified: Security, Compliance, and Identity Fundamentals (SC-900)<!-- , <a href="PASTE-MICROSOFT-LEARN-SHARE-LINK">verify</a> --></li>
-          <li>AWS Academy Cloud Foundations and Cloud Security Foundations</li>
-          <!-- Add once passed, with CompTIA's verification link:
-          <li>CompTIA CySA+, <a href="PASTE-VERIFY-LINK">verify</a></li>
-          -->
-        </ul>
+    <!-- Skills -->
+    <section class="block" id="skills" aria-labelledby="h-skills">
+      <div class="head">
+        <p class="path">~/skills</p>
+        <h2 id="h-skills">Skills</h2>
+      </div>
+      <div class="skills">
+        <div class="skill">
+          <h3><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg>Detection and SIEM</h3>
+          <ul class="chips"><li class="chip">Wazuh (SIEM/XDR)</li><li class="chip">ElastAlert</li><li class="chip">Sigma</li><li class="chip">MITRE ATT&amp;CK</li><li class="chip">Elastic / OpenSearch</li><li class="chip">Sysmon</li><li class="chip">Custom rules and decoders</li></ul>
+        </div>
+        <div class="skill">
+          <h3><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>Security operations</h3>
+          <ul class="chips"><li class="chip">L2 investigation</li><li class="chip">Log analysis</li><li class="chip">MISP</li><li class="chip">VirusTotal</li><li class="chip">CTM360</li><li class="chip">SOAR (SIRP)</li><li class="chip">24x7 monitoring</li><li class="chip">SOC training</li></ul>
+        </div>
+        <div class="skill">
+          <h3><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="20" height="7" rx="2"/><rect x="2" y="14" width="20" height="7" rx="2"/><path d="M6 6.5h.01M6 17.5h.01"/></svg>Platforms and network</h3>
+          <ul class="chips"><li class="chip">Palo Alto</li><li class="chip">Barracuda</li><li class="chip">Suricata (NIDS)</li><li class="chip">Firewall policy and ACLs</li><li class="chip">VPN / IPSec</li></ul>
+        </div>
+        <div class="skill">
+          <h3><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 17l6-5-6-5M12 19h8"/></svg>Automation and governance</h3>
+          <ul class="chips"><li class="chip">Python</li><li class="chip">Flask</li><li class="chip">NSIS</li><li class="chip">ISO 27001</li><li class="chip">AWS</li><li class="chip">Azure</li></ul>
+        </div>
       </div>
     </section>
 
-    <section class="section" id="outside" aria-labelledby="h-outside">
-      <h2 id="h-outside">Outside work</h2>
-      <p>D&amp;D campaigns, story-driven games like Metro, Alien: Isolation and Halo, and a lot of One Piece. I’m also building a community app for introverts into anime and pop culture.</p>
+    <!-- Credentials -->
+    <section class="block" id="credentials" aria-labelledby="h-cred">
+      <div class="head">
+        <p class="path">~/credentials</p>
+        <h2 id="h-cred">Credentials and community</h2>
+      </div>
+      <div class="creds">
+        <div class="cred">
+          <h3><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="9" r="6"/><path d="M8.2 13.9L7 22l5-3 5 3-1.2-8.1"/></svg>Certifications</h3>
+          <ul class="list">
+            <li class="hl"><strong>Wazuh Ambassador</strong><span>Wazuh</span></li>
+            <li><strong>Security, Compliance, and Identity Fundamentals (SC-900)</strong><span>Microsoft</span></li>
+            <li><strong>Azure Fundamentals (AZ-900)</strong><span>Microsoft</span></li>
+            <li><strong>CySA+<span class="status-chip">Scheduled Oct 2026</span></strong><span>CompTIA</span></li>
+          </ul>
+        </div>
+        <div class="cred">
+          <h3><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 10L12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 2 9 2 12 0v-5"/></svg>Education</h3>
+          <ul class="list">
+            <li><strong>BS Cyber Security</strong><span>FAST-NUCES, Islamabad, 2020 – 2025</span></li>
+            <li><strong>Certificate of Technical Studies, Cyber Security</strong><span>NAVTTC, NSU Islamabad, 2021 – 2022</span></li>
+          </ul>
+        </div>
+        <div class="cred">
+          <h3><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>Community</h3>
+          <ul class="list">
+            <li><strong>NASCON 2022 CTF</strong><span>Organized one of Punjab’s largest capture-the-flag competitions</span></li>
+            <li><strong>AniCon</strong><span>Led a 90-person crew across nine teams for the Japanese Embassy-sponsored event</span></li>
+          </ul>
+        </div>
+      </div>
     </section>
 
-  </main>
+    <!-- Contact -->
+    <section class="block" id="contact" aria-labelledby="h-contact">
+      <div class="head">
+        <p class="path">~/contact</p>
+        <h2 id="h-contact">Get in touch</h2>
+      </div>
+      <div class="contact">
+        <div class="card">
+          <h3>Roles and collaborations</h3>
+          <p class="desc">Detection engineering, SIEM and SOC work. Email is the fastest way to reach me.</p>
+          <div class="links">
+            <a class="btn btn-primary btn-sm" href="mailto:m.albab.4.2@gmail.com">Email me</a>
+            <a class="btn btn-ghost btn-sm" href="https://www.linkedin.com/in/muhammadalbab42">LinkedIn</a>
+          </div>
+        </div>
+        <div class="card alt">
+          <h3>Freelance Wazuh and SIEM work</h3>
+          <p class="desc">Deployment, MISP integration, custom rules and decoders, and tuning a noisy SIEM into a useful one.</p>
+          <div class="links">
+            <a class="btn btn-ghost btn-sm" href="mailto:m.albab.4.2@gmail.com?subject=Wazuh%20project">Discuss a project</a>
+          </div>
+        </div>
+      </div>
+    </section>
 
-  <footer class="section footer" id="contact" aria-labelledby="h-contact">
-    <h2 id="h-contact">Contact</h2>
-    <div>
-      <p>Email is best: <a href="mailto:m.albab.4.2@gmail.com">m.albab.4.2@gmail.com</a>. I’m also on <a href="https://www.linkedin.com/in/muhammadalbab42">LinkedIn</a> and <a href="https://github.com/albab-42">GitHub</a>.</p>
-      <p>I also take on freelance Wazuh and SIEM deployment work. If that’s useful, email me.</p>
-      <p class="small">Islamabad, Pakistan</p>
-    </div>
-  </footer>
+  </div>
+</main>
 
-</div>
+<footer>
+  <div class="wrap">
+    <span>© 2026 Muhammad Albab Hussain, Islamabad</span>
+    <span>Off the clock: D&amp;D, story-driven games and too much One Piece.</span>
+  </div>
+</footer>
+
+<script>
+  // Count-up for the impact numbers. The final values are already in the HTML, so this is optional polish.
+  (function () {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) return;
+    var nums = document.querySelectorAll('.kpi .num[data-count]');
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        io.unobserve(e.target);
+        var el = e.target, end = +el.dataset.count, suf = el.dataset.suffix || '', t0 = null, dur = 1100;
+        function step(t) {
+          if (!t0) t0 = t;
+          var p = Math.min((t - t0) / dur, 1), v = Math.round(end * (1 - Math.pow(1 - p, 3)));
+          el.textContent = v + suf;
+          if (p < 1) requestAnimationFrame(step);
+        }
+        requestAnimationFrame(step);
+      });
+    }, { threshold: 0.5 });
+    nums.forEach(function (n) { io.observe(n); });
+  })();
+</script>
 </body>
 </html>
