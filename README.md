@@ -1,17 +1,49 @@
-<!-- Goes in a public repo named exactly albab-42 (your GitHub username). -->
+# albab-42.github.io
 
-## Muhammad Albab Hussain
+Source for my portfolio at **[albab-42.github.io](https://albab-42.github.io)**.
 
-Security engineer in Islamabad, working at the detection end of the SOC. I write and tune Wazuh and ElastAlert rules, build the decoders and integrations that feed them, and investigate what they catch.
+A single static page — no build step, no dependencies. GitHub Pages serves
+`index.html` straight from the repository root, so a push to the default branch
+is the deploy.
 
-Right now I'm a resident SIEM engineer with Ebryx, and a Wazuh Ambassador helping convert detection rules to the new rule syntax for Wazuh 5.0.
+```
+index.html                      the whole site (inline CSS + ~40 lines of optional JS)
+Muhammad_Albab_Hussain_CV.pdf   résumé, linked from the nav and hero
+sentinel-manual.pdf             redacted SIEM operations manual, linked from Projects
+assets/                         drop-in images — see assets/README.md
+```
+
+## About me
+
+Security Engineer (SOC Analyst L2) at Ebryx, working at the detection end of the
+SOC. I write and tune Wazuh and ElastAlert rules, build the decoders and
+integrations that feed them, and investigate what they catch. Deployed to
+Pakistan's telecom regulator (PTA), and a Wazuh Ambassador.
 
 **What I work with**
 
 - Detection: Wazuh rules and decoders, ElastAlert, Sigma, MITRE ATT&CK mapping
-- Telemetry and integrations: Sysmon, Windows audit policy, Suricata, Palo Alto, Barracuda, MISP
+- Telemetry and integrations: Sysmon, Windows audit policy, Suricata, Palo Alto, Barracuda, MISP, VirusTotal, SOAR (SIRP)
 - Automation: Python, Flask, NSIS
+
+CompTIA CySA+ · Wazuh Ambassador · Microsoft SC-900 · Microsoft AZ-900
 
 Open to freelance Wazuh and SIEM deployment work.
 
-More on my [portfolio](https://albab-42.github.io), on [LinkedIn](https://www.linkedin.com/in/muhammadalbab42), or by [email](mailto:m.albab.4.2@gmail.com).
+[LinkedIn](https://www.linkedin.com/in/muhammadalbab42) · [email](mailto:m.albab.4.2@gmail.com)
+
+## Editing
+
+- **Add a project** — copy one `<article class="card">` block inside `#projects`.
+- **Add a job** — copy one `<li class="job">` block inside `#experience`.
+- **Swap an image** — every placeholder carries an HTML comment with the exact
+  path and pixel dimensions. `assets/README.md` lists them all.
+- **Colours and spacing** — the design tokens are at the top of `<style>`
+  (section 1). Accents are semantic: blue = detection, cyan = telemetry,
+  amber = ATT&CK, green = verified, rose = alerts, violet = tooling.
+
+To preview locally:
+
+```bash
+python3 -m http.server 8000
+```
