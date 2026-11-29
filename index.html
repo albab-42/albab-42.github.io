@@ -392,9 +392,6 @@
   .kpi .num { font-size: clamp(1.95rem, 1.5rem + 1.6vw, 2.6rem); font-weight: 700;
     letter-spacing: -0.035em; line-height: 1.1; font-variant-numeric: tabular-nums; }
   .kpi .label { margin-top: 0.25rem; font-size: 0.88rem; color: var(--text-3); line-height: 1.45; }
-  .meter { height: 4px; margin-top: 0.95rem; border-radius: 2px;
-    background: rgba(255, 255, 255, 0.07); overflow: hidden; }
-  .meter span { display: block; height: 100%; width: var(--w); background: var(--c); border-radius: 2px; }
 
   .kpis-sub { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: var(--gap) 0 0; padding: 0; list-style: none; }
   .kpis-sub li { display: inline-flex; align-items: baseline; gap: 0.45rem;
@@ -555,6 +552,11 @@
 
   /* Project diagram image */
   .diagram-wrap { display: block; }
+  /* Portrait artwork must not be upscaled into the full-width feature slot. */
+  .diagram.topology { max-width: 480px; margin-inline: auto; }
+  /* Mirrors the <picture> switch: below 40rem the 500px-wide narrow variant is
+     served, and it must never be stretched past its design width either. */
+  @media (max-width: 40rem) { .diagram-wrap .diagram { max-width: 500px; margin-inline: auto; } }
   .diagram { display: block; width: 100%; height: auto; border-radius: var(--r);
     border: 1px solid var(--line); background: var(--surface-3); }
   .ph svg { color: var(--text-4); }
@@ -742,21 +744,21 @@
 <pre class="event" tabindex="0"><code>{<span class="k">"win"</span>: {
   <span class="k">"system"</span>: {
     <span class="k">"channel"</span>: "Microsoft-Windows-Sysmon/Operational",
-    <span class="k">"eventID"</span>: "<mark class="m1" style="--d:.45s">1</mark>" },
+    <span class="k">"eventID"</span>: "<mark class="m1" style="--d:.15s">1</mark>" },
   <span class="k">"eventdata"</span>: {
-    <span class="k">"image"</span>: "<mark class="m2" style="--d:.7s">C:\\Users\\Public\\svchost.exe</mark>",
-    <span class="k">"parentImage"</span>: "<mark class="m3" style="--d:.95s">C:\\Windows\\explorer.exe</mark>",
-    <span class="k">"hashes"</span>: "<mark class="m4" style="--d:1.2s">SHA256=4F1C0A9E…B27D</mark>" }}}</code></pre>
-<pre class="trace" tabindex="0"><samp><span class="step" style="--d:1.55s"><span class="dim">**</span>Phase 1: Completed pre-decoding.</span>
-<span class="step" style="--d:1.8s"><span class="dim">**</span>Phase 2: Completed decoding.
+    <span class="k">"image"</span>: "<mark class="m2" style="--d:.3s">C:\\Users\\Public\\svchost.exe</mark>",
+    <span class="k">"parentImage"</span>: "<mark class="m3" style="--d:.45s">C:\\Windows\\explorer.exe</mark>",
+    <span class="k">"hashes"</span>: "<mark class="m4" style="--d:.6s">SHA256=4F1C0A9E…B27D</mark>" }}}</code></pre>
+<pre class="trace" tabindex="0"><samp><span class="step" style="--d:.7s"><span class="dim">**</span>Phase 1: Completed pre-decoding.</span>
+<span class="step" style="--d:.85s"><span class="dim">**</span>Phase 2: Completed decoding.
 	<span class="k">name</span>: 'windows_eventchannel'
 	<span class="k">win.eventdata.image</span>: '<mark class="m2">C:\Users\Public\svchost.exe</mark>'
 	<span class="k">win.eventdata.hashes</span>: '<mark class="m4">SHA256=4F1C0A9E…B27D</mark>'</span>
-<span class="step" style="--d:2.1s"><span class="dim">**</span>Phase 3: Completed filtering (rules).
+<span class="step" style="--d:1s"><span class="dim">**</span>Phase 3: Completed filtering (rules).
 	<span class="k">id</span>: '100410'    <span class="k">level</span>: '14'
 	<span class="k">description</span>: 'Masqueraded svchost.exe, MISP hash match'
 	<span class="k">mitre.id</span>: '['T1036.005']'</span>
-<span class="fired" style="--d:2.5s">**Alert to be generated.</span></samp></pre>
+<span class="fired" style="--d:1.15s">**Alert to be generated.</span></samp></pre>
         <figcaption id="console-cap">Lab example: a Sysmon event decoded by <code>wazuh-logtest</code> and caught by a custom, ATT&amp;CK-mapped rule.</figcaption>
       </figure>
     </section>
@@ -1019,18 +1021,22 @@
               <div><b>72%</b><span>converted, zero crashes</span></div>
               <div><b>28%</b><span>blocked, not mistranslated</span></div>
             </div>
-            <hr>
-            <h4>Interfaces</h4>
-            <ul class="chips"><li class="chip">CLI</li><li class="chip">REST API</li><li class="chip">Air-gapped web console</li></ul>
           </div>
           <!-- The wide diagram is unreadable once the card narrows, so a
-               vertically stacked variant is served below 46rem. Both are held
-               to: smallest type x smallest real render scale >= 11px. -->
+               vertically stacked variant takes over. Both are held to:
+               smallest type x smallest real render scale >= 11px.
+               The switch is at 40rem, NOT the 46rem grid breakpoint: the wide
+               file still reads above 11px down to a ~543px card, and serving
+               the 500px-wide variant too early upscales it into a huge card
+               (at 46rem it was a 1.26x upscale and a 1788px-tall card).
+               width/height on <source> reserve the swapped box, which is what
+               stops a ~509px jump when the lazy image lands. -->
           <picture class="diagram-wrap">
-            <source media="(max-width: 46rem)" srcset="assets/projects/sigmaforge-architecture-narrow.svg">
+            <source media="(max-width: 40rem)" srcset="assets/projects/sigmaforge-architecture-narrow.svg"
+                    width="500" height="1024">
             <img class="diagram" src="assets/projects/sigmaforge-architecture.svg"
                  alt="SigmaForge compiles Wazuh 4 XML, ElastAlert and SigmaHQ rules into Wazuh 5 Sigma-format rules, plus a report of the logic it blocks rather than mistranslates. It ships as a CLI, a REST API and an air-gapped web console."
-                 width="1200" height="450" loading="lazy" decoding="async">
+                 width="1200" height="470" loading="lazy" decoding="async">
           </picture>
           <!-- Uncomment once the repo is public:
           <div class="links">
@@ -1039,14 +1045,11 @@
         </article>
 
         <!-- WAZUH + MISP -->
-        <article class="card surface">
+        <article class="card surface feature">
           <div class="card-top">
             <span class="icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3.2v6c0 4.8-3.3 8-8 9.8-4.7-1.8-8-5-8-9.8v-6L12 3z"/><path d="M9 12l2 2 4-4"/></svg></span>
             <div><h3>Wazuh and MISP threat-intel build</h3><p class="sub">Multi-node lab deployment</p></div>
           </div>
-          <img class="diagram" src="assets/projects/wazuh-misp-topology.svg"
-               alt="Linux and Windows agents send telemetry to a multi-node Wazuh cluster running two-tier custom decoders; MISP in Docker feeds threat intelligence into the same cluster."
-               width="480" height="510" loading="lazy" decoding="async">
           <p class="desc">A multi-node Wazuh deployment with Linux and Windows agents and MISP running in Docker as the threat-intelligence backend. I wrote two-tier decoders to parse the intel logs, then three correlation rules that fire when endpoint activity matches a MISP indicator. Every rule was validated with <code>wazuh-logtest</code> before going live.</p>
           <div class="side">
             <h4>Detection rules</h4>
@@ -1060,6 +1063,9 @@
           <ul class="chips" aria-label="Stack">
             <li class="chip">Wazuh</li><li class="chip">MISP</li><li class="chip">Sysmon</li><li class="chip">Docker</li><li class="chip">Custom decoders</li>
           </ul>
+          <img class="diagram topology" src="assets/projects/wazuh-misp-topology.svg"
+               alt="Linux and Windows agents send telemetry to a multi-node Wazuh cluster running two-tier custom decoders; MISP in Docker feeds threat intelligence into the same cluster."
+               width="480" height="522" loading="lazy" decoding="async">
           <!-- Uncomment once a sanitised repo is public:
           <div class="links">
             <a class="btn btn-ghost btn-sm" href="https://github.com/albab-42/wazuh-misp-detection">Source on GitHub</a>
