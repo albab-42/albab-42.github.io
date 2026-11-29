@@ -19,13 +19,23 @@ row's `<span class="badge-ph">…</span>` with:
 | File | Size | Source | Status |
 |---|---|---|---|
 | `comptia-cysa-plus.png` | 256×256 | CompTIA CySA+ (CS0-004) | **supplied — live on the page** |
-| `wazuh-ambassador.png` | 128×128 or larger, square | Wazuh Ambassador programme | placeholder |
+| `wazuh-ambassador.png` | 128×128 | Wazuh square brand mark (wazuh.com) | **supplied — live on the page** |
 | `microsoft-sc-900.png` | 128×128 or larger, square | Credly — Microsoft SC-900 | placeholder |
 | `microsoft-az-900.png` | 128×128 or larger, square | Credly — Microsoft AZ-900 | placeholder |
 
-Badges display at 64×64, so supply at least 128×128 for retina screens. Issuer
-badges are drawn for light backgrounds, so `.badge` puts them on a white disc —
+Badges display at 64×64, so supply at least 128×128 for retina screens, and
 keep the PNG's transparency rather than flattening it onto a colour.
+
+Two badge styles, because issuer artwork differs:
+
+- `class="badge"` seats the image on a **white disc**. Use it for badges drawn
+  for light backgrounds, like the CompTIA and Microsoft ones.
+- `class="badge plain"` adds no backing. Use it for marks that already carry
+  their own shape and colour, like the Wazuh blue roundel — a white disc would
+  ring them in white.
+
+If Wazuh ever issues an Ambassador-specific badge, it replaces
+`wazuh-ambassador.png` with no markup change.
 
 `alt=""` is correct here: the certification name is already in the text beside
 the badge, so the image is decorative and screen readers should skip it.

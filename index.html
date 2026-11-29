@@ -388,10 +388,18 @@
      11. ABOUT
      ========================================================================== */
   .about { display: grid; gap: var(--gap); }
-  @media (min-width: 60rem) { .about { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); align-items: start; } }
+  @media (min-width: 60rem) {
+    .about { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); align-items: start; }
+    .about-lead { grid-column: 1 / -1; }   /* opening statement spans both columns */
+  }
+  /* Opening statement: set above body copy and left on an accent rail, outside
+     a card, so the section opens with a voice rather than a slab of text. */
+  .about-lead { max-width: 54rem; margin-bottom: 0.4rem; padding-left: 1.15rem;
+    border-left: 2px solid rgba(76, 157, 255, 0.5);
+    font-size: clamp(1.07rem, 1rem + 0.5vw, 1.28rem); line-height: 1.6;
+    letter-spacing: -0.012em; color: var(--text-2); }
   .about-body { display: grid; gap: 1rem; padding: 1.5rem; }
-  .about-body p { color: var(--text-2); }
-  .about-body p + p { color: var(--text-3); font-size: 0.97rem; }
+  .about-body p { color: var(--text-2); font-size: 0.97rem; }
   .pillars { display: grid; gap: 0.7rem; margin: 0; padding: 0; list-style: none; }
   .pillar { display: grid; grid-template-columns: 2.4rem minmax(0, 1fr); gap: 0 0.9rem;
     align-items: start; padding: 1.05rem 1.15rem; }
@@ -523,6 +531,9 @@
      it sits on a light disc rather than floating on the dark surface. */
   .badge { display: block; width: 4rem; height: 4rem; flex-shrink: 0; border-radius: 50%;
     background: #FFFFFF; box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.14), var(--sh-1); }
+  /* .plain: for marks that already carry their own shape and colour, so they
+     must NOT be seated on the white disc (it would ring them in white). */
+  .badge.plain { background: none; box-shadow: none; }
 
   /* Certification badge slot — 96x96 image goes here */
   .badge-ph { display: grid; place-items: center; width: 4rem; height: 4rem; flex-shrink: 0;
@@ -604,7 +615,7 @@
     background: rgba(45, 212, 239, 0.08); border: 1px solid rgba(45, 212, 239, 0.18); }
 
   /* Emphasis inside card and about copy */
-  .card p.desc b, .about-body p b { font-weight: 650; color: var(--text); }
+  .card p.desc b, .about-body p b, .about-lead b { font-weight: 650; color: var(--text); }
 
   /* IELTS overall-band block */
   .overall .meta { display: grid; gap: 0.1rem; }
@@ -747,9 +758,10 @@
         <h2 id="h-about">About</h2>
       </div>
       <div class="about">
+        <p class="about-lead">I&rsquo;m a <b>CompTIA CySA+ certified</b> Security Engineer at <b>Ebryx</b>, deployed as the resident SIEM engineer in the <b>Pakistan Telecommunication Authority</b>&rsquo;s 24&times;7 SOC. Most of my work sits at the detection end: writing Wazuh and ElastAlert rules and decoders, building the integrations that feed them, and standing behind them when they fire.</p>
         <div class="about-body surface">
-          <p>Security Engineer (SOC Analyst L2) at <b>Ebryx</b> with 3+ years in security, defending critical national infrastructure in a 24&times;7 SOC. I&rsquo;m deployed to Pakistan&rsquo;s telecom regulator, the <b>Pakistan Telecommunication Authority (PTA)</b>, where I triage alerts, hunt threats, respond to incidents and tune detections on its Wazuh SIEM &mdash; and monitor the sector-wide National Telecom SOC.</p>
-          <p>Most of my work sits at the detection end of the SOC: writing the rules and decoders, building the integrations that feed them, and then standing behind them when they fire. I&rsquo;m a <b>Wazuh Ambassador</b>, and I spend my own time on tooling for the Wazuh 4 &rarr; 5 rule-syntax migration.</p>
+          <p>That&rsquo;s meant <b>550+ rules and decoders</b> mapped to MITRE ATT&amp;CK, a <b>73% cut in alert volume</b>, and <b>250+ L2 investigations</b> taken to root cause. I built malware detection that checks Sysmon hashes through a custom VirusTotal integration and passes malicious hits to SOAR playbooks; it caught a live trojan in production. I also found logon auditing disabled domain-wide, a three-month blind spot, and drove the GPO fix.</p>
+          <p>I&rsquo;m currently redesigning the SOC&rsquo;s architecture for its <b>Wazuh 5.0 migration</b>. In my own time, as a <b>Wazuh Ambassador</b>, I&rsquo;m building <b>SigmaForge</b>, a compiler that converts Wazuh 4, ElastAlert and SigmaHQ rules into Wazuh 5&rsquo;s Sigma-based format.</p>
         </div>
         <ul class="pillars">
           <li class="pillar surface">
@@ -880,8 +892,8 @@
               </div>
             </li>
             <li class="hl">
-              <!-- assets/badges/wazuh-ambassador.png · 96×96 -->
-              <span class="badge-ph ok" aria-hidden="true"><span>WAZUH</span></span>
+              <img class="badge plain" src="assets/badges/wazuh-ambassador.png" alt=""
+                   width="64" height="64" loading="lazy" decoding="async">
               <div class="meta">
                 <strong>Wazuh Ambassador</strong>
                 <span>Wazuh &middot; community recognition programme</span>
