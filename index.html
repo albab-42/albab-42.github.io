@@ -500,7 +500,8 @@
       column-gap: 2rem; row-gap: 0.85rem; align-content: start; }
     .card.feature > .side { grid-column: 2; grid-row: 1 / span 3; align-self: start; }
     .card.feature > .ph,
-    .card.feature > .diagram { grid-column: 1 / -1; }
+    .card.feature > .diagram,
+    .card.feature > .diagram-wrap { grid-column: 1 / -1; }
   }
 
   .card-top { display: flex; align-items: center; gap: 0.75rem; }
@@ -553,6 +554,7 @@
   .ph-wide { min-height: 17rem; }
 
   /* Project diagram image */
+  .diagram-wrap { display: block; }
   .diagram { display: block; width: 100%; height: auto; border-radius: var(--r);
     border: 1px solid var(--line); background: var(--surface-3); }
   .ph svg { color: var(--text-4); }
@@ -653,6 +655,12 @@
   /* IELTS overall-band block */
   .overall .meta { display: grid; gap: 0.1rem; }
   .overall .meta strong { font-size: 0.94rem; font-weight: 600; }
+
+  /* Location and timezone: a top-three screening question for remote and Gulf
+     roles, so it is body copy, not fine print. */
+  .where { font-size: 0.93rem; color: var(--text-2); }
+  .where::before { content: ""; display: inline-block; width: 0.45rem; height: 0.45rem;
+    margin-right: 0.5rem; border-radius: 50%; background: var(--cyan); vertical-align: 0.12em; }
 
   /* Utility */
   .vh { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0;
@@ -759,7 +767,6 @@
         <div class="kpi surface" style="--c: var(--blue)">
           <div class="num" data-count="73" data-suffix="%">73%</div>
           <p class="label">Alert-volume reduction across the national telecom SOC</p>
-          <div class="meter" aria-hidden="true"><span style="--w:73%"></span></div>
         </div>
         <div class="kpi surface" style="--c: var(--cyan)">
           <div class="num" data-count="550" data-suffix="+">550+</div>
@@ -905,12 +912,12 @@
         <div class="cred surface">
           <h3><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="9" r="6"/><path d="M8.2 13.9L7 22l5-3 5 3-1.2-8.1"/></svg>Certifications</h3>
           <!--
-            Every row carries official issuer artwork. The two Microsoft rows
-            share microsoft-certified-fundamentals.svg because that is the one
-            badge Microsoft Learn issues for all Fundamentals-level certs — the
-            adjacent text names the specific exam. To use certification-specific
-            Credly art instead, drop the PNG in assets/badges/ and point that
-            row's <img src> at it; no other change is needed.
+            Every row carries official issuer artwork. Microsoft Learn issues
+            one badge for all Fundamentals-level certifications, so SC-900 and
+            AZ-900 share a single row rather than repeating identical artwork
+            twice. If certification-specific Credly art is ever wanted, split
+            this back into two <li> rows and point each <img src> at its own
+            file in assets/badges/.
           -->
           <ul class="cert-list">
             <li class="hl">
@@ -935,16 +942,9 @@
               <img class="badge plain" src="assets/badges/microsoft-certified-fundamentals.svg" alt=""
                    width="64" height="64" loading="lazy" decoding="async">
               <div class="meta">
-                <strong>Security, Compliance and Identity Fundamentals</strong>
-                <span>Microsoft &middot; SC-900</span>
-              </div>
-            </li>
-            <li>
-              <img class="badge plain" src="assets/badges/microsoft-certified-fundamentals.svg" alt=""
-                   width="64" height="64" loading="lazy" decoding="async">
-              <div class="meta">
-                <strong>Azure Fundamentals</strong>
-                <span>Microsoft &middot; AZ-900</span>
+                <strong>Microsoft Certified: Fundamentals</strong>
+                <span>SC-900 &mdash; Security, Compliance and Identity</span>
+                <span>AZ-900 &mdash; Azure</span>
               </div>
             </li>
           </ul>
@@ -957,7 +957,7 @@
             <b>7.5</b>
             <div class="meta">
               <strong>IELTS Academic &mdash; overall band<span class="status-chip">CEFR C1</span></strong>
-              <span style="display:block;color:var(--text-3);font-size:0.83rem">Nov 2026 &middot; Cambridge English Level 2 Certificate in English</span>
+              <span style="display:block;color:var(--text-3);font-size:0.83rem">Nov 2026</span>
             </div>
           </div>
           <!-- Bars are decorative; every score is also read out as text. -->
@@ -1009,25 +1009,29 @@
             <span class="icon v" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4H6a2 2 0 0 0-2 2v2M16 4h2a2 2 0 0 1 2 2v2M8 20H6a2 2 0 0 1-2-2v-2M16 20h2a2 2 0 0 0 2-2v-2"/><path d="M9 9.5l2.5 2.5L9 14.5M13.5 14.5h2"/></svg></span>
             <div><h3>SigmaForge</h3><p class="sub">Wazuh 4 &rarr; Wazuh 5 rule compiler &middot; 2026 &ndash; present</p></div>
           </div>
-          <p class="desc">An independent Wazuh Ambassador contribution: a Python compiler that takes Wazuh 4 XML, ElastAlert and SigmaHQ rules and emits Wazuh 5&rsquo;s Sigma-based format. It converts <b>72% of the 2,986-rule SigmaHQ corpus with zero crashes</b>, and deliberately blocks logic it cannot preserve rather than mistranslating it. Ships as a CLI, a REST API and an air-gapped web console, with 94 regression tests behind it.</p>
+          <p class="desc">An independent Wazuh Ambassador contribution: a Python compiler that takes Wazuh 4 XML, ElastAlert and SigmaHQ rules and emits Wazuh 5&rsquo;s Sigma-based format. Where a rule&rsquo;s logic cannot survive the move, it is blocked and reported rather than quietly mistranslated &mdash; the behaviour the whole design is built around. 94 regression tests hold it in place.</p>
           <ul class="chips" aria-label="Stack">
-            <li class="chip new">Wazuh Ambassador contribution</li><li class="chip">Python</li><li class="chip">Sigma</li><li class="chip">Wazuh 5</li><li class="chip">ElastAlert</li><li class="chip">REST API</li>
+            <li class="chip new">Wazuh Ambassador contribution</li><li class="chip">Python</li><li class="chip">Sigma</li><li class="chip">Wazuh 5</li><li class="chip">ElastAlert</li>
           </ul>
           <div class="side">
-            <h4>By the numbers</h4>
+            <h4>SigmaHQ corpus, 2,986 rules</h4>
             <div class="stats">
-              <div><b>72%</b><span>of the SigmaHQ corpus converted</span></div>
-              <div><b>2,986</b><span>rules in the test corpus</span></div>
-              <div><b>94</b><span>regression tests</span></div>
-              <div><b>0</b><span>crashes across the corpus</span></div>
+              <div><b>72%</b><span>converted, zero crashes</span></div>
+              <div><b>28%</b><span>blocked, not mistranslated</span></div>
             </div>
             <hr>
             <h4>Interfaces</h4>
             <ul class="chips"><li class="chip">CLI</li><li class="chip">REST API</li><li class="chip">Air-gapped web console</li></ul>
           </div>
-          <img class="diagram" src="assets/projects/sigmaforge-architecture.svg"
-               alt="SigmaForge compiles Wazuh 4 XML, ElastAlert and SigmaHQ rules into Wazuh 5 Sigma-format rules, plus a report of the logic it blocks rather than mistranslates. It ships as a CLI, a REST API and an air-gapped web console."
-               width="1600" height="820" loading="lazy" decoding="async">
+          <!-- The wide diagram is unreadable once the card narrows, so a
+               vertically stacked variant is served below 46rem. Both are held
+               to: smallest type x smallest real render scale >= 11px. -->
+          <picture class="diagram-wrap">
+            <source media="(max-width: 46rem)" srcset="assets/projects/sigmaforge-architecture-narrow.svg">
+            <img class="diagram" src="assets/projects/sigmaforge-architecture.svg"
+                 alt="SigmaForge compiles Wazuh 4 XML, ElastAlert and SigmaHQ rules into Wazuh 5 Sigma-format rules, plus a report of the logic it blocks rather than mistranslates. It ships as a CLI, a REST API and an air-gapped web console."
+                 width="1200" height="450" loading="lazy" decoding="async">
+          </picture>
           <!-- Uncomment once the repo is public:
           <div class="links">
             <a class="btn btn-ghost btn-sm" href="https://github.com/albab-42/sigmaforge">Source on GitHub</a>
@@ -1041,8 +1045,8 @@
             <div><h3>Wazuh and MISP threat-intel build</h3><p class="sub">Multi-node lab deployment</p></div>
           </div>
           <img class="diagram" src="assets/projects/wazuh-misp-topology.svg"
-               alt="Linux and Windows agents feed a multi-node Wazuh cluster; MISP in Docker supplies threat intelligence; three correlation rules fire on an indicator match."
-               width="1200" height="700" loading="lazy" decoding="async">
+               alt="Linux and Windows agents send telemetry to a multi-node Wazuh cluster running two-tier custom decoders; MISP in Docker feeds threat intelligence into the same cluster."
+               width="480" height="510" loading="lazy" decoding="async">
           <p class="desc">A multi-node Wazuh deployment with Linux and Windows agents and MISP running in Docker as the threat-intelligence backend. I wrote two-tier decoders to parse the intel logs, then three correlation rules that fire when endpoint activity matches a MISP indicator. Every rule was validated with <code>wazuh-logtest</code> before going live.</p>
           <div class="side">
             <h4>Detection rules</h4>
@@ -1069,13 +1073,6 @@
             <div><h3>Sentinel SIEM operations manual</h3><p class="sub">Redacted portfolio sample &middot; v2.0</p></div>
           </div>
           <p class="desc">The reference manual for a customised Wazuh SIEM: tiered L1, L2 and engineer SOPs, a 22-dashboard reference, integration runbooks for firewall, email-gateway and network IDS sources, troubleshooting procedures and a RACI. Client identifiers removed for public reference.</p>
-          <div class="side">
-            <h4>What&rsquo;s inside</h4>
-            <div class="rule"><code>SOP</code><span>Tiered L1, L2 and engineer runbooks</span></div>
-            <div class="rule"><code>DASH</code><span>22-dashboard reference</span></div>
-            <div class="rule"><code>INT</code><span>Firewall, email-gateway and NIDS integration runbooks</span></div>
-            <div class="rule"><code>RACI</code><span>Escalation ownership matrix</span></div>
-          </div>
           <ul class="chips" aria-label="Stack">
             <li class="chip">Wazuh</li><li class="chip">ElastAlert</li><li class="chip">SOC operations</li><li class="chip">Technical writing</li>
           </ul>
@@ -1094,15 +1091,6 @@
             <div><h3>SentinelGuard</h3><p class="sub">Anti-social-engineering framework &middot; 2024 &ndash; 2025</p></div>
           </div>
           <p class="desc">A phishing detection system &mdash; browser extension plus a Flask/Python ML backend &mdash; reaching <b>94% accuracy</b> across message text, URLs and DKIM/SPF headers, and scoring each visited site for safety. Built by a team of three as our final-year project at FAST-NUCES.</p>
-          <div class="side">
-            <h4>By the numbers</h4>
-            <div class="stats">
-              <div><b>94%</b><span>detection accuracy</span></div>
-              <div><b>3</b><span>signal classes: text, URLs, DKIM/SPF</span></div>
-              <div><b>3</b><span>person team</span></div>
-              <div><b>2025</b><span>delivered</span></div>
-            </div>
-          </div>
           <ul class="chips" aria-label="Stack">
             <li class="chip">Python</li><li class="chip">Flask</li><li class="chip">scikit-learn</li><li class="chip">TensorFlow</li><li class="chip">Browser extension</li>
           </ul>
@@ -1172,7 +1160,7 @@
         <div class="card surface">
           <h3>Roles and collaborations</h3>
           <p class="desc">Detection engineering, SIEM and SOC work. Email is the fastest way to reach me.</p>
-          <p class="sub">Islamabad, Pakistan &middot; PKT (UTC+5)</p>
+          <p class="where">Islamabad, Pakistan &middot; PKT (UTC+5)</p>
           <div class="links">
             <a class="btn btn-primary btn-sm" href="mailto:m.albab.4.2@gmail.com">Email me</a>
             <a class="btn btn-ghost btn-sm" href="https://www.linkedin.com/in/muhammadalbab42">LinkedIn</a>
@@ -1257,6 +1245,18 @@
       });
     }, { rootMargin: '-45% 0px -50% 0px' });
     sections.forEach(function (s) { spy.observe(s); });
+
+    /* The hero is not an observed section, so nothing intersects the band when
+       the page sits at the top — without this the last active link stays lit
+       (and aria-current stays wrong) after scrolling back up or on browser
+       scroll restore, with the mobile rail parked mid-list. */
+    addEventListener('scroll', function () {
+      if (window.scrollY < 140 && current) {
+        current.removeAttribute('aria-current');
+        current = null;
+        if (rail) rail.scrollTo({ left: 0, behavior: 'auto' });
+      }
+    }, { passive: true });
   })();
 </script>
 </body>

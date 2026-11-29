@@ -1,77 +1,45 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 700" width="1200" height="700" role="img" aria-label="Multi-node Wazuh deployment with Linux and Windows agents and MISP in Docker as the threat-intelligence backend, feeding three correlation rules">
-  <title>Wazuh and MISP threat-intel build</title>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 510" width="480" height="510" role="img" aria-label="Linux and Windows agents send telemetry to a multi-node Wazuh cluster running two-tier custom decoders; MISP in Docker feeds threat intelligence into the same cluster">
+  <title>Wazuh and MISP threat-intel topology</title>
   <defs>
-    <marker id="a2" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="9" markerHeight="9" orient="auto-start-reverse">
+    <marker id="m2" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
       <path d="M1 1 L11 6 L1 11 z" fill="#2DD4EF"/>
     </marker>
-    <linearGradient id="cl" x1="0" y1="0" x2="0" y2="1">
+    <linearGradient id="cg" x1="0" y1="0" x2="0" y2="1">
       <stop offset="0" stop-color="#132742"/><stop offset="1" stop-color="#0C1526"/>
     </linearGradient>
     <style>
-      .t{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
-      .hd{font-size:36px;font-weight:700;fill:#EAF1FB;letter-spacing:-.8px}
-      .sb{font-size:22px;fill:#8FA0B8}
-      .bx{font-size:28px;font-weight:600;fill:#EAF1FB}
-      .bs{font-size:21px;fill:#8FA0B8}
-      .lb{font-size:19px;font-weight:600;fill:#8FA0B8;letter-spacing:2.2px}
-      .rc{font-size:23px;font-weight:700;fill:#FBBF24;font-family:ui-monospace,Menlo,Consolas,monospace}
-      .rt{font-size:21px;fill:#C2CEE0}
+      /* Design width 480. Smallest type is 24px, so at the narrowest real
+         render (236px on a 320px viewport) it still sets at ~11.8px. */
+      .t  { font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+      .bx { font-size: 28px; font-weight: 600; fill: #EAF1FB; }
+      .bs { font-size: 24px; font-weight: 400; fill: #8FA0B8; }
+      .nd { font-size: 25px; font-weight: 600; fill: #CFE3FF; }
     </style>
   </defs>
 
-  <rect width="1200" height="700" rx="20" fill="#070B12"/>
-  <rect x="0.5" y="0.5" width="1199" height="699" rx="20" fill="none" stroke="#2A3447"/>
-
-  <text class="t hd" x="50" y="70">Wazuh + MISP threat-intel build</text>
-  <text class="t sb" x="50" y="104">Multi-node lab deployment</text>
-
-  <text class="t lb" x="50"  y="162">AGENTS</text>
-  <text class="t lb" x="430" y="162">WAZUH CLUSTER</text>
-  <text class="t lb" x="860" y="162">THREAT INTEL</text>
+  <rect width="480" height="510" rx="18" fill="#070B12"/>
+  <rect x="0.5" y="0.5" width="479" height="509" rx="18" fill="none" stroke="#2A3447"/>
 
   <!-- agents -->
-  <rect x="50" y="186" width="280" height="86" rx="13" fill="#0E1626" stroke="#4C9DFF" stroke-width="2"/>
-  <text class="t bx" x="76" y="226">Linux agents</text>
-  <text class="t bs" x="76" y="254">host telemetry</text>
+  <rect x="28" y="28" width="424" height="86" rx="13" fill="#0E1626" stroke="#4C9DFF" stroke-width="2"/>
+  <text class="t bx" x="52" y="66">Linux + Windows agents</text>
+  <text class="t bs" x="52" y="98">host telemetry &#183; Sysmon</text>
 
-  <rect x="50" y="296" width="280" height="86" rx="13" fill="#0E1626" stroke="#4C9DFF" stroke-width="2"/>
-  <text class="t bx" x="76" y="336">Windows agents</text>
-  <text class="t bs" x="76" y="364">Sysmon event channel</text>
+  <path d="M240 114 V148" stroke="#2DD4EF" stroke-width="3" fill="none" marker-end="url(#m2)"/>
 
-  <!-- cluster -->
-  <rect x="430" y="186" width="310" height="196" rx="16" fill="url(#cl)" stroke="#4C9DFF" stroke-width="2.5"/>
-  <rect x="458" y="214" width="254" height="64" rx="11" fill="#0A1120" stroke="#2A3447" stroke-width="1.5"/>
-  <text class="t bx" x="585" y="254" text-anchor="middle">Manager node</text>
-  <rect x="458" y="292" width="254" height="64" rx="11" fill="#0A1120" stroke="#2A3447" stroke-width="1.5"/>
-  <text class="t bx" x="585" y="332" text-anchor="middle">Worker node</text>
+  <!-- wazuh cluster: decoders live here, manager-side, not on MISP -->
+  <rect x="28" y="156" width="424" height="196" rx="15" fill="url(#cg)" stroke="#4C9DFF" stroke-width="2.5"/>
+  <text class="t bx" x="52" y="192">Multi-node Wazuh cluster</text>
+  <rect x="52" y="208" width="376" height="52" rx="10" fill="#0A1120" stroke="#2A3447" stroke-width="1.5"/>
+  <text class="t nd" x="240" y="241" text-anchor="middle">Manager node</text>
+  <rect x="52" y="268" width="376" height="52" rx="10" fill="#0A1120" stroke="#2A3447" stroke-width="1.5"/>
+  <text class="t nd" x="240" y="301" text-anchor="middle">Worker node</text>
+  <text class="t bs" x="52" y="340">two-tier custom decoders</text>
+
+  <path d="M240 394 V360" stroke="#2DD4EF" stroke-width="3" fill="none" marker-end="url(#m2)"/>
 
   <!-- MISP -->
-  <rect x="860" y="186" width="290" height="110" rx="13" fill="#0E1626" stroke="#A78BFA" stroke-width="2"/>
-  <text class="t bx" x="886" y="228" fill="#DDD6FE">MISP</text>
-  <text class="t bs" x="886" y="256">running in Docker</text>
-  <text class="t bs" x="886" y="280" style="font-size:19px">two-tier custom decoders</text>
-
-  <!-- arrows -->
-  <g stroke="#2DD4EF" stroke-width="3" marker-end="url(#a2)" fill="none">
-    <path d="M330 229 H418"/>
-    <path d="M330 339 H418"/>
-    <path d="M860 241 H752"/>
-    <path d="M585 382 V452"/>
-  </g>
-
-  <text class="t lb" x="50" y="492">CORRELATION RULES &#8212; FIRE ON A MISP INDICATOR MATCH</text>
-
-  <rect x="50" y="516" width="350" height="94" rx="13" fill="#0E1626" stroke="#34D399" stroke-width="2"/>
-  <text class="t rc" x="76" y="556">IP</text>
-  <text class="t rt" x="76" y="588">Source IP on the blocklist</text>
-
-  <rect x="425" y="516" width="350" height="94" rx="13" fill="#0E1626" stroke="#34D399" stroke-width="2"/>
-  <text class="t rc" x="451" y="556">DNS</text>
-  <text class="t rt" x="451" y="588">Sysmon query to a C2 domain</text>
-
-  <rect x="800" y="516" width="350" height="94" rx="13" fill="#0E1626" stroke="#34D399" stroke-width="2"/>
-  <text class="t rc" x="826" y="556">HASH</text>
-  <text class="t rt" x="826" y="588" style="font-size:19px">Process hash matches malware</text>
-
-  <text class="t bs" x="50" y="662">Every rule validated with wazuh-logtest before going live.</text>
+  <rect x="28" y="394" width="424" height="86" rx="13" fill="#0E1626" stroke="#A78BFA" stroke-width="2"/>
+  <text class="t bx" x="52" y="432" fill="#DDD6FE">MISP in Docker</text>
+  <text class="t bs" x="52" y="464">threat-intelligence backend</text>
 </svg>

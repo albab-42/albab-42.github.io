@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 1024" width="500" height="1024" role="img" aria-label="Wazuh 4 XML, ElastAlert and SigmaHQ rules feed the SigmaForge compiler, which emits Wazuh 5 Sigma-format rules and a report of the logic it blocks rather than mistranslates. It ships as a CLI, a REST API and an air-gapped web console.">
+  <title>SigmaForge compile flow</title>
+  <defs>
+    <marker id="an" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M1 1 L11 6 L1 11 z" fill="#2DD4EF"/>
+    </marker>
+    <linearGradient id="cn" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#132742"/><stop offset="1" stop-color="#0C1526"/>
+    </linearGradient>
+    <style>
+      /* Narrow variant, served below 46rem. Design width 500, smallest type
+         26px, so at the narrowest real render (236px on a 320px viewport) it
+         still sets at ~12.3px. Same content as the wide variant, stacked. */
+      .t  { font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+      .lb { font-size: 26px; font-weight: 600; fill: #8FA0B8; letter-spacing: 2.4px; }
+      .bx { font-size: 30px; font-weight: 600; fill: #EAF1FB; }
+      .bs { font-size: 26px; font-weight: 400; fill: #8FA0B8; }
+      .cr { font-size: 40px; font-weight: 700; fill: #EAF1FB; letter-spacing: -1px; }
+      .cs { font-size: 28px; font-weight: 400; fill: #9CC7FF; }
+      .ch { font-size: 26px; font-weight: 600; fill: #CFE3FF; }
+    </style>
+  </defs>
+
+  <rect width="500" height="1024" rx="18" fill="#070B12"/>
+  <rect x="0.5" y="0.5" width="499" height="1023" rx="18" fill="none" stroke="#2A3447"/>
+
+  <text class="t lb" x="30" y="40">SOURCES</text>
+
+  <g>
+    <rect x="30" y="58" width="440" height="82" rx="13" fill="#0E1626" stroke="#4C9DFF" stroke-width="2"/>
+    <text class="t bx" x="52" y="96">Wazuh 4 XML</text>
+    <text class="t bs" x="52" y="126">existing rule estate</text>
+
+    <rect x="30" y="152" width="440" height="82" rx="13" fill="#0E1626" stroke="#4C9DFF" stroke-width="2"/>
+    <text class="t bx" x="52" y="190">ElastAlert</text>
+    <text class="t bs" x="52" y="220">alerting rules</text>
+
+    <rect x="30" y="246" width="440" height="82" rx="13" fill="#0E1626" stroke="#4C9DFF" stroke-width="2"/>
+    <text class="t bx" x="52" y="284">SigmaHQ</text>
+    <text class="t bs" x="52" y="314">2,986 public rules</text>
+  </g>
+
+  <path d="M250 328 V366" stroke="#2DD4EF" stroke-width="3" fill="none" marker-end="url(#an)"/>
+
+  <text class="t lb" x="30" y="404">COMPILER</text>
+  <rect x="30" y="420" width="440" height="316" rx="17" fill="url(#cn)" stroke="#4C9DFF" stroke-width="2.5"/>
+  <text class="t cr" x="250" y="472" text-anchor="middle">SigmaForge</text>
+  <text class="t cs" x="250" y="508" text-anchor="middle">Python</text>
+  <line x1="60" y1="534" x2="440" y2="534" stroke="#2A3447" stroke-width="2"/>
+  <text class="t lb" x="250" y="568" text-anchor="middle">INTERFACES</text>
+  <g>
+    <rect x="56" y="584" width="388" height="42" rx="10" fill="#0A1120" stroke="#2A3447" stroke-width="1.5"/>
+    <text class="t ch" x="250" y="612" text-anchor="middle">CLI</text>
+    <rect x="56" y="632" width="388" height="42" rx="10" fill="#0A1120" stroke="#2A3447" stroke-width="1.5"/>
+    <text class="t ch" x="250" y="660" text-anchor="middle">REST API</text>
+    <rect x="56" y="680" width="388" height="42" rx="10" fill="#0A1120" stroke="#2A3447" stroke-width="1.5"/>
+    <text class="t ch" x="250" y="708" text-anchor="middle">Air-gapped web console</text>
+  </g>
+
+  <path d="M250 736 V774" stroke="#2DD4EF" stroke-width="3" fill="none" marker-end="url(#an)"/>
+
+  <text class="t lb" x="30" y="812">OUTPUT</text>
+  <g>
+    <rect x="30" y="828" width="440" height="82" rx="13" fill="#0E1626" stroke="#34D399" stroke-width="2"/>
+    <text class="t bx" x="52" y="866" fill="#D6F5E4">Wazuh 5 rules</text>
+    <text class="t bs" x="52" y="896">Sigma-based format</text>
+
+    <rect x="30" y="922" width="440" height="82" rx="13" fill="#0E1626" stroke="#FB7185" stroke-width="2"/>
+    <text class="t bx" x="52" y="960" fill="#FFE4E6">Blocked-logic report</text>
+    <text class="t bs" x="52" y="990">never mistranslated</text>
+  </g>
+</svg>
