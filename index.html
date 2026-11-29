@@ -519,11 +519,16 @@
   .ph code { font-family: var(--mono); font-size: 0.68rem; color: var(--text-4);
     padding: 0.1rem 0.4rem; border-radius: 5px; background: rgba(255, 255, 255, 0.03); }
 
+  /* Real credential badge. Issuer badges are drawn for light backgrounds, so
+     it sits on a light disc rather than floating on the dark surface. */
+  .badge { display: block; width: 4rem; height: 4rem; flex-shrink: 0; border-radius: 50%;
+    background: #FFFFFF; box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.14), var(--sh-1); }
+
   /* Certification badge slot — 96x96 image goes here */
-  .badge-ph { display: grid; place-items: center; width: 3rem; height: 3rem; flex-shrink: 0;
+  .badge-ph { display: grid; place-items: center; width: 4rem; height: 4rem; flex-shrink: 0;
     border-radius: 12px; background: var(--surface-3); border: 1px dashed var(--line-2); }
   .badge-ph span { font-family: var(--mono); font-size: 0.55rem; font-weight: 600;
-    letter-spacing: 0.02em; white-space: nowrap; color: var(--text-3); }
+    letter-spacing: 0.03em; white-space: nowrap; color: var(--text-3); }
   .badge-ph.ok { border-style: solid; border-color: rgba(52, 211, 153, 0.3); background: rgba(52, 211, 153, 0.08); }
   .badge-ph.ok span { color: #6EE7B7; }
 
@@ -554,8 +559,8 @@
   .list span { color: var(--text-3); font-size: 0.85rem; }
 
   /* Certification rows pair a badge slot with the detail */
-  .cert-list { display: grid; gap: 0.75rem; margin: 0; padding: 0; list-style: none; }
-  .cert-list li { display: grid; grid-template-columns: 3rem minmax(0, 1fr); gap: 0 0.85rem; align-items: center; }
+  .cert-list { display: grid; gap: 1rem; margin: 0; padding: 0; list-style: none; }
+  .cert-list li { display: grid; grid-template-columns: 4rem minmax(0, 1fr); gap: 0 0.95rem; align-items: center; }
   .cert-list .meta { display: grid; gap: 0.1rem; }
   .cert-list strong { font-size: 0.94rem; font-weight: 600; }
   .cert-list span { font-size: 0.83rem; color: var(--text-3); }
@@ -627,9 +632,9 @@
       <ul>
         <li><a href="#about">About</a></li>
         <li><a href="#experience">Experience</a></li>
+        <li><a href="#credentials">Credentials</a></li>
         <li><a href="#projects">Projects</a></li>
         <li><a href="#skills">Skills</a></li>
-        <li><a href="#credentials">Credentials</a></li>
         <li><a href="#contact">Contact</a></li>
       </ul>
     </nav>
@@ -844,6 +849,107 @@
       </ol>
     </section>
 
+    <!-- ============================== CREDENTIALS ============================== -->
+    <section class="block" id="credentials" aria-labelledby="h-cred">
+      <div class="head">
+        <p class="path">~/credentials</p>
+        <h2 id="h-cred">Credentials, languages and community</h2>
+      </div>
+      <div class="creds">
+
+        <!-- Certifications -->
+        <div class="cred surface">
+          <h3><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="9" r="6"/><path d="M8.2 13.9L7 22l5-3 5 3-1.2-8.1"/></svg>Certifications</h3>
+          <!--
+            CySA+ uses the real badge (assets/badges/comptia-cysa-plus.png).
+            The remaining rows are 96x96 drop-in slots: download the PNG from
+            the issuer (Credly for Microsoft), save it to the path named in
+            each comment, then replace that <span class="badge-ph"> with:
+              <img class="badge" src="assets/badges/<file>.png" alt=""
+                   width="48" height="48" loading="lazy" decoding="async">
+          -->
+          <ul class="cert-list">
+            <li class="hl">
+              <img class="badge" src="assets/badges/comptia-cysa-plus.png" alt=""
+                   width="64" height="64" decoding="async">
+              <div class="meta">
+                <strong>CompTIA CySA+ (CS0-004)<span class="status-chip">Certified</span></strong>
+                <span>CompTIA &middot; Nov 2026 &ndash; Nov 2029 &middot; <a href="https://verify.comptia.org" rel="noopener">verify</a></span>
+                <!-- Certification code intentionally not published. To show it,
+                     append to the line above:  &middot; code COMP0010xxxxxxxx -->
+              </div>
+            </li>
+            <li class="hl">
+              <!-- assets/badges/wazuh-ambassador.png · 96×96 -->
+              <span class="badge-ph ok" aria-hidden="true"><span>WAZUH</span></span>
+              <div class="meta">
+                <strong>Wazuh Ambassador</strong>
+                <span>Wazuh &middot; community recognition programme</span>
+              </div>
+            </li>
+            <li>
+              <!-- assets/badges/microsoft-sc-900.png · 96×96 -->
+              <span class="badge-ph" aria-hidden="true"><span>SC-900</span></span>
+              <div class="meta">
+                <strong>Security, Compliance and Identity Fundamentals</strong>
+                <span>Microsoft &middot; SC-900</span>
+              </div>
+            </li>
+            <li>
+              <!-- assets/badges/microsoft-az-900.png · 96×96 -->
+              <span class="badge-ph" aria-hidden="true"><span>AZ-900</span></span>
+              <div class="meta">
+                <strong>Azure Fundamentals</strong>
+                <span>Microsoft &middot; AZ-900</span>
+              </div>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Languages -->
+        <div class="cred surface">
+          <h3><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3.5 9h17M3.5 15h17M12 3a15 15 0 0 1 0 18A15 15 0 0 1 12 3z"/></svg>Languages</h3>
+          <div class="overall">
+            <b>7.5</b>
+            <div class="meta">
+              <strong>IELTS Academic &mdash; overall band<span class="status-chip">CEFR C1</span></strong>
+              <span style="display:block;color:var(--text-3);font-size:0.83rem">Nov 2026 &middot; Cambridge English Level 2 Certificate in English</span>
+            </div>
+          </div>
+          <!-- Bars are decorative; every score is also read out as text. -->
+          <ul class="scores">
+            <li><span>Listening</span><span class="bar" aria-hidden="true"><span style="--w:94.4%"></span></span><span class="val">8.5</span></li>
+            <li><span>Reading</span><span class="bar" aria-hidden="true"><span style="--w:83.3%"></span></span><span class="val">7.5</span></li>
+            <li><span>Speaking</span><span class="bar" aria-hidden="true"><span style="--w:88.9%"></span></span><span class="val">8.0</span></li>
+            <li><span>Writing</span><span class="bar" aria-hidden="true"><span style="--w:72.2%"></span></span><span class="val">6.5</span></li>
+          </ul>
+          <ul class="list" style="margin-top:1.1rem">
+            <li><strong>English</strong><span>Professional working proficiency &middot; CEFR C1</span></li>
+            <li><strong>Urdu</strong><span>First language</span></li>
+          </ul>
+        </div>
+
+        <!-- Education -->
+        <div class="cred surface">
+          <h3><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 10L12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 2 9 2 12 0v-5"/></svg>Education</h3>
+          <ul class="list">
+            <li><strong>BS, Cyber Security</strong><span>FAST-NUCES, Islamabad &middot; Jan 2020 &ndash; Jul 2025</span></li>
+            <li><strong>Certificate of Technical Studies, Cyber Security</strong><span>NAVTTC &mdash; NSU, Islamabad &middot; Jul 2021 &ndash; Feb 2022</span></li>
+          </ul>
+        </div>
+
+        <!-- Community -->
+        <div class="cred surface">
+          <h3><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>Community</h3>
+          <ul class="list">
+            <li><strong>NASCON 2022 CTF</strong><span>Organised one of Punjab&rsquo;s largest capture-the-flag competitions</span></li>
+            <li><strong>AniCon</strong><span>Led a 90-person crew across nine teams for the Japanese Embassy-sponsored event</span></li>
+          </ul>
+        </div>
+
+      </div>
+    </section>
+
     <!-- ============================== PROJECTS ============================== -->
     <section class="block" id="projects" aria-labelledby="h-proj">
       <div class="head">
@@ -1014,106 +1120,6 @@
       </div>
     </section>
 
-    <!-- ============================== CREDENTIALS ============================== -->
-    <section class="block" id="credentials" aria-labelledby="h-cred">
-      <div class="head">
-        <p class="path">~/credentials</p>
-        <h2 id="h-cred">Credentials, languages and community</h2>
-      </div>
-      <div class="creds">
-
-        <!-- Certifications -->
-        <div class="cred surface">
-          <h3><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="9" r="6"/><path d="M8.2 13.9L7 22l5-3 5 3-1.2-8.1"/></svg>Certifications</h3>
-          <!--
-            ASSET SLOTS — official credential badges. Each .badge-ph below is a
-            96x96 drop-in slot. Download the PNG from the issuer (Credly for
-            CompTIA/Microsoft), save to the path named in each comment, then
-            replace that <span class="badge-ph"> with, e.g.:
-              <img src="assets/badges/comptia-cysa-plus.png" alt=""
-                   width="48" height="48" loading="lazy">
-          -->
-          <ul class="cert-list">
-            <li class="hl">
-              <!-- assets/badges/comptia-cysa-plus.png · 96×96 -->
-              <span class="badge-ph ok" aria-hidden="true"><span>CySA+</span></span>
-              <div class="meta">
-                <strong>CompTIA CySA+ (CS0-004)<span class="status-chip">Certified</span></strong>
-                <span>CompTIA &middot; Nov 2026 &ndash; Nov 2029 &middot; <a href="https://verify.comptia.org" rel="noopener">verify</a></span>
-                <!-- Certification code intentionally not published. To show it,
-                     append to the line above:  &middot; code COMP0010xxxxxxxx -->
-              </div>
-            </li>
-            <li class="hl">
-              <!-- assets/badges/wazuh-ambassador.png · 96×96 -->
-              <span class="badge-ph ok" aria-hidden="true"><span>WAZUH</span></span>
-              <div class="meta">
-                <strong>Wazuh Ambassador</strong>
-                <span>Wazuh &middot; community recognition programme</span>
-              </div>
-            </li>
-            <li>
-              <!-- assets/badges/microsoft-sc-900.png · 96×96 -->
-              <span class="badge-ph" aria-hidden="true"><span>SC-900</span></span>
-              <div class="meta">
-                <strong>Security, Compliance and Identity Fundamentals</strong>
-                <span>Microsoft &middot; SC-900</span>
-              </div>
-            </li>
-            <li>
-              <!-- assets/badges/microsoft-az-900.png · 96×96 -->
-              <span class="badge-ph" aria-hidden="true"><span>AZ-900</span></span>
-              <div class="meta">
-                <strong>Azure Fundamentals</strong>
-                <span>Microsoft &middot; AZ-900</span>
-              </div>
-            </li>
-          </ul>
-        </div>
-
-        <!-- Languages -->
-        <div class="cred surface">
-          <h3><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3.5 9h17M3.5 15h17M12 3a15 15 0 0 1 0 18A15 15 0 0 1 12 3z"/></svg>Languages</h3>
-          <div class="overall">
-            <b>7.5</b>
-            <div class="meta">
-              <strong>IELTS Academic &mdash; overall band<span class="status-chip">CEFR C1</span></strong>
-              <span style="display:block;color:var(--text-3);font-size:0.83rem">Nov 2026 &middot; Cambridge English Level 2 Certificate in English</span>
-            </div>
-          </div>
-          <!-- Bars are decorative; every score is also read out as text. -->
-          <ul class="scores">
-            <li><span>Listening</span><span class="bar" aria-hidden="true"><span style="--w:94.4%"></span></span><span class="val">8.5</span></li>
-            <li><span>Reading</span><span class="bar" aria-hidden="true"><span style="--w:83.3%"></span></span><span class="val">7.5</span></li>
-            <li><span>Speaking</span><span class="bar" aria-hidden="true"><span style="--w:88.9%"></span></span><span class="val">8.0</span></li>
-            <li><span>Writing</span><span class="bar" aria-hidden="true"><span style="--w:72.2%"></span></span><span class="val">6.5</span></li>
-          </ul>
-          <ul class="list" style="margin-top:1.1rem">
-            <li><strong>English</strong><span>Professional working proficiency &middot; CEFR C1</span></li>
-            <li><strong>Urdu</strong><span>First language</span></li>
-          </ul>
-        </div>
-
-        <!-- Education -->
-        <div class="cred surface">
-          <h3><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 10L12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 2 9 2 12 0v-5"/></svg>Education</h3>
-          <ul class="list">
-            <li><strong>BS, Cyber Security</strong><span>FAST-NUCES, Islamabad &middot; Jan 2020 &ndash; Jul 2025</span></li>
-            <li><strong>Certificate of Technical Studies, Cyber Security</strong><span>NAVTTC &mdash; NSU, Islamabad &middot; Jul 2021 &ndash; Feb 2022</span></li>
-          </ul>
-        </div>
-
-        <!-- Community -->
-        <div class="cred surface">
-          <h3><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>Community</h3>
-          <ul class="list">
-            <li><strong>NASCON 2022 CTF</strong><span>Organised one of Punjab&rsquo;s largest capture-the-flag competitions</span></li>
-            <li><strong>AniCon</strong><span>Led a 90-person crew across nine teams for the Japanese Embassy-sponsored event</span></li>
-          </ul>
-        </div>
-
-      </div>
-    </section>
 
     <!-- ============================== CONTACT ============================== -->
     <section class="block" id="contact" aria-labelledby="h-contact">

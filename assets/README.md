@@ -16,12 +16,16 @@ row's `<span class="badge-ph">…</span>` with:
 <img src="assets/badges/comptia-cysa-plus.png" alt="" width="48" height="48" loading="lazy">
 ```
 
-| File | Size | Source |
-|---|---|---|
-| `comptia-cysa-plus.png` | 96×96 | Credly — CompTIA CySA+ (CS0-004) |
-| `wazuh-ambassador.png` | 96×96 | Wazuh Ambassador programme |
-| `microsoft-sc-900.png` | 96×96 | Credly — Microsoft SC-900 |
-| `microsoft-az-900.png` | 96×96 | Credly — Microsoft AZ-900 |
+| File | Size | Source | Status |
+|---|---|---|---|
+| `comptia-cysa-plus.png` | 256×256 | CompTIA CySA+ (CS0-004) | **supplied — live on the page** |
+| `wazuh-ambassador.png` | 128×128 or larger, square | Wazuh Ambassador programme | placeholder |
+| `microsoft-sc-900.png` | 128×128 or larger, square | Credly — Microsoft SC-900 | placeholder |
+| `microsoft-az-900.png` | 128×128 or larger, square | Credly — Microsoft AZ-900 | placeholder |
+
+Badges display at 64×64, so supply at least 128×128 for retina screens. Issuer
+badges are drawn for light backgrounds, so `.badge` puts them on a white disc —
+keep the PNG's transparency rather than flattening it onto a colour.
 
 `alt=""` is correct here: the certification name is already in the text beside
 the badge, so the image is decorative and screen readers should skip it.
