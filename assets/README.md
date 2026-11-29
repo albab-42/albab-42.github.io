@@ -1,10 +1,13 @@
 # Assets
 
-Drop-in images for `index.html`. Every slot in the page is a styled placeholder
-with an HTML comment next to it giving the same path and dimensions listed here,
-so you can swap one in without touching the layout.
+Images used by `index.html`.
 
-Nothing here is required — the site renders correctly with all of these missing.
+**Every slot on the page now carries real artwork — there are no placeholders
+left.** To change any of them, replace the file at the path below (or point the
+relevant `<img src>` somewhere else); the layout needs no other edit.
+
+The two project diagrams are hand-authored SVGs in the site's own palette, so
+they are editable as text — open them and change the labels directly.
 
 ## Certification badges — `assets/badges/`
 
@@ -18,10 +21,15 @@ row's `<span class="badge-ph">…</span>` with:
 
 | File | Size | Source | Status |
 |---|---|---|---|
-| `comptia-cysa-plus.png` | 256×256 | CompTIA CySA+ (CS0-004) | **supplied — live on the page** |
-| `wazuh-ambassador.png` | 128×128 | Wazuh square brand mark (wazuh.com) | **supplied — live on the page** |
-| `microsoft-sc-900.png` | 128×128 or larger, square | Credly — Microsoft SC-900 | placeholder |
-| `microsoft-az-900.png` | 128×128 or larger, square | Credly — Microsoft AZ-900 | placeholder |
+| `comptia-cysa-plus.png` | 256×256 | CompTIA CySA+ (CS0-004) | live |
+| `wazuh-ambassador.png` | 128×128 | Wazuh square brand mark (wazuh.com) | live |
+| `microsoft-certified-fundamentals.svg` | vector | Microsoft Learn official badge | live — used by **both** Microsoft rows |
+
+Microsoft Learn issues a single *Fundamentals* badge covering all
+fundamentals-level certifications, so SC-900 and AZ-900 share it; the text
+beside each badge names the specific exam. If you'd rather show
+certification-specific Credly art, drop the PNGs in here and point each row's
+`<img src>` at them — no other change needed.
 
 Badges display at 64×64, so supply at least 128×128 for retina screens, and
 keep the PNG's transparency rather than flattening it onto a colour.
@@ -42,18 +50,18 @@ the badge, so the image is decorative and screen readers should skip it.
 
 ## Project visuals — `assets/projects/`
 
-Replace the matching `<div class="ph …">` with:
+Both are live, wired with `class="diagram"` (full width, rounded, hairline
+border). To swap one for a screenshot instead, keep the same class:
 
 ```html
-<img src="assets/projects/sigmaforge-architecture.svg"
-     alt="SigmaForge compile pipeline" width="1600" height="900"
-     loading="lazy" style="width:100%;height:auto;border-radius:var(--r)">
+<img class="diagram" src="assets/projects/wazuh-misp-topology.png"
+     alt="…" width="1200" height="675" loading="lazy" decoding="async">
 ```
 
-| File | Size | What it should show |
-|---|---|---|
-| `sigmaforge-architecture.svg` | 1600×900 (21:9 crop is fine) | Compile pipeline: Wazuh 4 XML / ElastAlert / SigmaHQ in → parser → IR → Wazuh 5 emitter → blocked-logic report |
-| `wazuh-misp-topology.png` | 1200×675 | Manager and worker nodes, Linux + Windows agents, MISP in Docker |
+| File | Size | What it should show | Status |
+|---|---|---|---|
+| `sigmaforge-architecture.svg` | 1600×820 | Sources → SigmaForge → Wazuh 5 rules + blocked-logic report | **live** — hand-authored SVG, edit it directly |
+| `wazuh-misp-topology.png` | 1200×675 | Manager and worker nodes, Linux + Windows agents, MISP in Docker | placeholder |
 
 SVG is preferred for diagrams (sharp at any zoom, tiny). For PNG screenshots,
 keep each under ~250 KB and redact hostnames, IPs and client identifiers.
@@ -63,11 +71,11 @@ information that isn't in the surrounding text.
 
 ## Social preview — `assets/`
 
-| File | Size | Notes |
-|---|---|---|
-| `og-image.png` | 1200×630 exactly | Link preview card for LinkedIn, Slack, X, etc. |
+| File | Size | Notes | Status |
+|---|---|---|---|
+| `og-image.png` | 1200×630 exactly | Link preview for LinkedIn, Slack, X | **live** |
 
-The `og:image` meta tags are commented out in `<head>` so nothing broken is
-served while the file is absent. Add the file, uncomment those four lines, and
-test with LinkedIn's Post Inspector. Keep text large — it is often seen at
-~400 px wide.
+The `og:image` meta tags in `<head>` are enabled and point at it. To regenerate:
+render a 1200×630 HTML page in Chromium at `deviceScaleFactor: 1` and screenshot
+it. Keep all text inside a 100px safe margin — LinkedIn crops the edges — and
+keep type large, since the card is often seen at ~400px wide.

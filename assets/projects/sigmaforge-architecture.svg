@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 820" width="1600" height="820" role="img" aria-label="SigmaForge compiles Wazuh 4 XML, ElastAlert and SigmaHQ rules into Wazuh 5 Sigma-format rules, plus a blocked-logic report">
+  <title>SigmaForge — Wazuh 4 to Wazuh 5 rule compiler</title>
+  <defs>
+    <marker id="ah" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="9" markerHeight="9" orient="auto-start-reverse">
+      <path d="M1 1 L11 6 L1 11 z" fill="#2DD4EF"/>
+    </marker>
+    <linearGradient id="core" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#132742"/>
+      <stop offset="1" stop-color="#0C1526"/>
+    </linearGradient>
+    <style>
+      .t  { font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+      .hd { font-size: 44px; font-weight: 700; fill: #EAF1FB; letter-spacing: -1px; }
+      .sb { font-size: 27px; font-weight: 400; fill: #8FA0B8; }
+      .bx { font-size: 34px; font-weight: 600; fill: #EAF1FB; }
+      .bs { font-size: 26px; font-weight: 400; fill: #8FA0B8; }
+      .cr { font-size: 58px; font-weight: 700; fill: #EAF1FB; letter-spacing: -1.5px; }
+      .cs { font-size: 27px; font-weight: 400; fill: #9CC7FF; }
+      .ch { font-size: 25px; font-weight: 600; fill: #CFE3FF; }
+      .lb { font-size: 23px; font-weight: 600; fill: #8FA0B8; letter-spacing: 2.5px; }
+    </style>
+  </defs>
+
+  <rect width="1600" height="820" rx="22" fill="#070B12"/>
+  <rect x="0.5" y="0.5" width="1599" height="819" rx="22" fill="none" stroke="#2A3447"/>
+
+  <!-- heading -->
+  <text class="t hd" x="60" y="86">SigmaForge</text>
+  <text class="t sb" x="60" y="128">Compiles existing detection content into Wazuh 5&#8217;s Sigma-based rule format</text>
+
+  <!-- column labels -->
+  <text class="t lb" x="70"   y="208">SOURCES</text>
+  <text class="t lb" x="560"  y="208">COMPILER</text>
+  <text class="t lb" x="1160" y="208">OUTPUT</text>
+
+  <!-- inputs -->
+  <g>
+    <rect x="70" y="250" width="330" height="100" rx="14" fill="#0E1626" stroke="#4C9DFF" stroke-width="2"/>
+    <text class="t bx" x="100" y="296">Wazuh 4 XML</text>
+    <text class="t bs" x="100" y="330">existing rule estate</text>
+
+    <rect x="70" y="400" width="330" height="100" rx="14" fill="#0E1626" stroke="#4C9DFF" stroke-width="2"/>
+    <text class="t bx" x="100" y="446">ElastAlert</text>
+    <text class="t bs" x="100" y="480">alerting rules</text>
+
+    <rect x="70" y="550" width="330" height="100" rx="14" fill="#0E1626" stroke="#4C9DFF" stroke-width="2"/>
+    <text class="t bx" x="100" y="596">SigmaHQ</text>
+    <text class="t bs" x="100" y="630">2,986 public rules</text>
+  </g>
+
+  <!-- input arrows -->
+  <g stroke="#2DD4EF" stroke-width="3" marker-end="url(#ah)" fill="none">
+    <path d="M400 300 H548"/>
+    <path d="M400 450 H548"/>
+    <path d="M400 600 H548"/>
+  </g>
+
+  <!-- compiler core -->
+  <rect x="560" y="230" width="440" height="440" rx="20" fill="url(#core)" stroke="#4C9DFF" stroke-width="2.5"/>
+  <text class="t cr" x="780" y="330" text-anchor="middle">SigmaForge</text>
+  <text class="t cs" x="780" y="372" text-anchor="middle">Python</text>
+
+  <line x1="610" y1="410" x2="950" y2="410" stroke="#2A3447" stroke-width="2"/>
+
+  <text class="t lb" x="780" y="455" text-anchor="middle">INTERFACES</text>
+  <g>
+    <rect x="610" y="480" width="340" height="52" rx="12" fill="#0A1120" stroke="#2A3447" stroke-width="1.5"/>
+    <text class="t ch" x="780" y="514" text-anchor="middle">CLI</text>
+
+    <rect x="610" y="544" width="340" height="52" rx="12" fill="#0A1120" stroke="#2A3447" stroke-width="1.5"/>
+    <text class="t ch" x="780" y="578" text-anchor="middle">REST API</text>
+
+    <rect x="610" y="608" width="340" height="52" rx="12" fill="#0A1120" stroke="#2A3447" stroke-width="1.5"/>
+    <text class="t ch" x="780" y="642" text-anchor="middle">Air-gapped web console</text>
+  </g>
+
+  <!-- output arrows -->
+  <g stroke="#2DD4EF" stroke-width="3" marker-end="url(#ah)" fill="none">
+    <path d="M1000 340 H1148"/>
+    <path d="M1000 560 H1148"/>
+  </g>
+
+  <!-- outputs -->
+  <g>
+    <rect x="1160" y="280" width="370" height="120" rx="14" fill="#0E1626" stroke="#34D399" stroke-width="2"/>
+    <text class="t bx" x="1190" y="330" fill="#D6F5E4">Wazuh 5 rules</text>
+    <text class="t bs" x="1190" y="366">Sigma-based format</text>
+
+    <rect x="1160" y="500" width="370" height="120" rx="14" fill="#0E1626" stroke="#FB7185" stroke-width="2"/>
+    <text class="t bx" x="1190" y="550" fill="#FFE4E6" style="font-size:26px">Blocked-logic report</text>
+    <text class="t bs" x="1190" y="586" style="font-size:18px">what it will not mistranslate</text>
+  </g>
+
+  <!-- footer note -->
+  <text class="t bs" x="60" y="730">Logic that cannot be preserved is blocked and reported, never silently mistranslated.</text>
+  <text class="t bs" x="60" y="772">94 regression tests &#183; 72% of the SigmaHQ corpus converted with zero crashes</text>
+</svg>
