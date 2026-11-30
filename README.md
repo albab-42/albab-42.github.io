@@ -9,6 +9,7 @@ is the deploy.
 ```
 index.html                      the whole site (inline CSS + ~40 lines of optional JS)
 Muhammad_Albab_Hussain_CV.pdf   résumé, linked from the nav and hero
+cv-source.html                  the HTML the résumé PDF is rendered from
 sentinel-manual.pdf             redacted SIEM operations manual, linked from Projects
 assets/                         drop-in images — see assets/README.md
 ```
@@ -41,6 +42,14 @@ Open to freelance Wazuh and SIEM deployment work.
 - **Colours and spacing** — the design tokens are at the top of `<style>`
   (section 1). Accents are semantic: blue = detection, cyan = telemetry,
   amber = ATT&CK, green = verified, rose = alerts, violet = tooling.
+
+**Rebuilding the résumé PDF** — edit `cv-source.html`, then:
+
+```bash
+node -e "const{chromium}=require('playwright');(async()=>{const b=await chromium.launch();const p=await b.newPage();await p.goto('file://'+process.cwd()+'/cv-source.html',{waitUntil:'networkidle'});await p.pdf({path:'Muhammad_Albab_Hussain_CV.pdf',format:'A4',printBackground:true,preferCSSPageSize:true});await b.close();})()"
+```
+
+It is tuned to land on exactly one A4 page; check the page count after editing.
 
 To preview locally:
 
