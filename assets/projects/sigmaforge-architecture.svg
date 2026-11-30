@@ -9,8 +9,8 @@
     </linearGradient>
     <style>
       /* Design width 1200. Smallest type is 26px, so at the narrowest render
-         this variant is used at (631px on a 737px viewport) it sets at ~13.7px.
-         Below 46rem the narrow variant is served instead. */
+         this variant is used at at its narrowest real render it sets above 11px.
+         Below 40rem the narrow variant is served instead. */
       .t  { font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
       .lb { font-size: 26px; font-weight: 600; fill: #8FA0B8; letter-spacing: 2.4px; }
       .bx { font-size: 30px; font-weight: 600; fill: #EAF1FB; }
@@ -21,7 +21,7 @@
     </style>
   </defs>
 
-  <rect width="1200" height="450" rx="18" fill="#070B12"/>
+  <rect width="1200" height="470" rx="18" fill="#070B12"/>
   <rect x="0.5" y="0.5" width="1199" height="449" rx="18" fill="none" stroke="#2A3447"/>
 
   <text class="t lb" x="40"  y="38">SOURCES</text>

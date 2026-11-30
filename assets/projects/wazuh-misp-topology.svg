@@ -17,7 +17,7 @@
     </style>
   </defs>
 
-  <rect width="480" height="510" rx="18" fill="#070B12"/>
+  <rect width="480" height="522" rx="18" fill="#070B12"/>
   <rect x="0.5" y="0.5" width="479" height="509" rx="18" fill="none" stroke="#2A3447"/>
 
   <!-- agents -->

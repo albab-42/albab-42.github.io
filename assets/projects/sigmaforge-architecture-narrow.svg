@@ -8,7 +8,7 @@
       <stop offset="0" stop-color="#132742"/><stop offset="1" stop-color="#0C1526"/>
     </linearGradient>
     <style>
-      /* Narrow variant, served below 46rem. Design width 500, smallest type
+      /* Narrow variant, served below 40rem. Design width 500, smallest type
          26px, so at the narrowest real render (236px on a 320px viewport) it
          still sets at ~12.3px. Same content as the wide variant, stacked. */
       .t  { font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
