@@ -60,7 +60,8 @@ border). To swap one for a screenshot instead, keep the same class:
 
 | File | Size | What it should show | Status |
 |---|---|---|---|
-| `sigmaforge-architecture.svg` | 1600×820 | Sources → SigmaForge → Wazuh 5 rules + blocked-logic report | **live** — hand-authored SVG, edit it directly |
+| `sigmaforge-architecture.svg` | 1200×470 | Wazuh 4 XML, ElastAlert2, Sigma → SigmaForge → Wazuh 5 rules, alerting monitors, migration report | **live** — hand-authored SVG, edit it directly |
+| `sigmaforge-architecture-narrow.svg` | 500×1118 | Same flow stacked vertically, served below 40rem | **live** — keep its content in step with the wide file |
 | `wazuh-misp-topology.png` | 1200×675 | Manager and worker nodes, Linux + Windows agents, MISP in Docker | placeholder |
 
 SVG is preferred for diagrams (sharp at any zoom, tiny). For PNG screenshots,

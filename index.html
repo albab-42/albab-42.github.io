@@ -479,6 +479,9 @@
   .grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--gap); align-items: start; }
   @media (min-width: 46rem) { .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
   @media (min-width: 68rem) { .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  /* A regular card that fills the last two columns of a 3-column row, so a
+     two-card final row has no empty slot. Ignored below 68rem. */
+  @media (min-width: 68rem) { .card.span-lg { grid-column: span 2; } }
 
   .card { display: flex; flex-direction: column; gap: 0.85rem; padding: 1.4rem; border-radius: var(--r-lg);
     transition: border-color 0.2s, transform 0.2s, box-shadow 0.2s; }
@@ -523,7 +526,7 @@
   /* Inline stat pairs inside a side panel */
   .stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.75rem; }
   .stats div { display: grid; gap: 0.1rem; }
-  /* Sans, not mono: Geist Mono centres the comma in its cell, so "2,986"
+  /* Sans, not mono: Geist Mono centres the comma in its cell, so "1,265"
      renders with a visible gap and reads as a typo. */
   .stats b { font-family: var(--font); font-size: 1.12rem; font-weight: 650; color: var(--text);
     letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
@@ -802,7 +805,7 @@
         <p class="about-lead">I&rsquo;m a <b>CompTIA CySA+ certified</b> Security Engineer at <b>Ebryx</b>, deployed as the resident SIEM engineer in the <b>Pakistan Telecommunication Authority</b>&rsquo;s 24&times;7 SOC. Most of my work sits at the detection end: writing Wazuh and ElastAlert rules and decoders, building the integrations that feed them, and standing behind them when they fire.</p>
         <div class="about-body surface">
           <p>That&rsquo;s meant <b>550+ rules and decoders</b> mapped to MITRE ATT&amp;CK, a <b>73% cut in alert volume</b>, and <b>250+ L2 investigations</b> taken to root cause. I built malware detection that checks Sysmon hashes through a custom VirusTotal integration and passes malicious hits to SOAR playbooks; it caught a live trojan in production. I also found logon auditing disabled domain-wide, a three-month blind spot, and drove the GPO fix.</p>
-          <p>I&rsquo;m currently redesigning the SOC&rsquo;s architecture for its <b>Wazuh 5.0 migration</b>. In my own time, as a <b>Wazuh Ambassador</b>, I&rsquo;m building <b>SigmaForge</b>, a compiler that converts Wazuh 4, ElastAlert and SigmaHQ rules into Wazuh 5&rsquo;s Sigma-based format.</p>
+          <p>I&rsquo;m currently redesigning the SOC&rsquo;s architecture for its <b>Wazuh 5.0 migration</b>. In my own time, as a <b>Wazuh Ambassador</b>, I&rsquo;m building <b>SigmaForge</b>, a tool that moves a whole Wazuh 4 ruleset to Wazuh 5 and reports, rule by rule, what doesn&rsquo;t carry over and why.</p>
         </div>
         <ul class="pillars">
           <li class="pillar surface">
@@ -987,10 +990,11 @@
 
         <!-- Community -->
         <div class="cred surface">
-          <h3><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>Community</h3>
+          <h3><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>Community and teaching</h3>
           <ul class="list">
             <li><strong>NASCON 2022 CTF</strong><span>Organised one of Punjab&rsquo;s largest capture-the-flag competitions</span></li>
             <li><strong>AniCon</strong><span>Led a 90-person crew across nine teams for the Japanese Embassy-sponsored event</span></li>
+            <li><strong>Bano Qabil &middot; Alkhidmat Foundation</strong><span>Digital Marketing instructor, Apr &ndash; Jul 2025 &middot; Certificate of Excellence in Teaching</span></li>
           </ul>
         </div>
 
@@ -1010,17 +1014,23 @@
         <article class="card surface feature">
           <div class="card-top">
             <span class="icon v" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4H6a2 2 0 0 0-2 2v2M16 4h2a2 2 0 0 1 2 2v2M8 20H6a2 2 0 0 1-2-2v-2M16 20h2a2 2 0 0 0 2-2v-2"/><path d="M9 9.5l2.5 2.5L9 14.5M13.5 14.5h2"/></svg></span>
-            <div><h3>SigmaForge</h3><p class="sub">Wazuh 4 &rarr; Wazuh 5 rule compiler &middot; 2026 &ndash; present</p></div>
+            <div><h3>SigmaForge</h3><p class="sub">Wazuh 4 &rarr; Wazuh 5 rule migrator &middot; 2026 &ndash; present &middot; v4.0 release candidate</p></div>
           </div>
-          <p class="desc">An independent Wazuh Ambassador contribution: a Python compiler that takes Wazuh 4 XML, ElastAlert and SigmaHQ rules and emits Wazuh 5&rsquo;s Sigma-based format. Where a rule&rsquo;s logic cannot survive the move, it is blocked and reported rather than quietly mistranslated &mdash; the behaviour the whole design is built around. 94 regression tests hold it in place.</p>
+          <p class="desc">An independent Wazuh Ambassador contribution that moves a whole Wazuh 4 ruleset to Wazuh 5 and converts between Wazuh 4 XML, Sigma and ElastAlert2. Every rule gets one result with its cause &mdash; converts, becomes an alerting monitor, not mapped yet, not possible in Wazuh 5.0.0, or already broken in Wazuh 4 &mdash; so nothing is quietly mistranslated. Rules that count events become OpenSearch alerting monitors, and all 56 generated were accepted by a Wazuh 5.0.0 lab server.</p>
+          <p class="desc">The Wazuh 5 behaviour it depends on was read from source and measured on that server, which surfaced limits the documentation misses: a detector over 50 rules raises nothing at all, and a documented case-insensitive regex modifier doesn&rsquo;t exist. It runs locally as a CLI, REST API and web UI, sends no telemetry, and 292 tests hold it in place.</p>
           <ul class="chips" aria-label="Stack">
-            <li class="chip new">Wazuh Ambassador contribution</li><li class="chip">Python</li><li class="chip">Sigma</li><li class="chip">Wazuh 5</li><li class="chip">ElastAlert</li>
+            <li class="chip new">Wazuh Ambassador contribution</li><li class="chip">Python</li><li class="chip">FastAPI</li><li class="chip">Sigma</li><li class="chip">Wazuh 5</li><li class="chip">ElastAlert2</li><li class="chip">OpenSearch alerting</li><li class="chip">Docker</li>
           </ul>
           <div class="side">
-            <h4>SigmaHQ corpus, 2,986 rules</h4>
+            <h4>Stock Wazuh 4 ruleset, 3,808 alerting rules</h4>
             <div class="stats">
-              <div><b>72%</b><span>converted, zero crashes</span></div>
-              <div><b>28%</b><span>blocked, not mistranslated</span></div>
+              <div><b>1,265</b><span>convert to Wazuh 5 rules</span></div>
+              <div><b>59.6%</b><span>of what Wazuh 5.0.0 can express</span></div>
+            </div>
+            <hr>
+            <div class="stats">
+              <div><b>56 / 56</b><span>generated monitors accepted by Wazuh 5.0.0</span></div>
+              <div><b>292</b><span>tests passing</span></div>
             </div>
           </div>
           <!-- The wide diagram is unreadable once the card narrows, so a
@@ -1030,16 +1040,17 @@
                file still reads above 11px down to a ~543px card, and serving
                the 500px-wide variant too early upscales it into a huge card
                (at 46rem it was a 1.26x upscale and a 1788px-tall card).
+               The narrow file is 500x1118 since the third output box.
                width/height on <source> reserve the swapped box, which is what
                stops a ~509px jump when the lazy image lands. -->
           <picture class="diagram-wrap">
             <source media="(max-width: 40rem)" srcset="assets/projects/sigmaforge-architecture-narrow.svg"
-                    width="500" height="1024">
+                    width="500" height="1118">
             <img class="diagram" src="assets/projects/sigmaforge-architecture.svg"
-                 alt="SigmaForge compiles Wazuh 4 XML, ElastAlert and SigmaHQ rules into Wazuh 5 Sigma-format rules, plus a report of the logic it blocks rather than mistranslates. It ships as a CLI, a REST API and an air-gapped web console."
+                 alt="Wazuh 4 XML, ElastAlert2 and Sigma rules feed SigmaForge, which writes Wazuh 5 Sigma-based rules, alerting monitors for rules that count events, and a migration report that gives every rule a result and a cause. It runs locally as a CLI, a REST API and a web UI."
                  width="1200" height="470" loading="lazy" decoding="async">
           </picture>
-          <!-- Uncomment once the repo is public:
+          <!-- The repo is private. Uncomment once it is public:
           <div class="links">
             <a class="btn btn-ghost btn-sm" href="https://github.com/albab-42/sigmaforge">Source on GitHub</a>
           </div> -->
@@ -1092,19 +1103,25 @@
         </article>
 
         <!-- SENTINELGUARD -->
-        <article class="card surface">
+        <article class="card surface span-lg">
           <div class="card-top">
             <span class="icon g" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/><path d="M16.5 15.5l2 2"/></svg></span>
-            <div><h3>SentinelGuard</h3><p class="sub">Anti-social-engineering framework &middot; 2024 &ndash; 2025</p></div>
+            <div><h3>SentinelGuard</h3><p class="sub">Local-first anti-phishing toolkit &middot; FYP 2024 &ndash; 2025 &middot; rebuilt 2026</p></div>
           </div>
-          <p class="desc">A phishing detection system &mdash; browser extension plus a Flask/Python ML backend &mdash; reaching <b>94% accuracy</b> across message text, URLs and DKIM/SPF headers, and scoring each visited site for safety. Built by a team of three as our final-year project at FAST-NUCES.</p>
+          <p class="desc">Our final-year project at FAST-NUCES (team of three), which I rebuilt in 2026. A Manifest V3 extension classifies every page on-device, and a local Flask dashboard reads Gmail and Outlook with read-only OAuth. Each email&rsquo;s verdict weighs three checks and lists its reasons: a content model, SPF/DKIM/DMARC and spoofing checks, and a URL model on every link. Every model is scored only on data it never saw, using grouped, time-based and per-domain splits.</p>
+          <div class="side">
+            <h4>Held-out results</h4>
+            <div class="stats">
+              <div><b>0.982</b><span>email F1 at 0.65% false alarms</span></div>
+              <div><b>94.5%</b><span>of 2023&ndash;25 phishing caught, trained on &le;2022</span></div>
+            </div>
+          </div>
           <ul class="chips" aria-label="Stack">
-            <li class="chip">Python</li><li class="chip">Flask</li><li class="chip">scikit-learn</li><li class="chip">TensorFlow</li><li class="chip">Browser extension</li>
+            <li class="chip">Python</li><li class="chip">Flask</li><li class="chip">scikit-learn</li><li class="chip">Manifest V3 extension</li><li class="chip">Gmail API</li><li class="chip">Microsoft Graph</li><li class="chip">VirusTotal</li><li class="chip">SQLite</li>
           </ul>
-          <!-- Uncomment once the repo is public:
           <div class="links">
-            <a class="btn btn-ghost btn-sm" href="https://github.com/albab-42/sentinelguard">Source on GitHub</a>
-          </div> -->
+            <a class="btn btn-ghost btn-sm" href="https://github.com/albab-42/SentinelGuard">Source on GitHub</a>
+          </div>
         </article>
 
       </div>
@@ -1149,7 +1166,7 @@
         <div class="skill surface span-2">
           <h3><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h18M3 12h18M3 17h10"/></svg>Frameworks, scripting &amp; cloud</h3>
           <ul class="chips">
-            <li class="chip att">MITRE ATT&amp;CK</li><li class="chip att">Cyber Kill Chain</li><li class="chip att">NIST CSF / SP 800-61</li><li class="chip att">ISO 27001</li><li class="chip">Python</li><li class="chip">Flask</li><li class="chip">NSIS</li><li class="chip">Azure</li>
+            <li class="chip att">MITRE ATT&amp;CK</li><li class="chip att">Cyber Kill Chain</li><li class="chip att">NIST CSF / SP 800-61</li><li class="chip att">ISO 27001</li><li class="chip">Python</li><li class="chip">FastAPI</li><li class="chip">Flask</li><li class="chip">scikit-learn</li><li class="chip">NSIS</li><li class="chip">Docker</li><li class="chip">Git</li><li class="chip">Azure</li>
           </ul>
         </div>
 
