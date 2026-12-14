@@ -64,6 +64,20 @@ border). To swap one for a screenshot instead, keep the same class:
 | `sigmaforge-architecture-narrow.svg` | 500×1118 | Same flow stacked vertically, served below 40rem | **live** — keep its content in step with the wide file |
 | `wazuh-misp-topology.png` | 1200×675 | Manager and worker nodes, Linux + Windows agents, MISP in Docker | placeholder |
 
+### SentinelGuard screenshots — `assets/projects/sentinelguard/`
+
+Cropped to 16:9 (1200×675, JPEG q82) from the SentinelGuard repo's
+`docs/screenshots/`, which were taken on sample data (fictional senders, a
+local test page, the EICAR test file). The gallery in the SentinelGuard card
+links each one to itself at full size.
+
+| File | Shows |
+|---|---|
+| `email-verdicts.jpg` | Email log: a phishing verdict with its reasons, and a verified sender marked safe |
+| `extension-warning.jpg` | The extension's warning bar on a fake verification page |
+| `dashboard.jpg` | Dashboard with mailbox and extension status |
+| `virustotal-hash.jpg` | VirusTotal hash lookup of the EICAR test file |
+
 SVG is preferred for diagrams (sharp at any zoom, tiny). For PNG screenshots,
 keep each under ~250 KB and redact hostnames, IPs and client identifiers.
 

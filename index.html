@@ -479,9 +479,6 @@
   .grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--gap); align-items: start; }
   @media (min-width: 46rem) { .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
   @media (min-width: 68rem) { .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
-  /* A regular card that fills the last two columns of a 3-column row, so a
-     two-card final row has no empty slot. Ignored below 68rem. */
-  @media (min-width: 68rem) { .card.span-lg { grid-column: span 2; } }
 
   .card { display: flex; flex-direction: column; gap: 0.85rem; padding: 1.4rem; border-radius: var(--r-lg);
     transition: border-color 0.2s, transform 0.2s, box-shadow 0.2s; }
@@ -500,7 +497,14 @@
     .card.feature > .side { grid-column: 2; grid-row: 1 / span 3; align-self: start; }
     .card.feature > .ph,
     .card.feature > .diagram,
-    .card.feature > .diagram-wrap { grid-column: 1 / -1; }
+    .card.feature > .diagram-wrap,
+    .card.feature > .shots,
+    .card.feature > .shots-note,
+    .card.feature > .links { grid-column: 1 / -1; }
+    /* Left column held in one block, so a tall side panel can't stretch the
+       gaps between title, text and chips. */
+    .card.feature > .feature-main { grid-column: 1; grid-row: 1; }
+    .card.feature > .feature-main + .side { grid-row: 1; }
   }
 
   .card-top { display: flex; align-items: center; gap: 0.75rem; }
@@ -513,6 +517,19 @@
   .card .sub { font-family: var(--mono); font-size: 0.73rem; color: var(--text-3); margin-top: 0.15rem; }
   .card p.desc { color: var(--text-2); font-size: 0.94rem; }
   .card .links { margin-top: auto; display: flex; flex-wrap: wrap; gap: 0.55rem; padding-top: 0.3rem; }
+  .feature-main { display: flex; flex-direction: column; gap: 0.85rem; }
+
+  /* Screenshot gallery: 16:9 crops, each opening the full image */
+  .shots { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.85rem; }
+  @media (min-width: 40rem) { .shots { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  .shot { display: grid; gap: 0.45rem; margin: 0; }
+  .shot a { display: block; overflow: hidden; border-radius: var(--r); border: 1px solid var(--line);
+    background: var(--surface-1); }
+  .shot img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; transition: transform 0.3s; }
+  .shot a:hover img { transform: scale(1.025); }
+  @media (prefers-reduced-motion: reduce) { .shot img { transition: none; } .shot a:hover img { transform: none; } }
+  .shot figcaption { font-size: 0.8rem; color: var(--text-3); line-height: 1.45; }
+  .shots-note { font-size: 0.76rem; color: var(--text-3); }
 
   /* Inset side panel */
   .side { display: grid; gap: 0.85rem; padding: 1.05rem; border-radius: var(--r);
@@ -1050,10 +1067,82 @@
                  alt="Wazuh 4 XML, ElastAlert2 and Sigma rules feed SigmaForge, which writes Wazuh 5 Sigma-based rules, alerting monitors for rules that count events, and a migration report that gives every rule a result and a cause. It runs locally as a CLI, a REST API and a web UI."
                  width="1200" height="470" loading="lazy" decoding="async">
           </picture>
-          <!-- The repo is private. Uncomment once it is public:
           <div class="links">
-            <a class="btn btn-ghost btn-sm" href="https://github.com/albab-42/sigmaforge">Source on GitHub</a>
-          </div> -->
+            <a class="btn btn-ghost btn-sm" href="https://github.com/albab-42/sigmaforge">
+              <svg width="15" height="15" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
+              Source on GitHub
+            </a>
+            <a class="btn btn-ghost btn-sm" href="https://github.com/albab-42/sigmaforge/blob/main/docs/SigmaForge-Manual.pdf">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg>
+              Manual (PDF)
+            </a>
+          </div>
+        </article>
+
+        <!-- SENTINELGUARD -->
+        <article class="card surface feature">
+          <div class="feature-main">
+            <div class="card-top">
+              <span class="icon g" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/><path d="M16.5 15.5l2 2"/></svg></span>
+              <div><h3>SentinelGuard</h3><p class="sub">Local-first anti-phishing toolkit &middot; FYP 2024 &ndash; 2025 &middot; rebuilt 2026</p></div>
+            </div>
+            <p class="desc">Our final-year project at FAST-NUCES (team of three), which I rebuilt end to end in 2026. It runs entirely on your own machine. A Manifest V3 browser extension scores every page on-device with a Random Forest over 17 page features and puts a warning bar on phishing pages. A local Flask dashboard reads Gmail and Outlook through read-only OAuth, checks files, hashes and links against VirusTotal, and raises alerts.</p>
+            <p class="desc">Each email&rsquo;s verdict weighs three independent checks and lists its reasons, so a genuine sign-in alert from a verified sender stays safe while a look-alike is flagged. Every model is scored only on data it never saw: the extension&rsquo;s dataset has 11,055 rows but just 2,317 distinct patterns, so a random split tests on rows already seen in training. Grouped, time-based and per-domain splits replace it.</p>
+            <ul class="chips" aria-label="Stack">
+              <li class="chip">Python</li><li class="chip">Flask</li><li class="chip">scikit-learn</li><li class="chip">Manifest V3 extension</li><li class="chip">Gmail API</li><li class="chip">Microsoft Graph (PKCE)</li><li class="chip">VirusTotal</li><li class="chip">SQLite</li><li class="chip">CSRF &amp; token auth</li>
+            </ul>
+          </div>
+          <div class="side">
+            <h4>How an email gets its verdict</h4>
+            <div class="rule"><code>CONTENT</code><span>TF-IDF and logistic regression on subject and body, naming the words that pushed it</span></div>
+            <div class="rule"><code>SENDER</code><span>SPF, DKIM and DMARC results, display-name spoofing and known-bad senders</span></div>
+            <div class="rule"><code>LINKS</code><span>A character n-gram URL model on every link and on the sender&rsquo;s own domain</span></div>
+            <hr>
+            <h4>Held-out results</h4>
+            <div class="stats">
+              <div><b>0.982</b><span>email F1, at 0.65% false alarms</span></div>
+              <div><b>94.5%</b><span>of 2023&ndash;25 phishing caught by a model trained on &le;2022</span></div>
+              <div><b>0.904</b><span>URL-model F1 on websites never seen in training</span></div>
+              <div><b>92.9%</b><span>extension accuracy, grouped 5-fold cross-validation</span></div>
+            </div>
+          </div>
+          <div class="shots">
+            <figure class="shot">
+              <a href="assets/projects/sentinelguard/email-verdicts.jpg"><img src="assets/projects/sentinelguard/email-verdicts.jpg"
+                 alt="Email log: a bank-impersonation email marked Phishing because the content model scored it 100%, DMARC and SPF failed and its link looks malicious; a GitHub notification marked Safe because the sender is verified as github.com."
+                 width="1200" height="675" loading="lazy" decoding="async"></a>
+              <figcaption>Every email gets a verdict and the reasons behind it.</figcaption>
+            </figure>
+            <figure class="shot">
+              <a href="assets/projects/sentinelguard/extension-warning.jpg"><img src="assets/projects/sentinelguard/extension-warning.jpg"
+                 alt="A fake account-verification page asking for card details, with SentinelGuard's red warning bar across the top."
+                 width="1200" height="675" loading="lazy" decoding="async"></a>
+              <figcaption>The extension flags a phishing page before anything is typed.</figcaption>
+            </figure>
+            <figure class="shot">
+              <a href="assets/projects/sentinelguard/dashboard.jpg"><img src="assets/projects/sentinelguard/dashboard.jpg"
+                 alt="The SentinelGuard dashboard with mailbox and extension status and tiles for email logs, URL logs, malware check and alerts."
+                 width="1200" height="675" loading="lazy" decoding="async"></a>
+              <figcaption>Dashboard: mailboxes, extension pairing, logs and alerts.</figcaption>
+            </figure>
+            <figure class="shot">
+              <a href="assets/projects/sentinelguard/virustotal-hash.jpg"><img src="assets/projects/sentinelguard/virustotal-hash.jpg"
+                 alt="A VirusTotal hash lookup of the EICAR test file: malicious by 55 of 73 vendors, with MD5, SHA-1 and SHA-256."
+                 width="1200" height="675" loading="lazy" decoding="async"></a>
+              <figcaption>File, hash and URL lookups on VirusTotal (EICAR test file).</figcaption>
+            </figure>
+          </div>
+          <p class="shots-note">Screenshots from a run on sample data: fictional senders and a local test page. Select one to open it full size.</p>
+          <div class="links">
+            <a class="btn btn-ghost btn-sm" href="https://github.com/albab-42/SentinelGuard">
+              <svg width="15" height="15" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
+              Source on GitHub
+            </a>
+            <a class="btn btn-ghost btn-sm" href="https://github.com/albab-42/SentinelGuard/blob/main/docs/report/FYP1-FinalReport-S24-038-D-SentinelGuard.pdf">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg>
+              Project report (PDF)
+            </a>
+          </div>
         </article>
 
         <!-- WAZUH + MISP -->
@@ -1085,42 +1174,29 @@
         </article>
 
         <!-- SENTINEL MANUAL -->
-        <article class="card surface">
-          <div class="card-top">
-            <span class="icon c" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5v14z"/><path d="M8 7h8M8 11h6"/></svg></span>
-            <div><h3>Sentinel SIEM operations manual</h3><p class="sub">Redacted portfolio sample &middot; v2.0</p></div>
+        <article class="card surface feature">
+          <div class="feature-main">
+            <div class="card-top">
+              <span class="icon c" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5v14z"/><path d="M8 7h8M8 11h6"/></svg></span>
+              <div><h3>Sentinel SIEM operations manual</h3><p class="sub">Redacted portfolio sample &middot; v2.0</p></div>
+            </div>
+            <p class="desc">The reference manual for a customised Wazuh SIEM: tiered L1, L2 and engineer SOPs, a 22-dashboard reference, integration runbooks for firewall, email-gateway and network IDS sources, troubleshooting procedures and a RACI. Client identifiers removed for public reference.</p>
+            <ul class="chips" aria-label="Stack">
+              <li class="chip">Wazuh</li><li class="chip">ElastAlert</li><li class="chip">SOC operations</li><li class="chip">Technical writing</li>
+            </ul>
           </div>
-          <p class="desc">The reference manual for a customised Wazuh SIEM: tiered L1, L2 and engineer SOPs, a 22-dashboard reference, integration runbooks for firewall, email-gateway and network IDS sources, troubleshooting procedures and a RACI. Client identifiers removed for public reference.</p>
-          <ul class="chips" aria-label="Stack">
-            <li class="chip">Wazuh</li><li class="chip">ElastAlert</li><li class="chip">SOC operations</li><li class="chip">Technical writing</li>
-          </ul>
+          <div class="side">
+            <h4>Inside &middot; 27 pages</h4>
+            <div class="rule"><code>ARCH</code><span>Three-stream data model and a component RACI</span></div>
+            <div class="rule"><code>DASH</code><span>22-dashboard reference, from L1 analyst to executive views</span></div>
+            <div class="rule"><code>SOPS</code><span>Tiered L1, L2 and engineer procedures</span></div>
+            <div class="rule"><code>RUNBOOK</code><span>Firewall, email-gateway and network IDS integrations</span></div>
+          </div>
           <div class="links">
             <a class="btn btn-ghost btn-sm" href="sentinel-manual.pdf">
               <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg>
               Read the manual (PDF)
             </a>
-          </div>
-        </article>
-
-        <!-- SENTINELGUARD -->
-        <article class="card surface span-lg">
-          <div class="card-top">
-            <span class="icon g" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/><path d="M16.5 15.5l2 2"/></svg></span>
-            <div><h3>SentinelGuard</h3><p class="sub">Local-first anti-phishing toolkit &middot; FYP 2024 &ndash; 2025 &middot; rebuilt 2026</p></div>
-          </div>
-          <p class="desc">Our final-year project at FAST-NUCES (team of three), which I rebuilt in 2026. A Manifest V3 extension classifies every page on-device, and a local Flask dashboard reads Gmail and Outlook with read-only OAuth. Each email&rsquo;s verdict weighs three checks and lists its reasons: a content model, SPF/DKIM/DMARC and spoofing checks, and a URL model on every link. Every model is scored only on data it never saw, using grouped, time-based and per-domain splits.</p>
-          <div class="side">
-            <h4>Held-out results</h4>
-            <div class="stats">
-              <div><b>0.982</b><span>email F1 at 0.65% false alarms</span></div>
-              <div><b>94.5%</b><span>of 2023&ndash;25 phishing caught, trained on &le;2022</span></div>
-            </div>
-          </div>
-          <ul class="chips" aria-label="Stack">
-            <li class="chip">Python</li><li class="chip">Flask</li><li class="chip">scikit-learn</li><li class="chip">Manifest V3 extension</li><li class="chip">Gmail API</li><li class="chip">Microsoft Graph</li><li class="chip">VirusTotal</li><li class="chip">SQLite</li>
-          </ul>
-          <div class="links">
-            <a class="btn btn-ghost btn-sm" href="https://github.com/albab-42/SentinelGuard">Source on GitHub</a>
           </div>
         </article>
 
