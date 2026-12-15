@@ -66,7 +66,7 @@ border). To swap one for a screenshot instead, keep the same class:
 
 ### SigmaForge screenshots — `assets/projects/sigmaforge/`
 
-1600×900 PNG, dark theme, taken from SigmaForge 4.0.0rc3 with Wazuh's public ruleset, eight example
+1600×900 PNG, dark theme, taken from SigmaForge 4.0.0rc4 with Wazuh's public ruleset, eight example
 rules and a made-up alert count. Never use a real ruleset here: rules hold host names and addresses.
 
 | File | Shows |
