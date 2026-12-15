@@ -60,9 +60,22 @@ border). To swap one for a screenshot instead, keep the same class:
 
 | File | Size | What it should show | Status |
 |---|---|---|---|
-| `sigmaforge-architecture.svg` | 1200×470 | Wazuh 4 XML, ElastAlert2, Sigma → SigmaForge → Wazuh 5 rules, alerting monitors, migration report | **live** — hand-authored SVG, edit it directly |
-| `sigmaforge-architecture-narrow.svg` | 500×1118 | Same flow stacked vertically, served below 40rem | **live** — keep its content in step with the wide file |
+| `sigmaforge-architecture.svg` | 1200×600 | Rules in, the five steps, rules, monitors and report out | **live** — hand-editable SVG |
+| `sigmaforge-architecture-narrow.svg` | 500×1180 | Same flow stacked, served below 58rem | **live** — keep its content in step with the wide file |
 | `wazuh-misp-topology.png` | 1200×675 | Manager and worker nodes, Linux + Windows agents, MISP in Docker | placeholder |
+
+### SigmaForge screenshots — `assets/projects/sigmaforge/`
+
+1600×900 PNG, dark theme, taken from SigmaForge 4.0.0rc3 with Wazuh's public ruleset, eight example
+rules and a made-up alert count. Never use a real ruleset here: rules hold host names and addresses.
+
+| File | Shows |
+|---|---|
+| `migrate.png` | Migrate page, in the browser frame at the top of the card |
+| `rule.png` | One rule opened from the results |
+| `convert.png` | A counting rule turned into an alerting monitor |
+| `explore.png` | The rule tree |
+| `check.png` | A rule that can never fire |
 
 ### SentinelGuard screenshots — `assets/projects/sentinelguard/`
 

@@ -531,6 +531,39 @@
   .shot figcaption { font-size: 0.8rem; color: var(--text-3); line-height: 1.45; }
   .shots-note { font-size: 0.76rem; color: var(--text-3); }
 
+  /* SigmaForge card: product window, section labels, code comparison */
+  .sf-mark { flex: none; border-radius: 10px; box-shadow: 0 8px 24px -8px rgba(0, 150, 136, 0.65); }
+  .card.sf h3 { font-size: 1.35rem; }
+  .sf-lead { font-size: 1.06rem; line-height: 1.55; color: var(--text); letter-spacing: -0.008em; }
+  .sf-part, .sf-window { grid-column: 1 / -1; min-width: 0; }
+  .sf-part { display: grid; gap: 0.75rem; margin-top: 0.75rem; }
+  .sf-part > h4 { font-family: var(--mono); font-size: 0.74rem; font-weight: 500; color: var(--text-3);
+    text-transform: uppercase; letter-spacing: 0.06em; }
+  .sf-window { margin: 0.75rem 0 0; }
+  .sf-window a { display: block; border: 1px solid var(--line-2); border-top: 0; border-radius: 0 0 var(--r) var(--r);
+    overflow: hidden; box-shadow: var(--sh-3); }
+  .sf-window img { display: block; width: 100%; height: auto; }
+  .sf-bar { display: flex; align-items: center; gap: 0.4rem; padding: 0.6rem 0.85rem;
+    background: #131B29; border: 1px solid var(--line-2); border-bottom-color: var(--line); border-radius: var(--r) var(--r) 0 0; }
+  .sf-bar i { width: 0.62rem; height: 0.62rem; border-radius: 50%; background: rgba(148, 163, 184, 0.32); }
+  .sf-bar span { margin-left: 0.6rem; font-family: var(--mono); font-size: 0.72rem; color: var(--text-3); }
+  .sf-window figcaption { margin-top: 0.6rem; font-size: 0.82rem; color: var(--text-3); }
+  @media (max-width: 58rem) { .sf-flow .diagram { max-width: 500px; margin-inline: auto; } }
+  .sf-code { display: grid; gap: 0.85rem; grid-template-columns: minmax(0, 1fr); }
+  @media (min-width: 58rem) { .sf-code { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  .sf-code figure { display: flex; flex-direction: column; min-width: 0; margin: 0; border-radius: var(--r);
+    overflow: hidden; background: #070B12; border: 1px solid var(--line-2); }
+  .sf-code figcaption { padding: 0.6rem 0.95rem; font-size: 0.82rem; font-weight: 600; color: var(--text);
+    background: rgba(255, 255, 255, 0.025); border-bottom: 1px solid var(--line); }
+  .sf-code figcaption span { margin-left: 0.4rem; font-weight: 400; color: var(--text-3); }
+  .sf-code pre { flex: 1; margin: 0; padding: 0.95rem; overflow-x: auto; font-family: var(--mono); font-size: 0.76rem;
+    line-height: 1.65; color: var(--text-2); }
+  .sf-code code { font: inherit; }
+  .sf-code .k { color: #7CC4FF; }
+  .sf-code .v { color: #6EE7B7; }
+  .sf mark { padding: 0.08em 0.3em; border-radius: 4px; color: #FCD34D; background: rgba(251, 191, 36, 0.12); }
+  .sf .shot figcaption b { color: var(--text-2); font-weight: 650; }
+
   /* Inset side panel */
   .side { display: grid; gap: 0.85rem; padding: 1.05rem; border-radius: var(--r);
     background: var(--surface-3); border: 1px solid var(--line); }
@@ -1027,46 +1060,113 @@
       </div>
       <div class="grid">
 
-        <!-- FEATURED -->
-        <article class="card surface feature">
-          <div class="card-top">
-            <span class="icon v" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4H6a2 2 0 0 0-2 2v2M16 4h2a2 2 0 0 1 2 2v2M8 20H6a2 2 0 0 1-2-2v-2M16 20h2a2 2 0 0 0 2-2v-2"/><path d="M9 9.5l2.5 2.5L9 14.5M13.5 14.5h2"/></svg></span>
-            <div><h3>SigmaForge</h3><p class="sub">Wazuh 4 &rarr; Wazuh 5 rule migrator &middot; 2026 &ndash; present &middot; v4.0 release candidate</p></div>
+        <!-- FEATURED: SIGMAFORGE
+             Screenshots and figures are from 4.0.0rc3, the version on GitHub, on Wazuh's
+             public ruleset with eight example rules. Update both together. -->
+        <article class="card surface feature sf">
+          <div class="feature-main">
+            <div class="card-top">
+              <svg class="sf-mark" width="44" height="44" viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="5" fill="#00796d"/><path d="M17 6.5H7l5.5 5.5L7 17.5h10" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              <div><h3>SigmaForge</h3><p class="sub">Wazuh 4 &rarr; Wazuh 5 rule migration &middot; 2026 &ndash; present &middot; release candidate</p></div>
+            </div>
+            <p class="sf-lead">Wazuh 5 replaces the XML rules a SOC has built up over years. SigmaForge moves a whole ruleset across and says exactly what does not survive the move.</p>
+            <p class="desc">It resolves each rule&rsquo;s parents and exceptions, renames its fields to the Wazuh 5 schema, and writes a standalone rule. Rules that count events, such as brute-force detections, become alerting monitors. Anything it can&rsquo;t translate faithfully is listed with the reason instead of being written wrong.</p>
+            <p class="desc">I build it independently as a Wazuh Ambassador. It also converts between Wazuh 4 XML, Sigma and ElastAlert2, and everything runs locally with no telemetry.</p>
+            <ul class="chips" aria-label="Stack">
+              <li class="chip new">Wazuh Ambassador contribution</li><li class="chip">Python</li><li class="chip">FastAPI</li><li class="chip">Sigma</li><li class="chip">Wazuh 5</li><li class="chip">OpenSearch Alerting</li><li class="chip">ElastAlert2</li><li class="chip">Docker</li>
+            </ul>
           </div>
-          <p class="desc">An independent Wazuh Ambassador contribution that moves a whole Wazuh 4 ruleset to Wazuh 5 and converts between Wazuh 4 XML, Sigma and ElastAlert2. Every rule gets one result with its cause &mdash; converts, becomes an alerting monitor, not mapped yet, not possible in Wazuh 5.0.0, or already broken in Wazuh 4 &mdash; so nothing is quietly mistranslated. Rules that count events become OpenSearch alerting monitors, and all 56 generated were accepted by a Wazuh 5.0.0 lab server.</p>
-          <p class="desc">The Wazuh 5 behaviour it depends on was read from source and measured on that server, which surfaced limits the documentation misses: a detector over 50 rules raises nothing at all, and a documented case-insensitive regex modifier doesn&rsquo;t exist. It runs locally as a CLI, REST API and web UI, sends no telemetry, and 292 tests hold it in place.</p>
-          <ul class="chips" aria-label="Stack">
-            <li class="chip new">Wazuh Ambassador contribution</li><li class="chip">Python</li><li class="chip">FastAPI</li><li class="chip">Sigma</li><li class="chip">Wazuh 5</li><li class="chip">ElastAlert2</li><li class="chip">OpenSearch alerting</li><li class="chip">Docker</li>
-          </ul>
           <div class="side">
             <h4>Stock Wazuh 4 ruleset, 3,808 alerting rules</h4>
             <div class="stats">
               <div><b>1,265</b><span>convert to Wazuh 5 rules</span></div>
               <div><b>59.6%</b><span>of what Wazuh 5.0.0 can express</span></div>
+              <div><b>56 / 56</b><span>generated monitors accepted by a 5.0.0 server</span></div>
+              <div><b>292</b><span>automated tests</span></div>
             </div>
             <hr>
-            <div class="stats">
-              <div><b>56 / 56</b><span>generated monitors accepted by Wazuh 5.0.0</span></div>
-              <div><b>292</b><span>tests passing</span></div>
-            </div>
+            <h4>Found by testing on a real server</h4>
+            <div class="rule"><code>50</code><span>A detector with more rules than this is refused, and that source raises nothing</span></div>
+            <div class="rule"><code>10</code><span>Alerting monitors allowed until a setting is raised</span></div>
+            <div class="rule"><code>107</code><span>of 127 integrations ship switched off, so their rules load and never fire</span></div>
           </div>
-          <!-- The wide diagram is unreadable once the card narrows, so a
-               vertically stacked variant takes over. Both are held to:
-               smallest type x smallest real render scale >= 11px.
-               The switch is at 40rem, NOT the 46rem grid breakpoint: the wide
-               file still reads above 11px down to a ~543px card, and serving
-               the 500px-wide variant too early upscales it into a huge card
-               (at 46rem it was a 1.26x upscale and a 1788px-tall card).
-               The narrow file is 500x1118 since the third output box.
-               width/height on <source> reserve the swapped box, which is what
-               stops a ~509px jump when the lazy image lands. -->
-          <picture class="diagram-wrap">
-            <source media="(max-width: 40rem)" srcset="assets/projects/sigmaforge-architecture-narrow.svg"
-                    width="500" height="1118">
-            <img class="diagram" src="assets/projects/sigmaforge-architecture.svg"
-                 alt="Wazuh 4 XML, ElastAlert2 and Sigma rules feed SigmaForge, which writes Wazuh 5 Sigma-based rules, alerting monitors for rules that count events, and a migration report that gives every rule a result and a cause. It runs locally as a CLI, a REST API and a web UI."
-                 width="1200" height="470" loading="lazy" decoding="async">
-          </picture>
+
+          <figure class="sf-window">
+            <div class="sf-bar" aria-hidden="true"><i></i><i></i><i></i><span>127.0.0.1:8787</span></div>
+            <a href="assets/projects/sigmaforge/migrate.png"><img src="assets/projects/sigmaforge/migrate.png"
+               alt="SigmaForge's Migrate page: 33.3% of 3,815 rules convert, with bars by rule and by alert volume, the reasons the rest do not convert, and what to change on the server first."
+               width="1600" height="900" loading="lazy" decoding="async"></a>
+            <figcaption>One ruleset, every rule accounted for. The alert-volume bar, shown here with example alerts, tells how much of the daily workload carries over.</figcaption>
+          </figure>
+
+          <div class="sf-part">
+            <h4>How it works</h4>
+            <!-- The wide file's smallest type is 17px of 1200, so it is served from 58rem up.
+                 Below that the stacked variant takes over, capped at its 500px design width. -->
+            <picture class="diagram-wrap sf-flow">
+              <source media="(max-width: 58rem)" srcset="assets/projects/sigmaforge-architecture-narrow.svg" width="500" height="1180">
+              <img class="diagram" src="assets/projects/sigmaforge-architecture.svg"
+                   alt="Wazuh 4 XML, Sigma and ElastAlert2 rules go in. SigmaForge reads every rule, resolves parent rules, maps fields to the Wazuh 5 schema, compiles a rule or a monitor, and refuses what it cannot write faithfully. Out come Wazuh 5 rules, alerting monitors and a migration report. Behaviour measured on a Wazuh 5.0.0 lab server feeds the compiler."
+                   width="1200" height="600" loading="lazy" decoding="async">
+            </picture>
+          </div>
+
+          <div class="sf-part">
+            <h4>One rule, before and after</h4>
+            <div class="sf-code">
+              <figure><figcaption>Wazuh 4 <span>XML</span></figcaption><pre tabindex="0" aria-label="Wazuh 4 rule"><code><span class="k">&lt;rule</span> id=<span class="v">"130100"</span> level=<span class="v">"12"</span><span class="k">&gt;</span>
+  <span class="k">&lt;if_sid&gt;</span><mark>61603</mark><span class="k">&lt;/if_sid&gt;</span>
+  <span class="k">&lt;field</span> name=<span class="v">"win.eventdata.image"</span>
+         type=<span class="v">"pcre2"</span><span class="k">&gt;</span>(?i)\\certutil\.exe$<span class="k">&lt;/field&gt;</span>
+  <span class="k">&lt;field</span> name=<span class="v">"win.eventdata.commandLine"</span>
+         type=<span class="v">"pcre2"</span><span class="k">&gt;</span>(?i)urlcache<span class="k">&lt;/field&gt;</span>
+  <span class="k">&lt;description&gt;</span>certutil used to
+    download a file<span class="k">&lt;/description&gt;</span>
+<span class="k">&lt;/rule&gt;</span></code></pre></figure>
+              <figure><figcaption>Wazuh 5 <span>written by SigmaForge, shortened</span></figcaption><pre tabindex="0" aria-label="Wazuh 5 rule"><code><span class="k">logsource:</span>
+  <span class="k">product:</span> windows
+  <span class="k">service:</span> sysmon
+<span class="k">detection:</span>
+  <span class="k">selection:</span>
+    <mark>event.dataset: sysmon</mark>
+    <mark>log.level: information</mark>
+    <mark>event.code: '1'</mark>
+    <span class="k">process.executable|re:</span>
+      '[\\][cC][eE][rR][tT][uU][tT][iI][lL][.][eE][xX][eE]$'
+    <span class="k">process.command_line|re:</span>
+      '[uU][rR][lL][cC][aA][cC][hH][eE]'
+  <span class="k">condition:</span> selection</code></pre></figure>
+            </div>
+            <p class="shots-note">The <mark>highlighted</mark> lines are the hard part. The Wazuh 4 rule only points at its parent, so SigmaForge follows four parent rules and writes their conditions into the new rule.</p>
+          </div>
+
+          <div class="shots">
+            <figure class="shot">
+              <a href="assets/projects/sigmaforge/rule.png"><img src="assets/projects/sigmaforge/rule.png"
+                 alt="A rule opened from the results table: the Wazuh 5 version of the certutil rule, with the integration it belongs to."
+                 width="1600" height="900" loading="lazy" decoding="async"></a>
+              <figcaption><b>Review</b> any rule with its old and new version and the notes on what to check.</figcaption>
+            </figure>
+            <figure class="shot">
+              <a href="assets/projects/sigmaforge/convert.png"><img src="assets/projects/sigmaforge/convert.png"
+                 alt="The Convert page turning a brute-force rule that counts eight SSH failures in two minutes into an alerting monitor."
+                 width="1600" height="900" loading="lazy" decoding="async"></a>
+              <figcaption><b>Convert</b> one rule. This one counts SSH failures, so it becomes a monitor.</figcaption>
+            </figure>
+            <figure class="shot">
+              <a href="assets/projects/sigmaforge/explore.png"><img src="assets/projects/sigmaforge/explore.png"
+                 alt="The Explore page: a tree of the example rules and their Wazuh parents, coloured by whether each converts."
+                 width="1600" height="900" loading="lazy" decoding="async"></a>
+              <figcaption><b>Explore</b> which rules depend on which before changing one.</figcaption>
+            </figure>
+            <figure class="shot">
+              <a href="assets/projects/sigmaforge/check.png"><img src="assets/projects/sigmaforge/check.png"
+                 alt="The Check page reporting a rule that counts another rule which never alerts."
+                 width="1600" height="900" loading="lazy" decoding="async"></a>
+              <figcaption><b>Check</b> for mistakes that silently switch a detection off.</figcaption>
+            </figure>
+          </div>
+          <p class="shots-note">Status: converted rules were tested against sample events on a Wazuh 5.0.0 lab server. Live alerts from a custom rule space are still being verified, so it is published as a release candidate. Screenshots use Wazuh&rsquo;s public ruleset and example data.</p>
           <div class="links">
             <a class="btn btn-ghost btn-sm" href="https://github.com/albab-42/sigmaforge">
               <svg width="15" height="15" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>

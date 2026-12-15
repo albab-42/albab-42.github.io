@@ -1,87 +1,77 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 470" width="1200" height="470" role="img" aria-label="Wazuh 4 XML, ElastAlert2 and Sigma rules feed SigmaForge, which writes Wazuh 5 Sigma-based rules, alerting monitors for rules that count events, and a migration report that gives every rule a result and a cause. It runs locally as a CLI, a REST API and a web UI.">
-  <title>SigmaForge migration flow</title>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600" width="1200" height="600" role="img" aria-label="How SigmaForge works. Wazuh 4 XML, Sigma and ElastAlert2 rules go in. It reads every rule, resolves parent rules, maps fields to the Wazuh 5 schema, compiles a rule or a monitor, and refuses what it cannot write faithfully. Out come Wazuh 5 rules, alerting monitors and a migration report. Behaviour measured on a Wazuh 5.0.0 lab server feeds the compiler.">
+  <title>How SigmaForge turns Wazuh 4 rules into Wazuh 5 rules</title>
   <defs>
-    <marker id="ah" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
-      <path d="M1 1 L11 6 L1 11 z" fill="#2DD4EF"/>
-    </marker>
-    <linearGradient id="core" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#132742"/><stop offset="1" stop-color="#0C1526"/>
-    </linearGradient>
+    <linearGradient id="core" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#12233D"/><stop offset="1" stop-color="#0A1222"/></linearGradient>
+    <marker id="ah" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1.5 1.5 8.5 5l-7 3.5" fill="none" stroke="context-stroke" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></marker>
     <style>
-      /* Design width 1200. Smallest type is 26px, so at the narrowest render
-         this variant is used at it still sets above 11px.
-         Below 40rem the narrow variant is served instead. */
-      .t  { font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
-      .lb { font-size: 26px; font-weight: 600; fill: #8FA0B8; letter-spacing: 2.4px; }
-      .bx { font-size: 30px; font-weight: 600; fill: #EAF1FB; }
-      .bs { font-size: 26px; font-weight: 400; fill: #8FA0B8; }
-      .cr { font-size: 44px; font-weight: 700; fill: #EAF1FB; letter-spacing: -1px; }
-      .cs { font-size: 28px; font-weight: 400; fill: #9CC7FF; }
-      .ch { font-size: 27px; font-weight: 600; fill: #CFE3FF; }
+      text { font-family: "Geist", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+      .l { font-size: 17px; font-weight: 600; fill: #8FA0B8; letter-spacing: 1.6px; }
+      .h { font-size: 22px; font-weight: 650; fill: #EAF1FB; }
+      .s { font-size: 18px; fill: #8FA0B8; }
+      .n { font-size: 28px; font-weight: 700; fill: #EAF1FB; letter-spacing: -.5px; }
     </style>
   </defs>
-
-  <rect width="1200" height="470" rx="18" fill="#070B12"/>
-  <rect x="0.5" y="0.5" width="1199" height="469" rx="18" fill="none" stroke="#2A3447"/>
-
-  <text class="t lb" x="40"  y="38">SOURCES</text>
-  <text class="t lb" x="410" y="38">MIGRATOR</text>
-  <text class="t lb" x="830" y="38">OUTPUT</text>
-
-  <!-- sources -->
-  <g>
-    <rect x="40" y="66" width="320" height="96" rx="13" fill="#0E1626" stroke="#4C9DFF" stroke-width="2"/>
-    <text class="t bx" x="62" y="108">Wazuh 4 XML</text>
-    <text class="t bs" x="62" y="142">stock + local rules</text>
-
-    <rect x="40" y="186" width="320" height="96" rx="13" fill="#0E1626" stroke="#4C9DFF" stroke-width="2"/>
-    <text class="t bx" x="62" y="228">ElastAlert2</text>
-    <text class="t bs" x="62" y="262">alerting rules</text>
-
-    <rect x="40" y="306" width="320" height="96" rx="13" fill="#0E1626" stroke="#4C9DFF" stroke-width="2"/>
-    <text class="t bx" x="62" y="348">Sigma</text>
-    <text class="t bs" x="62" y="382">SigmaHQ + custom</text>
-  </g>
-
-  <g stroke="#2DD4EF" stroke-width="3" marker-end="url(#ah)" fill="none">
-    <path d="M360 114 H402"/>
-    <path d="M360 234 H402"/>
-    <path d="M360 354 H402"/>
-  </g>
-
-  <!-- migrator -->
-  <rect x="410" y="66" width="370" height="356" rx="17" fill="url(#core)" stroke="#4C9DFF" stroke-width="2.5"/>
-  <text class="t cr" x="595" y="122" text-anchor="middle">SigmaForge</text>
-  <text class="t cs" x="595" y="158" text-anchor="middle">Python &#183; 292 tests</text>
-  <line x1="440" y1="186" x2="750" y2="186" stroke="#2A3447" stroke-width="2"/>
-  <text class="t lb" x="595" y="222" text-anchor="middle">RUNS LOCALLY AS</text>
-  <g>
-    <rect x="430" y="240" width="330" height="48" rx="11" fill="#0A1120" stroke="#2A3447" stroke-width="1.5"/>
-    <text class="t ch" x="595" y="271" text-anchor="middle">CLI</text>
-    <rect x="430" y="296" width="330" height="48" rx="11" fill="#0A1120" stroke="#2A3447" stroke-width="1.5"/>
-    <text class="t ch" x="595" y="327" text-anchor="middle">REST API</text>
-    <rect x="430" y="352" width="330" height="48" rx="11" fill="#0A1120" stroke="#2A3447" stroke-width="1.5"/>
-    <text class="t ch" x="595" y="383" text-anchor="middle">Web UI</text>
-  </g>
-
-  <g stroke="#2DD4EF" stroke-width="3" marker-end="url(#ah)" fill="none">
-    <path d="M780 114 H822"/>
-    <path d="M780 234 H822"/>
-    <path d="M780 354 H822"/>
-  </g>
-
-  <!-- outputs -->
-  <g>
-    <rect x="830" y="66" width="330" height="96" rx="13" fill="#0E1626" stroke="#34D399" stroke-width="2"/>
-    <text class="t bx" x="852" y="108" fill="#D6F5E4">Wazuh 5 rules</text>
-    <text class="t bs" x="852" y="142">Sigma-based format</text>
-
-    <rect x="830" y="186" width="330" height="96" rx="13" fill="#0E1626" stroke="#2DD4EF" stroke-width="2"/>
-    <text class="t bx" x="852" y="228" fill="#D5F6FC">Alerting monitors</text>
-    <text class="t bs" x="852" y="262">for rules that count</text>
-
-    <rect x="830" y="306" width="330" height="96" rx="13" fill="#0E1626" stroke="#FB7185" stroke-width="2"/>
-    <text class="t bx" x="852" y="348" fill="#FFE4E6">Migration report</text>
-    <text class="t bs" x="852" y="382">every rule, by cause</text>
-  </g>
+  <rect x=".5" y=".5" width="1199" height="599" rx="16" fill="#070B12" stroke="#1E2839"/>
+  <text class="l" x="36" y="50">RULES IN</text>
+  <text class="l" x="904" y="50">OUT</text>
+  <rect x="36" y="104" width="252" height="86" rx="12" fill="#0D1524" stroke="#26344B" stroke-width="1.5"/>
+  <rect x="36" y="122" width="4" height="50" rx="2" fill="#4C9DFF"/>
+  <text class="h" x="58" y="142">Wazuh 4</text>
+  <text class="s" x="58" y="168">stock and local XML</text>
+  <rect x="36" y="214" width="252" height="86" rx="12" fill="#0D1524" stroke="#26344B" stroke-width="1.5"/>
+  <rect x="36" y="232" width="4" height="50" rx="2" fill="#4C9DFF"/>
+  <text class="h" x="58" y="252">Sigma</text>
+  <text class="s" x="58" y="278">SigmaHQ or your own</text>
+  <rect x="36" y="324" width="252" height="86" rx="12" fill="#0D1524" stroke="#26344B" stroke-width="1.5"/>
+  <rect x="36" y="342" width="4" height="50" rx="2" fill="#4C9DFF"/>
+  <text class="h" x="58" y="362">ElastAlert2</text>
+  <text class="s" x="58" y="388">YAML alert rules</text>
+  <rect x="372" y="28" width="448" height="444" rx="16" fill="url(#core)" stroke="#4C9DFF" stroke-opacity=".55" stroke-width="1.5"/>
+  <g transform="translate(398 50) scale(1.5833333333333333)"><rect width="24" height="24" rx="5" fill="#00796d"/><path d="M17 6.5H7l5.5 5.5L7 17.5h10" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></g>
+  <text class="n" x="450" y="79">SigmaForge</text>
+  <path d="M416 136V416" stroke="#26344B" stroke-width="2"/>
+  <circle cx="416" cy="136" r="17" fill="#0A1222" stroke="#4C9DFF" stroke-width="2"/>
+  <text x="416" y="142" text-anchor="middle" font-size="17" font-weight="650" fill="#4C9DFF">1</text>
+  <text class="h" x="450" y="131">Read</text>
+  <text class="s" x="450" y="156">folders, archives and mixed formats</text>
+  <circle cx="416" cy="206" r="17" fill="#0A1222" stroke="#A78BFA" stroke-width="2"/>
+  <text x="416" y="212" text-anchor="middle" font-size="17" font-weight="650" fill="#A78BFA">2</text>
+  <text class="h" x="450" y="201">Resolve</text>
+  <text class="s" x="450" y="226">parent rules and exceptions folded in</text>
+  <circle cx="416" cy="276" r="17" fill="#0A1222" stroke="#2DD4EF" stroke-width="2"/>
+  <text x="416" y="282" text-anchor="middle" font-size="17" font-weight="650" fill="#2DD4EF">3</text>
+  <text class="h" x="450" y="271">Map</text>
+  <text class="s" x="450" y="296">fields renamed to the Wazuh 5 schema</text>
+  <circle cx="416" cy="346" r="17" fill="#0A1222" stroke="#34D399" stroke-width="2"/>
+  <text x="416" y="352" text-anchor="middle" font-size="17" font-weight="650" fill="#34D399">4</text>
+  <text class="h" x="450" y="341">Compile</text>
+  <text class="s" x="450" y="366">one rule, or a monitor if it counts</text>
+  <circle cx="416" cy="416" r="17" fill="#0A1222" stroke="#FB7185" stroke-width="2"/>
+  <text x="416" y="422" text-anchor="middle" font-size="17" font-weight="650" fill="#FB7185">5</text>
+  <text class="h" x="450" y="411">Check</text>
+  <text class="s" x="450" y="436">refuse what would change the meaning</text>
+  <path d="M292 147C332 147 326 257 362 257" fill="none" stroke="#4C9DFF" stroke-opacity=".75" stroke-width="2"/>
+  <path d="M292 257C332 257 326 257 362 257" fill="none" stroke="#4C9DFF" stroke-opacity=".75" stroke-width="2"/>
+  <path d="M292 367C332 367 326 257 362 257" fill="none" stroke="#4C9DFF" stroke-opacity=".75" stroke-width="2"/>
+  <path d="M356 257H366" stroke="#4C9DFF" stroke-width="2" marker-end="url(#ah)"/>
+  <path d="M824 257C864 257 852 147 896 147" fill="none" stroke="#34D399" stroke-opacity=".85" stroke-width="2" marker-end="url(#ah)"/>
+  <rect x="904" y="104" width="260" height="86" rx="12" fill="#0D1524" stroke="#26344B" stroke-width="1.5"/>
+  <rect x="904" y="122" width="4" height="50" rx="2" fill="#34D399"/>
+  <text class="h" x="926" y="142">Wazuh 5 rules</text>
+  <text class="s" x="926" y="168">ready for a test space</text>
+  <path d="M824 257C864 257 852 257 896 257" fill="none" stroke="#2DD4EF" stroke-opacity=".85" stroke-width="2" marker-end="url(#ah)"/>
+  <rect x="904" y="214" width="260" height="86" rx="12" fill="#0D1524" stroke="#26344B" stroke-width="1.5"/>
+  <rect x="904" y="232" width="4" height="50" rx="2" fill="#2DD4EF"/>
+  <text class="h" x="926" y="252">Alerting monitors</text>
+  <text class="s" x="926" y="278">for rules that count</text>
+  <path d="M824 257C864 257 852 367 896 367" fill="none" stroke="#FBBF24" stroke-opacity=".85" stroke-width="2" marker-end="url(#ah)"/>
+  <rect x="904" y="324" width="260" height="86" rx="12" fill="#0D1524" stroke="#26344B" stroke-width="1.5"/>
+  <rect x="904" y="342" width="4" height="50" rx="2" fill="#FBBF24"/>
+  <text class="h" x="926" y="362">Migration report</text>
+  <text class="s" x="926" y="388">a cause for every rule</text>
+  <rect x="372" y="522" width="448" height="52" rx="12" fill="#0D1524" stroke="#FBBF24" stroke-opacity=".5" stroke-width="1.5" stroke-dasharray="5 5"/>
+  <text x="596" y="554" text-anchor="middle" font-size="18" fill="#C2CEE0">Measured on a Wazuh 5.0.0 lab server</text>
+  <path d="M596 518V482" stroke="#FBBF24" stroke-width="2" marker-end="url(#ah)"/>
+  <text class="l" x="904" y="543">RUNS LOCALLY AS</text>
+  <text class="s" x="904" y="569">Web UI, CLI and REST API</text>
 </svg>
