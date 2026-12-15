@@ -1,68 +1,44 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 1180" width="500" height="1180" role="img" aria-label="How SigmaForge works. Wazuh 4 XML, Sigma and ElastAlert2 rules go in. It reads every rule, resolves parent rules, maps fields to the Wazuh 5 schema, compiles a rule or a monitor, and refuses what it cannot write faithfully. Out come Wazuh 5 rules, alerting monitors and a migration report. Behaviour measured on a Wazuh 5.0.0 lab server feeds the compiler.">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 560" width="420" height="560" role="img" aria-label="How SigmaForge works. Wazuh 4, Sigma and ElastAlert2 rules go in. SigmaForge reads them, resolves parent rules, maps fields, compiles and checks. Wazuh 5 rules, alerting monitors and a report come out.">
   <title>How SigmaForge turns Wazuh 4 rules into Wazuh 5 rules</title>
   <defs>
-    <linearGradient id="core" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#12233D"/><stop offset="1" stop-color="#0A1222"/></linearGradient>
-    <marker id="ah" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1.5 1.5 8.5 5l-7 3.5" fill="none" stroke="context-stroke" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></marker>
-    <style>
-      text { font-family: "Geist", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
-      .l { font-size: 17px; font-weight: 600; fill: #8FA0B8; letter-spacing: 1.6px; }
-      .h { font-size: 22px; font-weight: 650; fill: #EAF1FB; }
-      .s { font-size: 18px; fill: #8FA0B8; }
-      .n { font-size: 28px; font-weight: 700; fill: #EAF1FB; letter-spacing: -.5px; }
-    </style>
+    <marker id="ah" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M1.5 1.5 8.5 5l-7 3.5" fill="none" stroke="context-stroke" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></marker>
+    <style>text { font-family: "Geist", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; fill: #EAF1FB; } .h { font-size: 18px; font-weight: 600; } .s { font-size: 16px; fill: #8FA0B8; }</style>
   </defs>
-  <rect x=".5" y=".5" width="499" height="1179" rx="16" fill="#070B12" stroke="#1E2839"/>
-  <text class="l" x="28" y="44">RULES IN</text>
-  <rect x="28" y="62" width="444" height="76" rx="12" fill="#0D1524" stroke="#26344B" stroke-width="1.5"/>
-  <rect x="28" y="80" width="4" height="40" rx="2" fill="#4C9DFF"/>
-  <text class="h" x="50" y="95">Wazuh 4</text>
-  <text class="s" x="50" y="121">stock and local XML</text>
-  <rect x="28" y="150" width="444" height="76" rx="12" fill="#0D1524" stroke="#26344B" stroke-width="1.5"/>
-  <rect x="28" y="168" width="4" height="40" rx="2" fill="#4C9DFF"/>
-  <text class="h" x="50" y="183">Sigma</text>
-  <text class="s" x="50" y="209">SigmaHQ or your own</text>
-  <rect x="28" y="238" width="444" height="76" rx="12" fill="#0D1524" stroke="#26344B" stroke-width="1.5"/>
-  <rect x="28" y="256" width="4" height="40" rx="2" fill="#4C9DFF"/>
-  <text class="h" x="50" y="271">ElastAlert2</text>
-  <text class="s" x="50" y="297">YAML alert rules</text>
-  <path d="M250 320V348" stroke="#4C9DFF" stroke-width="2" marker-end="url(#ah)"/>
-  <rect x="28" y="360" width="444" height="430" rx="16" fill="url(#core)" stroke="#4C9DFF" stroke-opacity=".55" stroke-width="1.5"/>
-  <g transform="translate(52 380) scale(1.5)"><rect width="24" height="24" rx="5" fill="#00796d"/><path d="M17 6.5H7l5.5 5.5L7 17.5h10" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></g>
-  <text class="n" x="102" y="408">SigmaForge</text>
-  <path d="M70 464V736" stroke="#26344B" stroke-width="2"/>
-  <circle cx="70" cy="464" r="17" fill="#0A1222" stroke="#4C9DFF" stroke-width="2"/>
-  <text x="70" y="470" text-anchor="middle" font-size="17" font-weight="650" fill="#4C9DFF">1</text>
-  <text class="h" x="104" y="459">Read</text>
-  <text class="s" x="104" y="484">folders, archives and mixed formats</text>
-  <circle cx="70" cy="532" r="17" fill="#0A1222" stroke="#A78BFA" stroke-width="2"/>
-  <text x="70" y="538" text-anchor="middle" font-size="17" font-weight="650" fill="#A78BFA">2</text>
-  <text class="h" x="104" y="527">Resolve</text>
-  <text class="s" x="104" y="552">parent rules and exceptions folded in</text>
-  <circle cx="70" cy="600" r="17" fill="#0A1222" stroke="#2DD4EF" stroke-width="2"/>
-  <text x="70" y="606" text-anchor="middle" font-size="17" font-weight="650" fill="#2DD4EF">3</text>
-  <text class="h" x="104" y="595">Map</text>
-  <text class="s" x="104" y="620">fields renamed to the Wazuh 5 schema</text>
-  <circle cx="70" cy="668" r="17" fill="#0A1222" stroke="#34D399" stroke-width="2"/>
-  <text x="70" y="674" text-anchor="middle" font-size="17" font-weight="650" fill="#34D399">4</text>
-  <text class="h" x="104" y="663">Compile</text>
-  <text class="s" x="104" y="688">one rule, or a monitor if it counts</text>
-  <circle cx="70" cy="736" r="17" fill="#0A1222" stroke="#FB7185" stroke-width="2"/>
-  <text x="70" y="742" text-anchor="middle" font-size="17" font-weight="650" fill="#FB7185">5</text>
-  <text class="h" x="104" y="731">Check</text>
-  <text class="s" x="104" y="756">refuse what would change the meaning</text>
-  <path d="M250 796V824" stroke="#34D399" stroke-width="2" marker-end="url(#ah)"/>
-  <text class="l" x="28" y="846">OUT</text>
-  <rect x="28" y="862" width="444" height="76" rx="12" fill="#0D1524" stroke="#26344B" stroke-width="1.5"/>
-  <rect x="28" y="880" width="4" height="40" rx="2" fill="#34D399"/>
-  <text class="h" x="50" y="895">Wazuh 5 rules</text>
-  <text class="s" x="50" y="921">ready for a test space</text>
-  <rect x="28" y="950" width="444" height="76" rx="12" fill="#0D1524" stroke="#26344B" stroke-width="1.5"/>
-  <rect x="28" y="968" width="4" height="40" rx="2" fill="#2DD4EF"/>
-  <text class="h" x="50" y="983">Alerting monitors</text>
-  <text class="s" x="50" y="1009">for rules that count</text>
-  <rect x="28" y="1038" width="444" height="76" rx="12" fill="#0D1524" stroke="#26344B" stroke-width="1.5"/>
-  <rect x="28" y="1056" width="4" height="40" rx="2" fill="#FBBF24"/>
-  <text class="h" x="50" y="1071">Migration report</text>
-  <text class="s" x="50" y="1097">a cause for every rule</text>
-  <text x="250" y="1148" text-anchor="middle" font-size="18" fill="#C2CEE0">Measured on a Wazuh 5.0.0 lab server</text>
+  <rect x=".5" y=".5" width="419" height="559" rx="16" fill="#070B12" stroke="#1E2839"/>
+  <rect x="22" y="24" width="112" height="44" rx="10" fill="#0D1524" stroke="#4C9DFF" stroke-opacity=".45" stroke-width="1.5"/>
+  <text class="h" x="78" y="52" text-anchor="middle">Wazuh 4</text>
+  <rect x="154" y="24" width="112" height="44" rx="10" fill="#0D1524" stroke="#4C9DFF" stroke-opacity=".45" stroke-width="1.5"/>
+  <text class="h" x="210" y="52" text-anchor="middle">Sigma</text>
+  <rect x="286" y="24" width="112" height="44" rx="10" fill="#0D1524" stroke="#4C9DFF" stroke-opacity=".45" stroke-width="1.5"/>
+  <text class="h" x="342" y="52" text-anchor="middle">ElastAlert2</text>
+  <path d="M210 74V96" stroke="#4C9DFF" stroke-width="2" marker-end="url(#ah)"/>
+  <rect x="22" y="104" width="376" height="276" rx="14" fill="#0C1628" stroke="#4C9DFF" stroke-opacity=".5" stroke-width="1.5"/>
+  <path d="M56 136V348" stroke="#26344B" stroke-width="2"/>
+  <circle cx="56" cy="138" r="17" fill="#0A1222" stroke="#4C9DFF" stroke-width="2"/>
+  <text x="56" y="144" text-anchor="middle" font-size="17" font-weight="650" style="fill:#4C9DFF">1</text>
+  <text class="h" x="90" y="144">Read</text>
+  <text class="s" x="180" y="144">any folder</text>
+  <circle cx="56" cy="190" r="17" fill="#0A1222" stroke="#A78BFA" stroke-width="2"/>
+  <text x="56" y="196" text-anchor="middle" font-size="17" font-weight="650" style="fill:#A78BFA">2</text>
+  <text class="h" x="90" y="196">Resolve</text>
+  <text class="s" x="180" y="196">parent rules</text>
+  <circle cx="56" cy="242" r="17" fill="#0A1222" stroke="#2DD4EF" stroke-width="2"/>
+  <text x="56" y="248" text-anchor="middle" font-size="17" font-weight="650" style="fill:#2DD4EF">3</text>
+  <text class="h" x="90" y="248">Map</text>
+  <text class="s" x="180" y="248">field names</text>
+  <circle cx="56" cy="294" r="17" fill="#0A1222" stroke="#34D399" stroke-width="2"/>
+  <text x="56" y="300" text-anchor="middle" font-size="17" font-weight="650" style="fill:#34D399">4</text>
+  <text class="h" x="90" y="300">Compile</text>
+  <text class="s" x="180" y="300">rule or monitor</text>
+  <circle cx="56" cy="346" r="17" fill="#0A1222" stroke="#FB7185" stroke-width="2"/>
+  <text x="56" y="352" text-anchor="middle" font-size="17" font-weight="650" style="fill:#FB7185">5</text>
+  <text class="h" x="90" y="352">Check</text>
+  <text class="s" x="180" y="352">or refuse</text>
+  <path d="M210 386V406" stroke="#34D399" stroke-width="2" marker-end="url(#ah)"/>
+  <rect x="22" y="416" width="180" height="50" rx="10" fill="#0D1524" stroke="#34D399" stroke-opacity=".45" stroke-width="1.5"/>
+  <text class="h" x="112" y="447" text-anchor="middle">Wazuh 5 rules</text>
+  <rect x="218" y="416" width="180" height="50" rx="10" fill="#0D1524" stroke="#2DD4EF" stroke-opacity=".45" stroke-width="1.5"/>
+  <text class="h" x="308" y="447" text-anchor="middle">Monitors</text>
+  <rect x="22" y="484" width="376" height="50" rx="10" fill="#0D1524" stroke="#FBBF24" stroke-opacity=".45" stroke-width="1.5"/>
+  <text class="h" x="210" y="515" text-anchor="middle">Migration report</text>
 </svg>

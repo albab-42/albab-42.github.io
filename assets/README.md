@@ -50,49 +50,23 @@ the badge, so the image is decorative and screen readers should skip it.
 
 ## Project visuals — `assets/projects/`
 
-Both are live, wired with `class="diagram"` (full width, rounded, hairline
-border). To swap one for a screenshot instead, keep the same class:
+Two screenshots per featured project, no more: the Projects section gets heavy fast.
 
-```html
-<img class="diagram" src="assets/projects/wazuh-misp-topology.png"
-     alt="…" width="1200" height="675" loading="lazy" decoding="async">
-```
+| File | Size | Shows |
+|---|---|---|
+| `sigmaforge-architecture.svg` | 1200×216 | Rules in, five steps, results out |
+| `sigmaforge-architecture-narrow.svg` | 420×560 | The same flow stacked, served below 58rem. Keep both in step |
+| `sigmaforge/migrate.webp` | 1200×675 | Migrate page |
+| `sigmaforge/rule-tree.webp` | 1200×675 | One rule with its parents and children |
+| `sentinelguard/email-verdicts.webp` | 1200×675 | Email log with a phishing and a safe verdict |
+| `sentinelguard/extension-warning.webp` | 1200×675 | Warning bar on a fake verification page |
 
-| File | Size | What it should show | Status |
-|---|---|---|---|
-| `sigmaforge-architecture.svg` | 1200×600 | Rules in, the five steps, rules, monitors and report out | **live** — hand-editable SVG |
-| `sigmaforge-architecture-narrow.svg` | 500×1180 | Same flow stacked, served below 58rem | **live** — keep its content in step with the wide file |
-| `wazuh-misp-topology.png` | 1200×675 | Manager and worker nodes, Linux + Windows agents, MISP in Docker | placeholder |
+Screenshots are WebP at quality 82, under 70 KB each. The SigmaForge ones come from 4.0.0rc5 with
+Wazuh's public rules and made-up examples. Never use a real ruleset: rules hold host names and
+addresses. The SentinelGuard ones use fictional senders and a local test page.
 
-### SigmaForge screenshots — `assets/projects/sigmaforge/`
-
-1600×900 PNG, dark theme, taken from SigmaForge 4.0.0rc4 with Wazuh's public ruleset, eight example
-rules and a made-up alert count. Never use a real ruleset here: rules hold host names and addresses.
-
-| File | Shows |
-|---|---|
-| `migrate.png` | Migrate page, in the browser frame at the top of the card |
-| `rule.png` | One rule opened from the results |
-| `convert.png` | A counting rule turned into an alerting monitor |
-| `explore.png` | The rule tree |
-| `check.png` | A rule that can never fire |
-
-### SentinelGuard screenshots — `assets/projects/sentinelguard/`
-
-Cropped to 16:9 (1200×675, JPEG q82) from the SentinelGuard repo's
-`docs/screenshots/`, which were taken on sample data (fictional senders, a
-local test page, the EICAR test file). The gallery in the SentinelGuard card
-links each one to itself at full size.
-
-| File | Shows |
-|---|---|
-| `email-verdicts.jpg` | Email log: a phishing verdict with its reasons, and a verified sender marked safe |
-| `extension-warning.jpg` | The extension's warning bar on a fake verification page |
-| `dashboard.jpg` | Dashboard with mailbox and extension status |
-| `virustotal-hash.jpg` | VirusTotal hash lookup of the EICAR test file |
-
-SVG is preferred for diagrams (sharp at any zoom, tiny). For PNG screenshots,
-keep each under ~250 KB and redact hostnames, IPs and client identifiers.
+SVG is preferred for diagrams (sharp at any zoom, tiny). In screenshots,
+redact hostnames, IPs and client identifiers.
 
 Give real images a descriptive `alt` — unlike the badges, these carry
 information that isn't in the surrounding text.

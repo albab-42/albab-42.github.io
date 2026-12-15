@@ -272,7 +272,7 @@
   /* ==========================================================================
      7. SECTION HEADER — numbered eyebrow + hairline rule
      ========================================================================== */
-  section.block { padding-top: clamp(3.75rem, 8vw, 6rem); scroll-margin-top: 5rem; }
+  section.block { padding-top: clamp(3rem, 6vw, 4.5rem); scroll-margin-top: 5rem; }
   .head { display: grid; gap: 0.45rem; margin-bottom: clamp(1.5rem, 3vw, 2.25rem); }
   .path { display: flex; align-items: center; gap: 0.7rem;
     font-family: var(--mono); font-size: 0.8rem; color: var(--cyan); }
@@ -292,7 +292,7 @@
   @media (min-width: 64rem) {
     .hero { grid-template-columns: minmax(0, 1fr) minmax(0, 1.04fr); align-items: center; gap: 3.5rem; }
   }
-  .status { display: inline-flex; align-items: center; gap: 0.6rem;
+  .status { align-self: flex-start; display: inline-flex; align-items: center; gap: 0.6rem;
     padding: 0.38rem 0.85rem 0.38rem 0.7rem; border-radius: 999px;
     background: rgba(255, 255, 255, 0.035); border: 1px solid var(--line-2);
     font-size: 0.83rem; color: var(--text-2); }
@@ -313,6 +313,8 @@
   .role-stats { margin-top: 0.55rem; font-size: 0.95rem; color: var(--text-3);
     font-variant-numeric: tabular-nums; }
   .role-stats b { font-weight: 650; color: var(--text-2); }
+  /* The KPI tiles sit right below the hero on wide screens and say the same. */
+  @media (min-width: 64rem) { .role-stats { display: none; } }
   /* Mobile: lead with proof (role -> stats -> credentials) before the prose. */
   @media (max-width: 64rem) {
     .hero-main > .status      { order: 1; }
@@ -382,7 +384,7 @@
   @keyframes rise  { from { opacity: 0; } to { opacity: 1; } }
 
   /* ==========================================================================
-     10. METRICS — four KPI tiles + a secondary band
+     10. METRICS — four KPI tiles
      ========================================================================== */
   .kpis { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--gap); }
   @media (max-width: 56rem) { .kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
@@ -393,30 +395,17 @@
     letter-spacing: -0.035em; line-height: 1.1; font-variant-numeric: tabular-nums; }
   .kpi .label { margin-top: 0.25rem; font-size: 0.88rem; color: var(--text-3); line-height: 1.45; }
 
-  .kpis-sub { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: var(--gap) 0 0; padding: 0; list-style: none; }
-  .kpis-sub li { display: inline-flex; align-items: baseline; gap: 0.45rem;
-    padding: 0.42rem 0.8rem; border-radius: 999px;
-    background: rgba(255, 255, 255, 0.03); border: 1px solid var(--line);
-    font-size: 0.85rem; color: var(--text-3); }
-  .kpis-sub b { font-family: var(--mono); font-size: 0.92rem; font-weight: 600; color: var(--text); font-variant-numeric: tabular-nums; }
-
   /* ==========================================================================
      11. ABOUT
      ========================================================================== */
-  .about { display: grid; gap: var(--gap); }
-  @media (min-width: 60rem) {
-    .about { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); align-items: start; }
-    .about-lead { grid-column: 1 / -1; }   /* opening statement spans both columns */
-  }
+  .about { display: grid; gap: 1.4rem; }
   /* Opening statement: set above body copy and left on an accent rail, outside
      a card, so the section opens with a voice rather than a slab of text. */
   .about-lead { max-width: 54rem; margin-bottom: 0.4rem; padding-left: 1.15rem;
     border-left: 2px solid rgba(76, 157, 255, 0.5);
     font-size: clamp(1.07rem, 1rem + 0.5vw, 1.28rem); line-height: 1.6;
     letter-spacing: -0.012em; color: var(--text-2); }
-  .about-body { display: grid; gap: 1rem; padding: 1.5rem; }
-  .about-body p { color: var(--text-2); font-size: 0.97rem; }
-  .pillars { display: grid; gap: 0.7rem; margin: 0; padding: 0; list-style: none; }
+  .pillars { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr)); gap: var(--gap); margin: 0; padding: 0; list-style: none; }
   .pillar { display: grid; grid-template-columns: 2.4rem minmax(0, 1fr); gap: 0 0.9rem;
     align-items: start; padding: 1.05rem 1.15rem; }
   .pillar .icon { grid-row: span 2; }
@@ -442,8 +431,7 @@
   .job h3 .org { color: var(--blue); font-weight: 600; }
   .when { font-family: var(--mono); font-size: 0.77rem; color: var(--text-3); white-space: nowrap; }
   .ctx { margin-top: 0.3rem; color: var(--text-3); font-size: 0.93rem; }
-  .job ul.points { margin: 1rem 0 0; padding-left: 1.1rem; color: var(--text-2); font-size: 0.95rem;
-    max-width: 58rem; }  /* cap the measure; cards keep full width */
+  .job ul.points { margin: 1rem 0 0; padding-left: 1.1rem; color: var(--text-2); font-size: 0.95rem; text-wrap: pretty; }
   .job ul.points li + li { margin-top: 0.5rem; }
   .job ul.points li::marker { color: var(--cyan); }
   .job ul.points b { font-weight: 650; color: var(--text); }
@@ -474,14 +462,12 @@
   /* ==========================================================================
      14. PROJECT CARDS
      ========================================================================== */
-  /* align-items:start so a card sizes to its own content instead of being
-     stretched to the tallest card in its row, which left large voids. */
-  .grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--gap); align-items: start; }
+  .grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--gap); }
   @media (min-width: 46rem) { .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-  @media (min-width: 68rem) { .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 
   .card { display: flex; flex-direction: column; gap: 0.85rem; padding: 1.4rem; border-radius: var(--r-lg);
     transition: border-color 0.2s, transform 0.2s, box-shadow 0.2s; }
+  .card.feature:hover { transform: none; }
   .card:hover { border-color: rgba(76, 157, 255, 0.42); transform: translateY(-3px);
     box-shadow: var(--sh-2), 0 24px 50px -30px rgba(76, 157, 255, 0.5); }
   @media (prefers-reduced-motion: reduce) { .card { transition: none; } .card:hover { transform: none; } }
@@ -494,12 +480,13 @@
   @media (min-width: 58rem) {
     .card.feature { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
       column-gap: 2rem; row-gap: 0.85rem; align-content: start; }
-    .card.feature > .side { grid-column: 2; grid-row: 1 / span 3; align-self: start; }
+    .card.feature > .side { grid-column: 2; grid-row: 1 / span 3; align-self: center; }
     .card.feature > .ph,
     .card.feature > .diagram,
     .card.feature > .diagram-wrap,
     .card.feature > .shots,
     .card.feature > .shots-note,
+    .card.feature > .fold,
     .card.feature > .links { grid-column: 1 / -1; }
     /* Left column held in one block, so a tall side panel can't stretch the
        gaps between title, text and chips. */
@@ -508,14 +495,14 @@
   }
 
   .card-top { display: flex; align-items: center; gap: 0.75rem; }
-  .icon { display: grid; place-items: center; width: 2.4rem; height: 2.4rem; border-radius: 11px;
+  .icon { flex: none; display: grid; place-items: center; width: 2.4rem; height: 2.4rem; border-radius: 11px;
     color: var(--blue); background: rgba(76, 157, 255, 0.12); border: 1px solid rgba(76, 157, 255, 0.25); }
   .icon.v { color: var(--violet); background: rgba(167, 139, 250, 0.12); border-color: rgba(167, 139, 250, 0.26); }
   .icon.c { color: var(--cyan);   background: rgba(45, 212, 239, 0.12); border-color: rgba(45, 212, 239, 0.26); }
   .icon.g { color: var(--green);  background: rgba(52, 211, 153, 0.12); border-color: rgba(52, 211, 153, 0.26); }
   .card h3 { font-size: 1.12rem; font-weight: 650; letter-spacing: -0.016em; line-height: 1.3; }
   .card .sub { font-family: var(--mono); font-size: 0.73rem; color: var(--text-3); margin-top: 0.15rem; }
-  .card p.desc { color: var(--text-2); font-size: 0.94rem; }
+  .card p.desc { color: var(--text-2); font-size: 0.94rem; text-wrap: pretty; }
   .card .links { margin-top: auto; display: flex; flex-wrap: wrap; gap: 0.55rem; padding-top: 0.3rem; }
   .feature-main { display: flex; flex-direction: column; gap: 0.85rem; }
 
@@ -531,24 +518,20 @@
   .shot figcaption { font-size: 0.8rem; color: var(--text-3); line-height: 1.45; }
   .shots-note { font-size: 0.76rem; color: var(--text-3); }
 
-  /* SigmaForge card: product window, section labels, code comparison */
+  /* SigmaForge card: flow diagram, folded code comparison */
   .sf-mark { flex: none; border-radius: 10px; box-shadow: 0 8px 24px -8px rgba(0, 150, 136, 0.65); }
   .card.sf h3 { font-size: 1.35rem; }
   .sf-lead { font-size: 1.06rem; line-height: 1.55; color: var(--text); letter-spacing: -0.008em; }
-  .sf-part, .sf-window { grid-column: 1 / -1; min-width: 0; }
-  .sf-part { display: grid; gap: 0.75rem; margin-top: 0.75rem; }
-  .sf-part > h4 { font-family: var(--mono); font-size: 0.74rem; font-weight: 500; color: var(--text-3);
-    text-transform: uppercase; letter-spacing: 0.06em; }
-  .sf-window { margin: 0.75rem 0 0; }
-  .sf-window a { display: block; border: 1px solid var(--line-2); border-top: 0; border-radius: 0 0 var(--r) var(--r);
-    overflow: hidden; box-shadow: var(--sh-3); }
-  .sf-window img { display: block; width: 100%; height: auto; }
-  .sf-bar { display: flex; align-items: center; gap: 0.4rem; padding: 0.6rem 0.85rem;
-    background: #131B29; border: 1px solid var(--line-2); border-bottom-color: var(--line); border-radius: var(--r) var(--r) 0 0; }
-  .sf-bar i { width: 0.62rem; height: 0.62rem; border-radius: 50%; background: rgba(148, 163, 184, 0.32); }
-  .sf-bar span { margin-left: 0.6rem; font-family: var(--mono); font-size: 0.72rem; color: var(--text-3); }
-  .sf-window figcaption { margin-top: 0.6rem; font-size: 0.82rem; color: var(--text-3); }
-  @media (max-width: 58rem) { .sf-flow .diagram { max-width: 500px; margin-inline: auto; } }
+  @media (max-width: 58rem) { .sf-flow .diagram { max-width: 420px; margin-inline: auto; } }
+  .fold { border: 1px solid var(--line); border-radius: var(--r); background: var(--surface-3); }
+  .fold summary { display: flex; align-items: center; gap: 0.6rem; padding: 0.75rem 1rem; cursor: pointer;
+    list-style: none; font-size: 0.9rem; font-weight: 600; color: var(--text-2); }
+  .fold summary::-webkit-details-marker { display: none; }
+  .fold summary::before { content: ""; width: 0.45rem; height: 0.45rem; border: solid var(--cyan); border-width: 0 2px 2px 0;
+    transform: rotate(-45deg); transition: transform 0.15s; }
+  .fold[open] summary::before { transform: rotate(45deg); }
+  .fold summary:hover { color: var(--text); }
+  .fold > div { display: grid; gap: 0.75rem; padding: 0 1rem 1rem; }
   .sf-code { display: grid; gap: 0.85rem; grid-template-columns: minmax(0, 1fr); }
   @media (min-width: 58rem) { .sf-code { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
   .sf-code figure { display: flex; flex-direction: column; min-width: 0; margin: 0; border-radius: var(--r);
@@ -575,7 +558,7 @@
 
   /* Inline stat pairs inside a side panel */
   .stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.75rem; }
-  .stats div { display: grid; gap: 0.1rem; }
+  .stats div { display: grid; gap: 0.1rem; align-content: start; }
   /* Sans, not mono: Geist Mono centres the comma in its cell, so "1,265"
      renders with a visible gap and reads as a typo. */
   .stats b { font-family: var(--font); font-size: 1.12rem; font-weight: 650; color: var(--text);
@@ -637,18 +620,11 @@
   /* ==========================================================================
      16. SKILLS
      ========================================================================== */
-  .skills { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--gap); }
-  @media (min-width: 50rem) { .skills { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-  .skill { padding: 1.25rem 1.35rem; }
-  .skill h3 { display: flex; align-items: center; gap: 0.55rem; margin-bottom: 0.85rem;
-    font-size: 0.97rem; font-weight: 600; letter-spacing: -0.01em; }
-  .skill h3 svg { color: var(--cyan); }
-  .skill.span-2 { grid-column: 1 / -1; }
 
   /* ==========================================================================
      17. CREDENTIALS
      ========================================================================== */
-  .creds { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--gap); align-items: start; }
+  .creds { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--gap); }
   @media (max-width: 58rem) { .creds { grid-template-columns: minmax(0, 1fr); } }
   .cred { padding: 1.35rem; }
   .cred h3 { display: flex; align-items: center; gap: 0.55rem; margin-bottom: 1.05rem;
@@ -674,15 +650,10 @@
     font-size: 0.66rem; font-weight: 600; vertical-align: 0.12em; letter-spacing: 0.01em;
     color: #6EE7B7; background: rgba(52, 211, 153, 0.11); border: 1px solid rgba(52, 211, 153, 0.32); }
 
-  /* Language scores: label / bar / value */
-  .scores { display: grid; gap: 0.55rem; margin: 0.9rem 0 0; padding: 0; list-style: none; }
-  .scores li { display: grid; grid-template-columns: 4.6rem minmax(0, 1fr) 2rem; gap: 0.75rem; align-items: center;
+  /* Language scores on one line */
+  .scores { display: flex; flex-wrap: wrap; gap: 0.4rem 1.3rem; margin: 0.9rem 0 0; padding: 0; list-style: none;
     font-size: 0.85rem; color: var(--text-3); }
-  .scores .bar { height: 5px; border-radius: 3px; background: rgba(255, 255, 255, 0.07); overflow: hidden; }
-  .scores .bar span { display: block; height: 100%; width: var(--w); border-radius: 3px;
-    background: linear-gradient(90deg, var(--blue), var(--cyan)); }
-  .scores .val { font-family: var(--mono); font-size: 0.85rem; font-weight: 600; color: var(--text);
-    text-align: right; font-variant-numeric: tabular-nums; }
+  .scores b { margin-left: 0.3rem; font-weight: 600; color: var(--text); font-variant-numeric: tabular-nums; }
   .overall { display: flex; align-items: baseline; gap: 0.6rem; }
   .overall b { font-size: 1.85rem; font-weight: 700; letter-spacing: -0.03em; line-height: 1;
     background: linear-gradient(135deg, var(--blue), var(--cyan));
@@ -706,7 +677,7 @@
     background: rgba(45, 212, 239, 0.08); border: 1px solid rgba(45, 212, 239, 0.18); }
 
   /* Emphasis inside card and about copy */
-  .card p.desc b, .about-body p b, .about-lead b { font-weight: 650; color: var(--text); }
+  .card p.desc b, .about-lead b { font-weight: 650; color: var(--text); }
 
   /* IELTS overall-band block */
   .overall .meta { display: grid; gap: 0.1rem; }
@@ -717,6 +688,14 @@
   .where { font-size: 0.93rem; color: var(--text-2); }
   .where::before { content: ""; display: inline-block; width: 0.45rem; height: 0.45rem;
     margin-right: 0.5rem; border-radius: 50%; background: var(--cyan); vertical-align: 0.12em; }
+
+  /* Skills: one panel, a label and a line of text per group */
+  .skillset { margin: 0; padding: 0.35rem 1.4rem; }
+  .skillset div { display: grid; gap: 0.15rem 1.5rem; padding: 0.95rem 0; }
+  .skillset div + div { border-top: 1px solid var(--line); }
+  @media (min-width: 52rem) { .skillset div { grid-template-columns: 15rem minmax(0, 1fr); } }
+  .skillset dt { font-size: 0.95rem; font-weight: 600; }
+  .skillset dd { margin: 0; text-wrap: pretty; color: var(--text-2); font-size: 0.93rem; line-height: 1.7; }
 
   /* Utility */
   .vh { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0;
@@ -837,12 +816,6 @@
           <p class="label">Endpoints running the agent package I built</p>
         </div>
       </div>
-      <ul class="kpis-sub">
-        <li><b>3+</b> years in security</li>
-        <li><b>8</b> platforms integrated</li>
-        <li><b>60%</b> faster L1 escalation-to-resolution</li>
-        <li><b>22</b> dashboards documented</li>
-      </ul>
     </section>
 
     <!-- ============================== ABOUT ============================== -->
@@ -852,11 +825,7 @@
         <h2 id="h-about">About</h2>
       </div>
       <div class="about">
-        <p class="about-lead">I&rsquo;m a <b>CompTIA CySA+ certified</b> Security Engineer at <b>Ebryx</b>, deployed as the resident SIEM engineer in the <b>Pakistan Telecommunication Authority</b>&rsquo;s 24&times;7 SOC. Most of my work sits at the detection end: writing Wazuh and ElastAlert rules and decoders, building the integrations that feed them, and standing behind them when they fire.</p>
-        <div class="about-body surface">
-          <p>That&rsquo;s meant <b>550+ rules and decoders</b> mapped to MITRE ATT&amp;CK, a <b>73% cut in alert volume</b>, and <b>250+ L2 investigations</b> taken to root cause. I built malware detection that checks Sysmon hashes through a custom VirusTotal integration and passes malicious hits to SOAR playbooks; it caught a live trojan in production. I also found logon auditing disabled domain-wide, a three-month blind spot, and drove the GPO fix.</p>
-          <p>I&rsquo;m currently redesigning the SOC&rsquo;s architecture for its <b>Wazuh 5.0 migration</b>. In my own time, as a <b>Wazuh Ambassador</b>, I&rsquo;m building <b>SigmaForge</b>, a tool that moves a whole Wazuh 4 ruleset to Wazuh 5 and reports, rule by rule, what doesn&rsquo;t carry over and why.</p>
-        </div>
+        <p class="about-lead">I&rsquo;m a <b>CompTIA CySA+ certified</b> Security Engineer at <b>Ebryx</b>, deployed as the resident SIEM engineer in the <b>Pakistan Telecommunication Authority</b>&rsquo;s 24&times;7 SOC, where I&rsquo;m redesigning the architecture for its move to <b>Wazuh 5.0</b>. In my own time, as a <b>Wazuh Ambassador</b>, I build <b>SigmaForge</b>, which moves whole Wazuh 4 rulesets to Wazuh 5.</p>
         <ul class="pillars">
           <li class="pillar surface">
             <span class="icon" aria-hidden="true"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1"/></svg></span>
@@ -899,18 +868,14 @@
           </div>
 
           <ul class="points">
-            <li><b>Redesigning the SOC&rsquo;s architecture for its Wazuh 5.0 migration</b> &mdash; owning the target design the platform moves onto.</li>
-            <li><b>250+ L2 investigations resolved to root cause</b> &mdash; triaged escalated SIEM, EDR and firewall alerts, including LOLBin masquerading and malware hash cases; extracted IoCs, recommended containment, and wrote SIRP incident reports adopted as the client&rsquo;s standard.</li>
-            <li><b>Closed a 3-month logon-visibility blind spot</b> &mdash; found logon auditing disabled domain-wide, drove the GPO fix and built brute-force and password-spray correlation; hunted unknown hosts enrolling under live agents&rsquo; names across Palo Alto, Suricata and DHCP logs.</li>
-            <li><b>73% alert-volume reduction across the national telecom SOC</b> &mdash; engineered and tuned 550+ Wazuh and ElastAlert rules and decoders mapped to MITRE ATT&amp;CK, building use cases such as Palo Alto reconnaissance detection and fixing rule-ID collisions.</li>
-            <li><b>National Telecom SOC (NTSOC)</b> &mdash; monitor PTA&rsquo;s sector-wide &ldquo;SOC of SOCs&rdquo;, which centralises alerts from Pakistan&rsquo;s telecom operator SOCs onto one platform; triage cross-operator alerts and issue threat advisories to operators.</li>
-            <li><b>338 endpoints and 8 platforms onboarded</b> &mdash; a custom NSIS installer bundling the Wazuh XDR agent, Sysmon and a hardened configuration for telemetry, FIM and active response; integrated Palo Alto, Barracuda, Suricata, MISP, VirusTotal, CTM360, SIRP and agentless collection.</li>
-            <li><b>Restored fleet-wide telemetry after a 2.5-day outage</b> &mdash; root-caused it across network routing, indexer memory pressure and ingest-pipeline permissions, working with the NOC to bring event flow back to baseline.</li>
-            <li><b>60% faster L1 escalation-to-resolution</b> &mdash; authored the SOC&rsquo;s operations manual (22 dashboards, tiered L1/L2/Engineer SOPs) and trained PTA&rsquo;s in-house analysts to run the platform independently; primary engineering liaison to client leadership.</li>
-          </ul>
-
-          <ul class="chips" aria-label="Stack">
-            <li class="chip">Wazuh XDR</li><li class="chip">ElastAlert</li><li class="chip">OpenSearch</li><li class="chip">Sysmon</li><li class="chip">Kaspersky EDR</li><li class="chip">MISP</li><li class="chip">SOAR (SIRP)</li><li class="chip">Palo Alto</li><li class="chip">Suricata</li><li class="chip">MITRE ATT&amp;CK</li><li class="chip new">Wazuh 5.0 migration</li>
+            <li><b>Wazuh 5.0 migration</b> &mdash; own the architecture redesign: the target design the platform moves onto.</li>
+            <li><b>250+ L2 investigations resolved to root cause</b> &mdash; SIEM, EDR and firewall escalations, with incident reports adopted as the client&rsquo;s standard.</li>
+            <li><b>73% alert-volume reduction</b> &mdash; engineered and tuned 550+ Wazuh and ElastAlert rules and decoders mapped to MITRE ATT&amp;CK.</li>
+            <li><b>Closed a 3-month logon-visibility blind spot</b> &mdash; found logon auditing disabled domain-wide, drove the GPO fix and built brute-force and password-spray correlation.</li>
+            <li><b>338 endpoints and 8 platforms onboarded</b> &mdash; a custom installer for the Wazuh agent and Sysmon, plus integrations from Palo Alto to MISP and SIRP.</li>
+            <li><b>National Telecom SOC</b> &mdash; triage alerts across Pakistan&rsquo;s telecom operators and issue threat advisories to them.</li>
+            <li><b>Restored fleet-wide telemetry after a 2.5-day outage</b> &mdash; root-caused routing, indexer-memory and ingest-pipeline faults with the NOC.</li>
+            <li><b>60% faster L1 escalation-to-resolution</b> &mdash; wrote the SOC&rsquo;s operations manual and trained the in-house analysts.</li>
           </ul>
         </li>
 
@@ -922,9 +887,6 @@
           <ul class="points">
             <li>Authored security policies and control baselines for 3 clients, translating ISO 27001 practices into operational requirements.</li>
           </ul>
-          <ul class="chips" aria-label="Stack">
-            <li class="chip">ISO 27001</li><li class="chip">Security policy</li><li class="chip">Control baselines</li>
-          </ul>
         </li>
 
         <li class="job surface">
@@ -935,9 +897,6 @@
           <ul class="points">
             <li>Packet analysis, memory forensics, static malware assessment and secure network design for national and international clients.</li>
           </ul>
-          <ul class="chips" aria-label="Stack">
-            <li class="chip">Packet analysis</li><li class="chip">Memory forensics</li><li class="chip">Malware assessment</li><li class="chip">Network design</li>
-          </ul>
         </li>
 
         <li class="job surface">
@@ -947,9 +906,6 @@
           </div>
           <ul class="points">
             <li>Monitored SIEM alerts and packet activity on live client environments, performing L1 triage and escalation on projects including the FIA.</li>
-          </ul>
-          <ul class="chips" aria-label="Stack">
-            <li class="chip">SIEM monitoring</li><li class="chip">L1 triage</li><li class="chip">Packet activity</li>
           </ul>
         </li>
 
@@ -1016,15 +972,11 @@
               <span style="display:block;color:var(--text-3);font-size:0.83rem">Nov 2026</span>
             </div>
           </div>
-          <!-- Bars are decorative; every score is also read out as text. -->
-          <ul class="scores">
-            <li><span>Listening</span><span class="bar" aria-hidden="true"><span style="--w:94.4%"></span></span><span class="val">8.5</span></li>
-            <li><span>Reading</span><span class="bar" aria-hidden="true"><span style="--w:83.3%"></span></span><span class="val">7.5</span></li>
-            <li><span>Speaking</span><span class="bar" aria-hidden="true"><span style="--w:88.9%"></span></span><span class="val">8.0</span></li>
-            <li><span>Writing</span><span class="bar" aria-hidden="true"><span style="--w:72.2%"></span></span><span class="val">6.5</span></li>
+          <ul class="scores" aria-label="IELTS scores">
+            <li>Listening <b>8.5</b></li><li>Reading <b>7.5</b></li><li>Speaking <b>8.0</b></li><li>Writing <b>6.5</b></li>
           </ul>
           <ul class="list" style="margin-top:1.1rem">
-            <li><strong>English</strong><span>Professional working proficiency &middot; CEFR C1</span></li>
+            <li><strong>English</strong><span>Professional working proficiency</span></li>
             <li><strong>Urdu</strong><span>First language</span></li>
           </ul>
         </div>
@@ -1056,12 +1008,12 @@
       <div class="head">
         <p class="path">~/projects</p>
         <h2 id="h-proj">Projects</h2>
-        <p>Detection and tooling work I can show in full, plus the redacted reference manual.</p>
+        <p>Tools I build, a detection lab, and a redacted reference manual.</p>
       </div>
       <div class="grid">
 
         <!-- FEATURED: SIGMAFORGE
-             Screenshots and figures are from 4.0.0rc4, the version on GitHub, on Wazuh's
+             Screenshots and figures are from 4.0.0rc5, the version on GitHub, on Wazuh's
              public ruleset with eight example rules. Update both together. -->
         <article class="card surface feature sf">
           <div class="feature-main">
@@ -1070,10 +1022,10 @@
               <div><h3>SigmaForge</h3><p class="sub">Wazuh 4 &rarr; Wazuh 5 rule migration &middot; 2026 &ndash; present &middot; release candidate</p></div>
             </div>
             <p class="sf-lead">Wazuh 5 replaces the XML rules a SOC has built up over years. SigmaForge moves a whole ruleset across and says exactly what does not survive the move.</p>
-            <p class="desc">It resolves each rule&rsquo;s parents and exceptions, renames its fields to the Wazuh 5 schema, and writes a standalone rule. Rules that count events, such as brute-force detections, become alerting monitors. Anything it can&rsquo;t translate faithfully is listed with the reason instead of being written wrong.</p>
-            <p class="desc">I build it independently as a Wazuh Ambassador. It also converts between Wazuh 4 XML, Sigma and ElastAlert2, and everything runs locally with no telemetry.</p>
+            <p class="desc">It resolves each rule&rsquo;s parents, renames its fields and writes a standalone rule. Rules that count events become alerting monitors. Anything it can&rsquo;t translate faithfully is listed with the reason instead of being written wrong.</p>
+            <p class="desc">Testing against a real Wazuh 5.0.0 server exposed limits such as a detector that raises nothing once it holds more than 50 rules. Everything runs locally, with no telemetry.</p>
             <ul class="chips" aria-label="Stack">
-              <li class="chip new">Wazuh Ambassador contribution</li><li class="chip">Python</li><li class="chip">FastAPI</li><li class="chip">Sigma</li><li class="chip">Wazuh 5</li><li class="chip">OpenSearch Alerting</li><li class="chip">ElastAlert2</li><li class="chip">Docker</li>
+              <li class="chip new">Wazuh Ambassador contribution</li><li class="chip">Python</li><li class="chip">FastAPI</li><li class="chip">Sigma</li><li class="chip">OpenSearch</li><li class="chip">Docker</li>
             </ul>
           </div>
           <div class="side">
@@ -1082,37 +1034,36 @@
               <div><b>1,287</b><span>convert to Wazuh 5 rules</span></div>
               <div><b>60.7%</b><span>of what Wazuh 5.0.0 can express</span></div>
               <div><b>56 / 56</b><span>monitors tested on a 5.0.0 server were accepted</span></div>
-              <div><b>301</b><span>automated tests</span></div>
+              <div><b>302</b><span>automated tests</span></div>
             </div>
-            <hr>
-            <h4>Found by testing on a real server</h4>
-            <div class="rule"><code>50</code><span>A detector with more rules than this is refused, and that source raises nothing</span></div>
-            <div class="rule"><code>10</code><span>Alerting monitors allowed until a setting is raised</span></div>
-            <div class="rule"><code>107</code><span>of 127 integrations ship switched off, so their rules load and never fire</span></div>
           </div>
 
-          <figure class="sf-window">
-            <div class="sf-bar" aria-hidden="true"><i></i><i></i><i></i><span>127.0.0.1:8787</span></div>
-            <a href="assets/projects/sigmaforge/migrate.png"><img src="assets/projects/sigmaforge/migrate.png"
-               alt="SigmaForge's Migrate page: 33.8% of 3,815 rules convert, with bars for the site's own rules, Wazuh's stock rules and alert volume, and a panel offering to repair a rule that can never fire."
-               width="1600" height="900" loading="lazy" decoding="async"></a>
-            <figcaption>One ruleset, every rule accounted for. The alert-volume bar, shown here with example alerts, tells how much of the daily workload carries over.</figcaption>
-          </figure>
+          <!-- Smallest type in the wide file is 16px of 1200. The stacked file takes over below 58rem. -->
+          <picture class="diagram-wrap sf-flow">
+            <source media="(max-width: 58rem)" srcset="assets/projects/sigmaforge-architecture-narrow.svg" width="420" height="560">
+            <img class="diagram" src="assets/projects/sigmaforge-architecture.svg"
+                 alt="Wazuh 4, Sigma and ElastAlert2 rules go in. SigmaForge reads them, resolves parent rules, maps fields, compiles and checks. Wazuh 5 rules, alerting monitors and a migration report come out."
+                 width="1200" height="216" loading="lazy" decoding="async">
+          </picture>
 
-          <div class="sf-part">
-            <h4>How it works</h4>
-            <!-- The wide file's smallest type is 17px of 1200, so it is served from 58rem up.
-                 Below that the stacked variant takes over, capped at its 500px design width. -->
-            <picture class="diagram-wrap sf-flow">
-              <source media="(max-width: 58rem)" srcset="assets/projects/sigmaforge-architecture-narrow.svg" width="500" height="1180">
-              <img class="diagram" src="assets/projects/sigmaforge-architecture.svg"
-                   alt="Wazuh 4 XML, Sigma and ElastAlert2 rules go in. SigmaForge reads every rule, resolves parent rules, maps fields to the Wazuh 5 schema, compiles a rule or a monitor, and refuses what it cannot write faithfully. Out come Wazuh 5 rules, alerting monitors and a migration report. Behaviour measured on a Wazuh 5.0.0 lab server feeds the compiler."
-                   width="1200" height="600" loading="lazy" decoding="async">
-            </picture>
+          <div class="shots">
+            <figure class="shot">
+              <a href="assets/projects/sigmaforge/migrate.webp"><img src="assets/projects/sigmaforge/migrate.webp"
+                 alt="The Migrate page: 33.8% of 3,815 rules convert, with bars for own rules, stock rules and alert volume."
+                 width="1200" height="675" loading="lazy" decoding="async"></a>
+              <figcaption>Every rule in a ruleset gets one result and a reason.</figcaption>
+            </figure>
+            <figure class="shot">
+              <a href="assets/projects/sigmaforge/rule-tree.webp"><img src="assets/projects/sigmaforge/rule-tree.webp"
+                 alt="A Wazuh rule for discovery activity, drawn with its parents on the left and its children on the right."
+                 width="1200" height="675" loading="lazy" decoding="async"></a>
+              <figcaption>Any rule can be viewed with its parents and children.</figcaption>
+            </figure>
           </div>
 
-          <div class="sf-part">
-            <h4>One rule, before and after</h4>
+          <details class="fold">
+            <summary>See one rule before and after</summary>
+            <div>
             <div class="sf-code">
               <figure><figcaption>Wazuh 4 <span>XML</span></figcaption><pre tabindex="0" aria-label="Wazuh 4 rule"><code><span class="k">&lt;rule</span> id=<span class="v">"130100"</span> level=<span class="v">"12"</span><span class="k">&gt;</span>
   <span class="k">&lt;if_sid&gt;</span><mark>61603</mark><span class="k">&lt;/if_sid&gt;</span>
@@ -1137,36 +1088,10 @@
       '[uU][rR][lL][cC][aA][cC][hH][eE]'
   <span class="k">condition:</span> selection</code></pre></figure>
             </div>
-            <p class="shots-note">The <mark>highlighted</mark> lines are the hard part. The Wazuh 4 rule only points at its parent, so SigmaForge follows four parent rules and writes their conditions into the new rule.</p>
-          </div>
-
-          <div class="shots">
-            <figure class="shot">
-              <a href="assets/projects/sigmaforge/rule.png"><img src="assets/projects/sigmaforge/rule.png"
-                 alt="A rule opened from the results table: the Wazuh 5 version of the certutil rule, with the integration it belongs to."
-                 width="1600" height="900" loading="lazy" decoding="async"></a>
-              <figcaption><b>Review</b> any rule with its old and new version and the notes on what to check.</figcaption>
-            </figure>
-            <figure class="shot">
-              <a href="assets/projects/sigmaforge/convert.png"><img src="assets/projects/sigmaforge/convert.png"
-                 alt="The Convert page turning a brute-force rule that counts eight SSH failures in two minutes into an alerting monitor."
-                 width="1600" height="900" loading="lazy" decoding="async"></a>
-              <figcaption><b>Convert</b> one rule. This one counts SSH failures, so it becomes a monitor.</figcaption>
-            </figure>
-            <figure class="shot">
-              <a href="assets/projects/sigmaforge/explore.png"><img src="assets/projects/sigmaforge/explore.png"
-                 alt="The Explore page: a tree of the example rules and their Wazuh parents, coloured by whether each converts."
-                 width="1600" height="900" loading="lazy" decoding="async"></a>
-              <figcaption><b>Explore</b> which rules depend on which before changing one.</figcaption>
-            </figure>
-            <figure class="shot">
-              <a href="assets/projects/sigmaforge/check.png"><img src="assets/projects/sigmaforge/check.png"
-                 alt="The Check page reporting a rule that counts another rule which never alerts."
-                 width="1600" height="900" loading="lazy" decoding="async"></a>
-              <figcaption><b>Check</b> for mistakes that silently switch a detection off.</figcaption>
-            </figure>
-          </div>
-          <p class="shots-note">Status: converted rules were tested against sample events on a Wazuh 5.0.0 lab server. Live alerts from a custom rule space are still being verified, so it is published as a release candidate. Screenshots use Wazuh&rsquo;s public ruleset and example data.</p>
+              <p class="shots-note">The <mark>highlighted</mark> lines come from four parent rules that the Wazuh 4 rule only points at.</p>
+            </div>
+          </details>
+          <p class="shots-note">Release candidate: converted rules were tested on a Wazuh 5.0.0 lab server, and live alerts from a custom rule space are still being verified. Screenshots use public rules and example data.</p>
           <div class="links">
             <a class="btn btn-ghost btn-sm" href="https://github.com/albab-42/sigmaforge">
               <svg width="15" height="15" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
@@ -1186,18 +1111,13 @@
               <span class="icon g" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/><path d="M16.5 15.5l2 2"/></svg></span>
               <div><h3>SentinelGuard</h3><p class="sub">Local-first anti-phishing toolkit &middot; FYP 2024 &ndash; 2025 &middot; rebuilt 2026</p></div>
             </div>
-            <p class="desc">Our final-year project at FAST-NUCES (team of three), which I rebuilt end to end in 2026. It runs entirely on your own machine. A Manifest V3 browser extension scores every page on-device with a Random Forest over 17 page features and puts a warning bar on phishing pages. A local Flask dashboard reads Gmail and Outlook through read-only OAuth, checks files, hashes and links against VirusTotal, and raises alerts.</p>
-            <p class="desc">Each email&rsquo;s verdict weighs three independent checks and lists its reasons, so a genuine sign-in alert from a verified sender stays safe while a look-alike is flagged. Every model is scored only on data it never saw: the extension&rsquo;s dataset has 11,055 rows but just 2,317 distinct patterns, so a random split tests on rows already seen in training. Grouped, time-based and per-domain splits replace it.</p>
+            <p class="desc">Our final-year project at FAST-NUCES (team of three), which I rebuilt end to end in 2026. A browser extension flags phishing pages on-device, and a local dashboard reads Gmail and Outlook through read-only access and gives every email a verdict with its reasons.</p>
+            <p class="desc">Each verdict weighs the wording, the sender&rsquo;s SPF, DKIM and DMARC results, and the links. Every model is scored only on data it never saw in training.</p>
             <ul class="chips" aria-label="Stack">
-              <li class="chip">Python</li><li class="chip">Flask</li><li class="chip">scikit-learn</li><li class="chip">Manifest V3 extension</li><li class="chip">Gmail API</li><li class="chip">Microsoft Graph (PKCE)</li><li class="chip">VirusTotal</li><li class="chip">SQLite</li><li class="chip">CSRF &amp; token auth</li>
+              <li class="chip">Python</li><li class="chip">Flask</li><li class="chip">scikit-learn</li><li class="chip">Manifest V3</li><li class="chip">Gmail API</li><li class="chip">Microsoft Graph</li><li class="chip">VirusTotal</li>
             </ul>
           </div>
           <div class="side">
-            <h4>How an email gets its verdict</h4>
-            <div class="rule"><code>CONTENT</code><span>TF-IDF and logistic regression on subject and body, naming the words that pushed it</span></div>
-            <div class="rule"><code>SENDER</code><span>SPF, DKIM and DMARC results, display-name spoofing and known-bad senders</span></div>
-            <div class="rule"><code>LINKS</code><span>A character n-gram URL model on every link and on the sender&rsquo;s own domain</span></div>
-            <hr>
             <h4>Held-out results</h4>
             <div class="stats">
               <div><b>0.982</b><span>email F1, at 0.65% false alarms</span></div>
@@ -1208,31 +1128,19 @@
           </div>
           <div class="shots">
             <figure class="shot">
-              <a href="assets/projects/sentinelguard/email-verdicts.jpg"><img src="assets/projects/sentinelguard/email-verdicts.jpg"
-                 alt="Email log: a bank-impersonation email marked Phishing because the content model scored it 100%, DMARC and SPF failed and its link looks malicious; a GitHub notification marked Safe because the sender is verified as github.com."
+              <a href="assets/projects/sentinelguard/email-verdicts.webp"><img src="assets/projects/sentinelguard/email-verdicts.webp"
+                 alt="Email log: a bank-impersonation email marked Phishing with its reasons, and a GitHub notification marked Safe because the sender is verified."
                  width="1200" height="675" loading="lazy" decoding="async"></a>
               <figcaption>Every email gets a verdict and the reasons behind it.</figcaption>
             </figure>
             <figure class="shot">
-              <a href="assets/projects/sentinelguard/extension-warning.jpg"><img src="assets/projects/sentinelguard/extension-warning.jpg"
+              <a href="assets/projects/sentinelguard/extension-warning.webp"><img src="assets/projects/sentinelguard/extension-warning.webp"
                  alt="A fake account-verification page asking for card details, with SentinelGuard's red warning bar across the top."
                  width="1200" height="675" loading="lazy" decoding="async"></a>
               <figcaption>The extension flags a phishing page before anything is typed.</figcaption>
             </figure>
-            <figure class="shot">
-              <a href="assets/projects/sentinelguard/dashboard.jpg"><img src="assets/projects/sentinelguard/dashboard.jpg"
-                 alt="The SentinelGuard dashboard with mailbox and extension status and tiles for email logs, URL logs, malware check and alerts."
-                 width="1200" height="675" loading="lazy" decoding="async"></a>
-              <figcaption>Dashboard: mailboxes, extension pairing, logs and alerts.</figcaption>
-            </figure>
-            <figure class="shot">
-              <a href="assets/projects/sentinelguard/virustotal-hash.jpg"><img src="assets/projects/sentinelguard/virustotal-hash.jpg"
-                 alt="A VirusTotal hash lookup of the EICAR test file: malicious by 55 of 73 vendors, with MD5, SHA-1 and SHA-256."
-                 width="1200" height="675" loading="lazy" decoding="async"></a>
-              <figcaption>File, hash and URL lookups on VirusTotal (EICAR test file).</figcaption>
-            </figure>
           </div>
-          <p class="shots-note">Screenshots from a run on sample data: fictional senders and a local test page. Select one to open it full size.</p>
+          <p class="shots-note">Sample data: fictional senders and a local test page.</p>
           <div class="links">
             <a class="btn btn-ghost btn-sm" href="https://github.com/albab-42/SentinelGuard">
               <svg width="15" height="15" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
@@ -1246,27 +1154,15 @@
         </article>
 
         <!-- WAZUH + MISP -->
-        <article class="card surface feature">
+        <article class="card surface">
           <div class="card-top">
             <span class="icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3.2v6c0 4.8-3.3 8-8 9.8-4.7-1.8-8-5-8-9.8v-6L12 3z"/><path d="M9 12l2 2 4-4"/></svg></span>
             <div><h3>Wazuh and MISP threat-intel build</h3><p class="sub">Multi-node lab deployment</p></div>
           </div>
-          <p class="desc">A multi-node Wazuh deployment with Linux and Windows agents and MISP running in Docker as the threat-intelligence backend. I wrote two-tier decoders to parse the intel logs, then three correlation rules that fire when endpoint activity matches a MISP indicator. Every rule was validated with <code>wazuh-logtest</code> before going live.</p>
-          <div class="side">
-            <h4>Detection rules</h4>
-            <div class="rule"><code>IP</code><span>Source IP on the MISP blocklist</span></div>
-            <div class="rule"><code>DNS</code><span>Sysmon DNS query to a known C2 domain</span></div>
-            <div class="rule"><code>HASH</code><span>Process hash matches known malware</span></div>
-            <ul class="chips" aria-label="MITRE ATT&amp;CK techniques">
-              <li class="chip att">T1071.001</li><li class="chip att">T1071.004</li><li class="chip att">T1204.002</li>
-            </ul>
-          </div>
-          <ul class="chips" aria-label="Stack">
-            <li class="chip">Wazuh</li><li class="chip">MISP</li><li class="chip">Sysmon</li><li class="chip">Docker</li><li class="chip">Custom decoders</li>
+          <p class="desc">A multi-node Wazuh deployment with Linux and Windows agents, and MISP in Docker as the threat-intelligence backend. Two-tier decoders parse the intel logs, and three correlation rules fire when a source IP, DNS query or process hash matches a MISP indicator. Every rule was validated with <code>wazuh-logtest</code>.</p>
+          <ul class="chips" aria-label="Stack and MITRE ATT&amp;CK techniques">
+            <li class="chip">Wazuh</li><li class="chip">MISP</li><li class="chip">Sysmon</li><li class="chip">Docker</li><li class="chip att">T1071.001</li><li class="chip att">T1071.004</li><li class="chip att">T1204.002</li>
           </ul>
-          <img class="diagram topology" src="assets/projects/wazuh-misp-topology.svg"
-               alt="Linux and Windows agents send telemetry to a multi-node Wazuh cluster running two-tier custom decoders; MISP in Docker feeds threat intelligence into the same cluster."
-               width="480" height="522" loading="lazy" decoding="async">
           <!-- Uncomment once a sanitised repo is public:
           <div class="links">
             <a class="btn btn-ghost btn-sm" href="https://github.com/albab-42/wazuh-misp-detection">Source on GitHub</a>
@@ -1274,24 +1170,15 @@
         </article>
 
         <!-- SENTINEL MANUAL -->
-        <article class="card surface feature">
-          <div class="feature-main">
+        <article class="card surface">
             <div class="card-top">
               <span class="icon c" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5v14z"/><path d="M8 7h8M8 11h6"/></svg></span>
-              <div><h3>Sentinel SIEM operations manual</h3><p class="sub">Redacted portfolio sample &middot; v2.0</p></div>
+              <div><h3>Sentinel SIEM operations manual</h3><p class="sub">Redacted sample &middot; 27 pages</p></div>
             </div>
             <p class="desc">The reference manual for a customised Wazuh SIEM: tiered L1, L2 and engineer SOPs, a 22-dashboard reference, integration runbooks for firewall, email-gateway and network IDS sources, troubleshooting procedures and a RACI. Client identifiers removed for public reference.</p>
             <ul class="chips" aria-label="Stack">
               <li class="chip">Wazuh</li><li class="chip">ElastAlert</li><li class="chip">SOC operations</li><li class="chip">Technical writing</li>
             </ul>
-          </div>
-          <div class="side">
-            <h4>Inside &middot; 27 pages</h4>
-            <div class="rule"><code>ARCH</code><span>Three-stream data model and a component RACI</span></div>
-            <div class="rule"><code>DASH</code><span>22-dashboard reference, from L1 analyst to executive views</span></div>
-            <div class="rule"><code>SOPS</code><span>Tiered L1, L2 and engineer procedures</span></div>
-            <div class="rule"><code>RUNBOOK</code><span>Firewall, email-gateway and network IDS integrations</span></div>
-          </div>
           <div class="links">
             <a class="btn btn-ghost btn-sm" href="sentinel-manual.pdf">
               <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg>
@@ -1309,44 +1196,13 @@
         <p class="path">~/skills</p>
         <h2 id="h-skills">Skills</h2>
       </div>
-      <div class="skills">
-
-        <div class="skill surface">
-          <h3><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>SOC operations</h3>
-          <ul class="chips">
-            <li class="chip">Alert triage &amp; L2 investigation</li><li class="chip">Incident response &amp; containment</li><li class="chip">Threat hunting</li><li class="chip">IoC &amp; log analysis</li><li class="chip">24&times;7 monitoring</li><li class="chip">SOC enablement &amp; training</li>
-          </ul>
-        </div>
-
-        <div class="skill surface">
-          <h3><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg>SIEM &amp; detection engineering</h3>
-          <ul class="chips">
-            <li class="chip">Wazuh (SIEM/XDR)</li><li class="chip">Elastic / OpenSearch</li><li class="chip">ElastAlert</li><li class="chip">Sysmon</li><li class="chip">Sigma</li><li class="chip">Custom rules &amp; decoders</li><li class="chip">Use cases &amp; tuning</li>
-          </ul>
-        </div>
-
-        <div class="skill surface">
-          <h3><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3.2v6c0 4.8-3.3 8-8 9.8-4.7-1.8-8-5-8-9.8v-6L12 3z"/><path d="M12 11v4M12 8h.01"/></svg>EDR, NDR, SOAR &amp; threat intel</h3>
-          <ul class="chips">
-            <li class="chip">Wazuh XDR</li><li class="chip">Kaspersky EDR</li><li class="chip">Suricata (NIDS)</li><li class="chip">Palo Alto</li><li class="chip">Barracuda</li><li class="chip">SOAR (SIRP)</li><li class="chip">MISP</li><li class="chip">VirusTotal</li><li class="chip">CTM360</li>
-          </ul>
-        </div>
-
-        <div class="skill surface">
-          <h3><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="20" height="7" rx="2"/><rect x="2" y="14" width="20" height="7" rx="2"/><path d="M6 6.5h.01M6 17.5h.01"/></svg>Systems &amp; network</h3>
-          <ul class="chips">
-            <li class="chip">Windows</li><li class="chip">Linux</li><li class="chip">Active Directory (GPO, audit policy)</li><li class="chip">TCP/IP</li><li class="chip">Firewall policy &amp; ACLs</li><li class="chip">VPN / IPSec</li>
-          </ul>
-        </div>
-
-        <div class="skill surface span-2">
-          <h3><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h18M3 12h18M3 17h10"/></svg>Frameworks, scripting &amp; cloud</h3>
-          <ul class="chips">
-            <li class="chip att">MITRE ATT&amp;CK</li><li class="chip att">Cyber Kill Chain</li><li class="chip att">NIST CSF / SP 800-61</li><li class="chip att">ISO 27001</li><li class="chip">Python</li><li class="chip">FastAPI</li><li class="chip">Flask</li><li class="chip">scikit-learn</li><li class="chip">NSIS</li><li class="chip">Docker</li><li class="chip">Git</li><li class="chip">Azure</li>
-          </ul>
-        </div>
-
-      </div>
+      <dl class="skillset surface">
+        <div><dt>SOC operations</dt><dd>Alert triage &amp; L2 investigation &middot; Incident response &amp; containment &middot; Threat hunting &middot; IoC &amp; log analysis &middot; Analyst training</dd></div>
+        <div><dt>SIEM &amp; detection</dt><dd>Wazuh 4/5 (SIEM/XDR) &middot; Elastic / OpenSearch &middot; ElastAlert &middot; Sigma &middot; Sysmon &middot; Custom rules &amp; decoders &middot; Use-case tuning</dd></div>
+        <div><dt>EDR, NDR, SOAR &amp; intel</dt><dd>Wazuh XDR &middot; Kaspersky EDR &middot; Suricata (NIDS) &middot; Palo Alto &middot; Barracuda &middot; SOAR (SIRP) &middot; MISP &middot; VirusTotal &middot; CTM360</dd></div>
+        <div><dt>Systems &amp; network</dt><dd>Windows &middot; Linux &middot; Active Directory (GPO, audit policy) &middot; TCP/IP &middot; Firewall policy &amp; ACLs &middot; VPN / IPSec</dd></div>
+        <div><dt>Frameworks &amp; development</dt><dd>MITRE ATT&amp;CK &middot; Cyber Kill Chain &middot; NIST CSF / SP 800-61 &middot; ISO 27001 &middot; Python (FastAPI, Flask, scikit-learn) &middot; Docker &middot; Git</dd></div>
+      </dl>
     </section>
 
 
