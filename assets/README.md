@@ -59,7 +59,7 @@ Two screenshots per featured project, no more: the Projects section gets heavy f
 | `sigmaforge/migrate.webp` | 1200×675 | Migrate page |
 | `sigmaforge/rule-tree.webp` | 1200×675 | One rule with its parents and children |
 | `sentinelguard/email-verdicts.webp` | 1200×675 | A phishing email opened to show its reasons and next steps |
-| `sentinelguard/extension-warning.webp` | 1200×675 | Full-width warning on a fake verification page |
+| `sentinelguard/extension-warning.webp` | 1200×675 | Warning over a dimmed fake verification page |
 
 Screenshots are WebP at quality 82, under 70 KB each. The SigmaForge ones come from 4.0.0rc5 with
 Wazuh's public rules and made-up examples. Never use a real ruleset: rules hold host names and
