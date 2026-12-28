@@ -16,7 +16,7 @@ assets/                         drop-in images — see assets/README.md
 
 ## About me
 
-Security Engineer (Security Analyst L2) at Ebryx, working at the detection end of the
+Security Engineer and SOC Analyst L2 at Ebryx, working at the detection end of the
 SOC. I write and tune Wazuh and ElastAlert rules, build the decoders and
 integrations that feed them, and investigate what they catch. Deployed to
 Pakistan's telecom regulator (PTA), and a Wazuh Ambassador.
