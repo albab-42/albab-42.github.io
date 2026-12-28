@@ -1,0 +1,103 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<title>Muhammad Albab Hussain - CV</title>
+<style>
+  @page { size: A4; margin: 0.30in 0.38in 0.35in 0.38in; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: "Carlito", Calibri, sans-serif; font-size: 9.5pt; line-height: 1.165; color: #000; }
+  a { color: #2E74B5; text-decoration: none; }
+
+  h1 { font-size: 23pt; font-weight: 700; color: #1F3864; letter-spacing: -0.01em; line-height: 1.08; }
+  .tagline { margin-top: 2pt; font-size: 9.4pt; color: #3B3B3B; }
+  .contact { margin-top: 2pt; font-size: 9.4pt; color: #000; }
+  .contact span.sep { color: #7F7F7F; }
+
+  h2 { margin-top: 6.7pt; font-size: 11pt; font-weight: 700; color: #1F3864;
+       letter-spacing: 0.02em; padding-bottom: 1.5pt; border-bottom: 1.4pt solid #1F3864; }
+  h2 + * { margin-top: 3.5pt; }
+
+  .skills div { margin-top: 1.3pt; }
+  .skills b { color: #000; }
+
+  .role { display: flex; justify-content: space-between; align-items: baseline; gap: 12pt; margin-top: 4.6pt; }
+  .role:first-of-type { margin-top: 4pt; }
+  .role .title { font-weight: 700; font-size: 10pt; }
+  .role .when { font-style: italic; font-size: 9.2pt; white-space: nowrap; }
+  .role .title .stack { font-weight: 400; color: #404040; }
+  .org { font-style: italic; font-size: 9.2pt; color: #404040; margin-top: 0.5pt; }
+
+  ul { margin: 2.1pt 0 0 13pt; }
+  li { margin-top: 1.6pt; padding-left: 1.5pt; }
+  li b { font-weight: 700; }
+
+  .edu { display: flex; justify-content: space-between; align-items: baseline; gap: 12pt; margin-top: 2.4pt; }
+  .edu .what b { font-weight: 700; }
+  .edu .what i { color: #404040; }
+  .edu .when { font-style: italic; font-size: 9.2pt; white-space: nowrap; }
+  .additional { margin-top: 2.5pt; }
+</style></head><body>
+
+<h1>Muhammad Albab Hussain</h1>
+<div class="tagline">CompTIA CySA+ &middot; Security Engineer (Security Analyst L2) &middot; Incident Response &middot; Threat Hunting &middot; Detection Engineering &middot; Wazuh Ambassador</div>
+<div class="contact">m.albab.4.2@gmail.com <span class="sep">|</span> +92 343 5789705 <span class="sep">|</span> Islamabad, Pakistan (open to relocation worldwide) <span class="sep">|</span> <a href="https://linkedin.com/in/muhammadalbab42">linkedin.com/in/muhammadalbab42</a> <span class="sep">|</span> <a href="https://albab-42.github.io">albab-42.github.io</a></div>
+
+<h2>SUMMARY</h2>
+<div>CompTIA CySA+ certified Security Engineer (Security Analyst L2) and Wazuh Ambassador, in security since 2022. Resident SIEM engineer for Ebryx at Pakistan's telecom regulator (PTA), defending critical national infrastructure in a 24x7 SOC through L2 investigation, threat hunting, incident response and detection engineering. 200+ cases investigated &middot; 620+ rules and decoders &middot; 78% less alert noise &middot; a live trojan caught in production.</div>
+
+<h2>CORE SKILLS</h2>
+<div class="skills">
+  <div><b>SOC Operations:</b> Alert Triage &amp; L2 Investigation &middot; Incident Response &amp; Containment &middot; Threat Hunting &middot; IoC &amp; Log Analysis &middot; Analyst Training</div>
+  <div><b>SIEM &amp; Detection:</b> Wazuh 4/5 (SIEM/XDR) &middot; Elastic / OpenSearch &middot; ElastAlert &middot; Sigma &middot; Sysmon &middot; Custom Rules &amp; Decoders &middot; Use-Case Tuning</div>
+  <div><b>EDR, NDR, SOAR &amp; TI:</b> Wazuh XDR &middot; Kaspersky EDR &middot; Suricata (NIDS) &middot; Palo Alto &middot; Barracuda &middot; SOAR (SIRP) &middot; MISP &middot; VirusTotal &middot; CTM360</div>
+  <div><b>Systems &amp; Network:</b> Windows &middot; Linux &middot; Active Directory (Group Policy) &middot; TCP/IP &middot; Firewall Policy &amp; ACLs &middot; VPN / IPSec</div>
+  <div><b>Frameworks:</b> MITRE ATT&amp;CK &middot; Cyber Kill Chain &middot; NIST CSF / SP 800-61 &middot; ISO 27001 &nbsp;&nbsp;<b>Dev:</b> Python (FastAPI, Flask, scikit-learn) &middot; Docker &middot; Git</div>
+</div>
+
+<h2>CERTIFICATIONS &amp; RECOGNITION</h2>
+<div>CompTIA CySA+ (CS0-004), Nov 2026&ndash;Nov 2029 &middot; Wazuh Ambassador &middot; <span style="white-space:nowrap">IELTS Academic 7.5 (CEFR C1)</span></div>
+
+<h2>PROFESSIONAL EXPERIENCE</h2>
+<div class="role"><span class="title">Security Engineer (Security Analyst L2)</span><span class="when">Jul 2025 &ndash; Present</span></div>
+<div class="org">Ebryx &mdash; client: Pakistan Telecommunication Authority (PTA)</div>
+<ul>
+  <li><b>620+ rules and decoders</b> &mdash; Wazuh and ElastAlert detections mapped to MITRE ATT&amp;CK, covering 500+ endpoints and servers.</li>
+  <li><b>78% alert-volume reduction within a year</b> &mdash; tuned each rule against its real alert volume.</li>
+  <li><b>200+ escalated cases investigated to root cause</b> &mdash; SIEM, EDR and firewall escalations, with a report format the client made its standard.</li>
+  <li><b>SOAR-driven malware detection that caught a live trojan</b> &mdash; Sysmon file hashes checked against VirusTotal, with a self-maintained allowlist; malicious verdicts trigger SOAR playbooks.</li>
+  <li><b>145% faster L1 escalation-to-resolution</b> &mdash; wrote the SOC&rsquo;s operations manual and trained 8 L1 analysts.</li>
+  <li><b>Rule change process</b> &mdash; test on real logs, peer review, deploy, then watch for regressions.</li>
+  <li><b>Threat hunting</b> &mdash; reconnaissance and masquerading across firewall, IDS, endpoint and Active Directory logs.</li>
+  <li><b>Log source onboarding</b> &mdash; connected firewall, IDS, email gateway and threat intelligence feeds, wrote decoders for new log formats and packaged the Wazuh agent and Sysmon into one installer.</li>
+  <li><b>National Telecom SOC (ntSOC)</b> &mdash; coordinate Ebryx&rsquo;s team, triage operator alerts and issue threat advisories.</li>
+  <li><b>SOC redesign</b> &mdash; main engineering contact for client leadership, redesigning the SOC for its next upgrade.</li>
+</ul>
+
+<div class="role"><span class="title">Cyber Security Engineer</span><span class="when">Feb 2025 &ndash; Jul 2025</span></div>
+<div class="org">Finova Solutions</div>
+<ul><li>Authored security policies and control baselines for 3 clients, based on ISO 27001.</li></ul>
+
+<div class="role"><span class="title">Freelance Security Engineer</span><span class="when">Mar 2023 &ndash; Jun 2025</span></div>
+<div class="org">Upwork</div>
+<ul><li>SIEM deployment, packet analysis, memory forensics, static malware assessment and secure network design.</li></ul>
+
+<div class="role"><span class="title">SOC Analyst Intern (L1)</span><span class="when">Jun 2022 &ndash; Sep 2022</span></div>
+<div class="org">SecurityExperts.pk</div>
+<ul><li>Monitored SIEM alerts and packet activity on live client environments, performing L1 triage and escalation.</li></ul>
+
+<h2>TECHNICAL PROJECTS</h2>
+<div class="role"><span class="title">SigmaForge &mdash; Wazuh 4 &rarr; Wazuh 5 Rule Migrator <span class="stack">(Python, FastAPI) &middot; <a href="https://github.com/albab-42/sigmaforge">github.com/albab-42/sigmaforge</a></span></span><span class="when">2026 &ndash; Present</span></div>
+<ul>
+  <li>Independent open-source tool that migrates whole Wazuh 4 rulesets to Wazuh 5, giving every rule a result and a cause.</li>
+  <li>Converts 1,294 of 3,808 stock Wazuh 4 rules (34.0%; 60.8% of what Wazuh 5.0.0 can express); counting rules become alerting monitors (56/56 accepted by a 5.0.0 lab server); its reading of 587 ElastAlert2 filters matched the server&rsquo;s results on 584. CLI, REST API, web UI.</li>
+</ul>
+<div class="role"><span class="title">SentinelGuard &mdash; Local-First Anti-Phishing Toolkit <span class="stack">&middot; <a href="https://github.com/albab-42/SentinelGuard">github.com/albab-42/SentinelGuard</a></span></span><span class="when">2024 &ndash; 2025, rebuilt 2026</span></div>
+<ul>
+  <li>Final-year project (team of 3; a teammate trained the original models), mostly built by me and rebuilt in 2026 with every model retrained: MV3 extension with an on-device Random Forest; Flask dashboard scoring Gmail/Outlook mail on content, SPF/DKIM/DMARC and links.</li>
+  <li>Held-out email results: 95.2% of 2025 phishing caught; 2.6% of newsletters from unseen senders wrongly flagged.</li>
+</ul>
+
+<h2>EDUCATION</h2>
+<div class="edu"><span class="what"><b>BS, Cyber Security</b> &nbsp;&mdash;&nbsp; <i>FAST-NUCES, Islamabad</i></span><span class="when">Completed Fall 2025</span></div>
+<div class="edu"><span class="what"><b>Certificate in Cyber Security</b> &nbsp;&mdash;&nbsp; <i>NAVTTC &mdash; NSU, Islamabad</i></span><span class="when">Jun 2021 &ndash; Dec 2021</span></div>
+<div class="additional"><b>Leadership &amp; Teaching:</b> Digital Marketing instructor, Bano Qabil (Alkhidmat Foundation), Apr&ndash;Jul 2025, awarded for excellence in teaching; organized the NASCON 2022 Capture the Flag competition; led AniCon&rsquo;s 90-person crew (800+ attendees, Japanese Embassy-sponsored).</div>
+
+</body></html>
